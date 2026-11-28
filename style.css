@@ -347,6 +347,7 @@ html[dir=rtl] .ticks li::before{transform:rotate(-45deg)}
 .pill input:focus-visible+span{outline:3px solid var(--rust);outline-offset:2px}
 .form-err{color:#b02a1a;margin:0;font-weight:700}
 .coupon-note{margin:0;padding:.5em .8em;border:2px dashed var(--rust);border-radius:8px;background:#fdf0e2;color:var(--rust-2);font-weight:700}
+.coupon-note a{color:inherit;font-weight:400;font-size:.9em}
 .or{margin:0;text-align:center;color:var(--ink-soft)}
 
 /* footer */
@@ -355,6 +356,11 @@ html[dir=rtl] .ticks li::before{transform:rotate(-45deg)}
 .footer img{margin:0 auto 10px}
 .footer a{color:#f3c98a}
 .footer p{margin:.3em 0}
+/* coupon terms: tucked away, for cover only */
+.footer .terms{max-width:620px;margin:18px auto 0;font-size:.78rem;line-height:1.55;color:#cbbd9c;text-align:right}
+.footer .terms summary{cursor:pointer;text-align:center;color:#cbbd9c;text-decoration:underline;text-underline-offset:3px}
+.footer .terms ol{margin:.6em 0 0;padding-inline-start:1.3em}
+.footer .terms li{margin:.2em 0}
 .tiny{font-size:.85rem;opacity:.8}
 
 /* sticky bar (mobile) */

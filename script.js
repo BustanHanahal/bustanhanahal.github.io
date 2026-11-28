@@ -249,7 +249,11 @@ document.addEventListener('DOMContentLoaded', () => {
   if (couponOk) {
     const note = document.createElement('p');
     note.className = 'coupon-note';
-    note.textContent = `קוד ההנחה מהשובר, ${coupon}, יצורף להודעה.`;
+    note.textContent = `קוד ההנחה מהשובר, ${coupon}, יצורף להודעה. `;
+    const terms = document.createElement('a');
+    terms.href = '#coupon-terms'; terms.textContent = 'בכפוף לתקנון';
+    terms.addEventListener('click', () => { document.getElementById('coupon-terms').open = true; });
+    note.append(terms);
     form.querySelector('button[type="submit"]').before(note);
   }
 

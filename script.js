@@ -77,6 +77,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ---------- reveal on scroll ---------- */
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- logo: back to the top (its #top is the sticky bar itself, so the plain link never moved) ---------- */
+  document.querySelector('.brand')?.addEventListener('click', e => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  });
+
   const revs = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) revs.forEach(r => r.classList.add('in'));
   else {

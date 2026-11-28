@@ -346,6 +346,7 @@ html[dir=rtl] .ticks li::before{transform:rotate(-45deg)}
 .pill input:checked+span{background:var(--green);color:#fff;border-color:var(--green)}
 .pill input:focus-visible+span{outline:3px solid var(--rust);outline-offset:2px}
 .form-err{color:#b02a1a;margin:0;font-weight:700}
+.coupon-note{margin:0;padding:.5em .8em;border:2px dashed var(--rust);border-radius:8px;background:#fdf0e2;color:var(--rust-2);font-weight:700}
 .or{margin:0;text-align:center;color:var(--ink-soft)}
 
 /* footer */

@@ -243,6 +243,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (cb) cb.checked = true;
   }));
 
+  // a discount code from the printed voucher's QR (?coupon=BUSTAN5) rides along in the WhatsApp message
+  const coupon = (new URLSearchParams(location.search).get('coupon') || '').toUpperCase();
+  const couponOk = /^[A-Z0-9]{3,12}$/.test(coupon);
+  if (couponOk) {
+    const note = document.createElement('p');
+    note.className = 'coupon-note';
+    note.textContent = `קוד ההנחה מהשובר, ${coupon}, יצורף להודעה.`;
+    form.querySelector('button[type="submit"]').before(note);
+  }
+
   const fmt = d => { const [y, m, day] = d.split('-'); return `${day}.${m}.${y}`; };
   form.addEventListener('submit', e => {
     e.preventDefault();
@@ -257,6 +267,7 @@ document.addEventListener('DOMContentLoaded', () => {
     ];
     if (extras.length) lines.push(`מתעניינים גם ב: ${extras.join(', ')}.`);
     if (form.notes.value.trim()) lines.push(`הערות: ${form.notes.value.trim()}`);
+    if (couponOk) lines.push(`קוד הנחה מהשובר: ${coupon}`);
     if (form.name.value.trim()) lines.push(`תודה, ${form.name.value.trim()}`);
     window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
   });

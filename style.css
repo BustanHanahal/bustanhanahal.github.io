@@ -71,16 +71,19 @@ section.wrap{padding:72px 20px}
 
 /* hero */
 .hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:flex-end;color:#fff;padding:0;overflow:hidden}
-.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,32,22,.86) 0%,rgba(20,32,22,.45) 45%,rgba(20,32,22,.1) 75%),linear-gradient(to left,rgba(20,32,22,.5) 0%,rgba(20,32,22,0) 65%);z-index:1}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 38%}
+/* the pool is the picture: the veil only darkens the corner where the text sits */
+.hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(20,32,22,.82) 0%,rgba(20,32,22,.35) 32%,rgba(20,32,22,0) 55%),linear-gradient(to left,rgba(20,32,22,.45) 0%,rgba(20,32,22,0) 50%);z-index:1}
 .hero-inner{text-shadow:0 1px 10px rgba(0,0,0,.35)}
 .hero-inner{position:relative;z-index:2;max-width:1140px;width:100%;margin:0 auto;padding:0 20px 96px}
 .hero h1{font-family:var(--f-hand);font-weight:700;font-size:clamp(4rem,12vw,8rem);color:#fff;margin:0;line-height:.95;text-shadow:0 4px 24px rgba(0,0,0,.35)}
 .hero .eyebrow{font-family:var(--f-head);font-weight:600;font-size:1rem;letter-spacing:.03em;color:#fff1d2;text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 18px rgba(0,0,0,.5)}
 .hero .eyebrow::after{display:none}
 .hero-sub{font-size:clamp(1.1rem,2.4vw,1.4rem);max-width:40ch;margin:.3em 0 .8em}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
-.chips li{background:rgba(246,238,219,.16);border:1px solid rgba(246,238,219,.45);padding:.25em .8em;border-radius:999px;font-size:.95rem;backdrop-filter:blur(3px)}
+.hero .cta-row{align-items:center;gap:22px;margin:14px 0 0}
+/* a handwritten tag on the photo, pointing at the pool */
+.pool-tag{position:absolute;z-index:2;top:15%;left:30%;margin:0;font-family:var(--f-script);font-size:clamp(1.6rem,3vw,2.3rem);line-height:1;color:#fff8e6;transform:rotate(-5deg);text-shadow:0 2px 6px rgba(0,0,0,.75),0 0 22px rgba(0,0,0,.45);pointer-events:none}
+.pool-tag::after{content:"";position:absolute;top:95%;left:72%;width:52px;height:44px;background:#fff8e6;-webkit-mask:var(--arrow) no-repeat center/contain;mask:var(--arrow) no-repeat center/contain;transform:scaleX(-1) rotate(-8deg);filter:drop-shadow(0 2px 3px rgba(0,0,0,.6))}
 .rating{display:inline-block;color:#fff;text-decoration:none;font-weight:600;opacity:.95}
 .stars{color:#f2b93b;letter-spacing:2px}
 /* the hero ends in a fringe of grass, like the hedges on the map */
@@ -401,7 +404,12 @@ html[dir=rtl] .ticks li::before{transform:rotate(-45deg)}
   section.wrap{padding:52px 18px}
   .hero{min-height:86svh}
   /* on a phone the text sits high on the photo, over the palm trunk and the sky: darker veil up there */
-  .hero::before{background:linear-gradient(to top,rgba(20,32,22,.88) 0%,rgba(20,32,22,.66) 50%,rgba(20,32,22,.5) 75%,rgba(20,32,22,.3) 100%)}
+  .hero::before{background:linear-gradient(to top,rgba(20,32,22,.9) 0%,rgba(20,32,22,.7) 30%,rgba(20,32,22,.15) 52%,rgba(20,32,22,0) 64%)}
+  .hero-bg{object-position:62% 40%}
+  .pool-tag{top:21%;left:auto;right:12%}
+  .pool-tag::after{left:auto;right:58%;transform:rotate(14deg)}
+  /* the header and the bottom bar already carry the buttons on a phone */
+  .hero .btn,.map-teaser{display:none}
   .hero-sub{font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.55)}
   .cabin-grid{grid-template-columns:1fr}
   .amen-grid{grid-template-columns:1fr}
@@ -415,7 +423,7 @@ html[dir=rtl] .ticks li::before{transform:rotate(-45deg)}
   .spot-media{padding:18px 18px 0}
   .g-item{padding:5px}.g-item figcaption{inset:auto 5px 5px 5px}
   .cabin-card::before,.cabin-card::after{display:none}
-  .hero-inner{padding-bottom:156px}
+  .hero-inner{padding-bottom:64px}
   .map-teaser{bottom:58px;left:0;right:0;margin:0 auto;width:max-content;transform:rotate(-2deg)}
   .mt-q,.mt-cta{white-space:nowrap}
   .mt-card{grid-template-columns:auto 84px;justify-items:start;align-items:center;column-gap:12px;row-gap:0;width:auto;padding:8px 14px 8px 10px}

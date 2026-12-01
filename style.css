@@ -177,7 +177,7 @@ section.wrap{padding:72px 20px}
 .tmap [data-poke]{cursor:pointer}
 .tmap [data-poke="bounce"].poke{animation:tramp .9s ease-out 2;transform-box:fill-box;transform-origin:50% 90%}
 @keyframes tramp{0%,100%{transform:none}20%{transform:scale(1.12,.84)}45%{transform:translateY(-5px) scale(.95,1.08)}70%{transform:scale(1.04,.96)}}
-.tmap [data-poke="hop"].poke > :not([href="#cage"]):not(title){animation:hop .35s ease-in-out 4;transform-box:fill-box;transform-origin:center}
+.tmap [data-poke="hop"].poke > :not([href="#cage"]):not(.aviary):not(title){animation:hop .35s ease-in-out 4;transform-box:fill-box;transform-origin:center}
 @keyframes hop{50%{transform:translateY(-4px) rotate(-8deg)}}
 .tmap [data-poke="wag"].poke{animation:wag .25s ease-in-out 6;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes wag{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}

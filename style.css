@@ -152,9 +152,27 @@ section.wrap{padding:72px 20px}
 .tmap .bob{animation:bob 3s ease-in-out infinite}
 .tmap .bob.b2{animation-delay:-1.4s}
 @keyframes bob{50%{transform:translate(3px,-2px)}}
-.tmap .steam path,.tmap .smoke{animation:rise 3.2s ease-in-out infinite;opacity:.8}
-.tmap .steam path:nth-child(2){animation-delay:-1s}.tmap .steam path:nth-child(3){animation-delay:-2s}
+.tmap .smoke{animation:rise 3.2s ease-in-out infinite;opacity:.8}
 @keyframes rise{0%{transform:translateY(4px);opacity:0}40%{opacity:.85}100%{transform:translateY(-6px);opacity:0}}
+/* the flow spa is on: jet rings, rising bubbles, swaying water, steam drifting up out of the tub */
+.tmap .spa-on *{transform-box:fill-box;transform-origin:center}
+.tmap .spa-jets circle{animation:jet 1.8s ease-out infinite;opacity:0}
+.tmap .spa-jets circle:nth-child(2){animation-delay:-.9s}
+@keyframes jet{0%{transform:scale(.6);opacity:.95}100%{transform:scale(3.2);opacity:0}}
+.tmap .spa-wave{animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{50%{transform:translateX(4px)}}
+.tmap .spa-bubbles circle{animation:bubble 2.1s ease-in infinite;opacity:0}
+.tmap .spa-bubbles circle:nth-child(2){animation-delay:-.4s;animation-duration:1.8s}
+.tmap .spa-bubbles circle:nth-child(3){animation-delay:-1.1s}
+.tmap .spa-bubbles circle:nth-child(4){animation-delay:-1.6s;animation-duration:2.4s}
+.tmap .spa-bubbles circle:nth-child(5){animation-delay:-.7s;animation-duration:1.9s}
+.tmap .spa-bubbles circle:nth-child(6){animation-delay:-1.9s}
+.tmap .spa-bubbles circle:nth-child(7){animation-delay:-1.3s;animation-duration:2.3s}
+@keyframes bubble{0%{transform:translateY(0) scale(.5);opacity:0}15%{opacity:1}85%{opacity:.9}100%{transform:translateY(-19px) scale(1.15);opacity:0}}
+.tmap .spa-steam path{stroke:#b3c9d2;stroke-width:3.6;opacity:0;animation:steamUp 3.6s ease-out infinite}
+.tmap .spa-steam path:nth-child(2){animation-delay:-1.2s;animation-duration:4s}
+.tmap .spa-steam path:nth-child(3){animation-delay:-2.4s}
+@keyframes steamUp{0%{transform:translateY(6px) scaleX(.7);opacity:0}30%{opacity:.95}100%{transform:translateY(-22px) scaleX(1.3);opacity:0}}
 .tmap .new-badge{animation:wiggle 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes wiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-5deg)}90%{transform:rotate(5deg)}}
 /* the magnifying glass: drag it (mouse or finger), or click to pick it up, over the map */
@@ -444,5 +462,6 @@ html[dir=rtl] .ticks li::before{transform:rotate(-45deg)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
+  .tmap .spa-steam path,.tmap .spa-bubbles circle{opacity:.85}
   .reveal{opacity:1;transform:none}
 }

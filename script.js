@@ -141,6 +141,12 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => targets.forEach(t => t.classList.remove('found')), 3000);
   }));
 
+  // little surprises: tap the trampoline, the parrots, the dog or the field kitchen
+  document.querySelectorAll('.tmap [data-poke]').forEach(el => el.addEventListener('click', () => {
+    el.classList.remove('poke'); void el.getBoundingClientRect(); el.classList.add('poke');
+    clearTimeout(el.pokeT); el.pokeT = setTimeout(() => el.classList.remove('poke'), 1800);
+  }));
+
   /* ---------- magnifying glass: pick it up and look closer (mouse and keyboard), or drag it with a finger ---------- */
   const tmap = document.querySelector('.tmap');
   const lens = tmap && tmap.querySelector('.lens');
@@ -152,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
     copy.removeAttribute('id');
     copy.querySelectorAll('title').forEach(t => t.remove());
     copy.querySelectorAll('*').forEach(el => {
-      ['id', 'tabindex', 'role', 'aria-label', 'aria-haspopup', 'aria-controls', 'href', 'data-find', 'data-photo', 'data-cabin']
+      ['id', 'tabindex', 'role', 'aria-label', 'aria-haspopup', 'aria-controls', 'href', 'data-find', 'data-photo', 'data-cabin', 'data-poke']
         .forEach(a => { if (el.tagName !== 'use' || a !== 'href') el.removeAttribute(a); });
     });
     lens.querySelector('.lens-view').replaceChildren(copy);

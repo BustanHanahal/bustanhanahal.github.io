@@ -31,7 +31,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@400;600;700&family=Gveret+Levin&family=Rubik:wght@600;700&family=Rubik+Dirt&display=swap" rel="stylesheet">
 <link rel="preload" as="image" href="assets/gallery/01.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=37bdffda">
+<link rel="stylesheet" href="style.css?v=3961aef9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -414,21 +414,25 @@
     <path d="M34 584 L36 172 C 300 164 900 172 1200 178 M1200 596 C 1180 612 1160 628 1140 644 C 800 622 400 600 34 584" fill="none" stroke="#557f3c" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 15"/>
 
     <!-- road 767 -->
+    <a href="#location" class="spot" aria-label="כביש 767 לכנרת – איך מגיעים">
     <path d="M1270 562 L1040 756" stroke="#7d786e" stroke-width="40" fill="none"/>
     <path d="M1270 562 L1040 756" stroke="#f4efe2" stroke-width="2.4" fill="none" stroke-dasharray="14 12"/>
     <text class="lbl small road-lbl" transform="translate(1148 665) rotate(-40)" y="-4">כביש 767</text>
     <text class="lbl small road-lbl" transform="translate(1148 665) rotate(-40)" y="12">→ לכנרת</text>
+    </a>
 
-    <!-- access road + parking -->
+    <!-- access road + parking: both lead to the directions -->
+    <a href="#location" class="spot" aria-label="דרך הגישה – איך מגיעים">
     <path d="M1210 352 C 1110 380 1010 374 900 362 S 760 346 700 328" fill="none" stroke="#d9c38e" stroke-width="26" stroke-linecap="round"/>
     <path d="M1210 352 C 1110 380 1010 374 900 362 S 760 346 700 328" fill="none" stroke="#b9a06a" stroke-width="1.6" stroke-dasharray="4 8"/>
     <text class="lbl small" x="1128" y="404">דרך הגישה</text>
-    <g>
+    </a>
+    <a href="#location" class="spot" aria-label="החניה – איך מגיעים">
       <path d="M598 312 q4 -22 30 -22 h62 q16 0 14 22 l-4 30 q-2 12 -18 12 h-66 q-20 0 -20 -16z" fill="url(#gravel)" stroke="#9a8660" stroke-width="1.6"/>
       <use href="#car" x="628" y="312"/><use href="#car" x="668" y="330" transform="rotate(8 668 330)"/>
       <g transform="translate(712 300)"><path d="M0 18 v-22" stroke="#5a3b1e" stroke-width="2"/><rect x="-9" y="-14" width="18" height="16" rx="3" fill="#2f6fae" stroke="#1f3d5c" stroke-width="1.2"/><text x="0" y="-1.5" style="font:700 13px Arial,sans-serif;fill:#fff;stroke:none;direction:ltr;text-anchor:middle">P</text></g>
       <text class="lbl small" x="650" y="376">חניה</text>
-    </g>
+    </a>
 
     <!-- footpaths -->
     <g fill="none" stroke="#e8d7a6" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
@@ -522,7 +526,7 @@
     </g>
 
     <!-- finches -->
-    <g data-find="parrots"><title>תוכים: פינקים</title><use href="#cage" x="282" y="296"/><circle cx="276" cy="294" r="2.6" fill="#e0533a"/><circle cx="284" cy="290" r="2.6" fill="#f2d03a"/><circle cx="288" cy="298" r="2.6" fill="#4a90d0"/><g data-find="quail"><use href="#quail" x="274" y="305"/></g></g>
+    <g data-find="parrots" data-poke="hop"><title>תוכים: פינקים</title><use href="#cage" x="282" y="296"/><circle cx="276" cy="294" r="2.6" fill="#e0533a"/><circle cx="284" cy="290" r="2.6" fill="#f2d03a"/><circle cx="288" cy="298" r="2.6" fill="#4a90d0"/><g data-find="quail"><use href="#quail" x="274" y="305"/></g></g>
 
     <!-- ===== cabin Gefen ===== -->
     <g class="spot cabin" data-cabin="gefen" tabindex="0" role="button" aria-label="סוויטת גפן – פרטים">
@@ -555,7 +559,7 @@
     <path d="M579 270 V440" stroke="#8a5a2a" stroke-width="3"/>
     <path d="M574 278 h10 M574 296 h10 M574 314 h10 M574 332 h10 M574 350 h10 M574 368 h10 M574 386 h10 M574 404 h10 M574 422 h10" stroke="#8a5a2a" stroke-width="2"/>
 
-    <g><title>טרמפולינה</title>
+    <g data-poke="bounce"><title>טרמפולינה</title>
       <path d="M542 300 l-3 8 M566 300 l3 8 M554 304 v7" stroke="#3d2a14" stroke-width="2"/>
       <ellipse cx="554" cy="290" rx="17" ry="12" fill="#2a2a2a" stroke="#3d2a14" stroke-width="1.6"/>
       <ellipse cx="554" cy="290" rx="12" ry="8" fill="#3f6fb0"/>
@@ -591,7 +595,7 @@
       <rect x="158" y="501" width="46" height="20" rx="5" class="sign"/><text class="lbl sign-t" x="181" y="517">תמר</text>
     </g>
     <use href="#citrus" x="282" y="486"/>
-    <g><title>מטבח שטח</title>
+    <g data-poke="puff"><title>מטבח שטח</title>
       <rect x="286" y="498" width="22" height="38" rx="2" fill="#c99a5c" stroke="#3d2a14" stroke-width="1.6"/><path d="M286 506 h22 M286 528 h22" stroke="#7a4e24" stroke-width="1.2"/>
       <circle cx="297" cy="517" r="5" fill="#3d2a14"/><path d="M294 494 q3 -6 0 -10 M300 494 q3 -6 0 -10" class="smoke" stroke="#a99a86" stroke-width="1.6" fill="none"/>
       <text class="lbl tiny-c" x="292" y="556">מטבח שטח</text>
@@ -605,11 +609,11 @@
       <path d="M366 542 l-4 18 M380 542 l4 18 M364 548 h18 M363 554 h20" stroke="#5a3b1e" stroke-width="1.4"/>
       <text class="lbl tiny-c" x="375" y="576">המצפה</text>
     </g>
-    <g data-find="parrots"><title>תוכים: קוקטיילים</title><use href="#cage" x="334" y="522"/><g transform="translate(334 520) scale(.9)"><ellipse rx="4" ry="6" fill="#b8b4ac" stroke="#3d2a14" stroke-width=".8"/><circle cy="-6" r="3" fill="#f2d03a" stroke="#3d2a14" stroke-width=".8"/><circle cx="2" cy="-5" r="1.4" fill="#e07a3a"/><path d="M0 -9 q-2 -5 2 -7" stroke="#f2d03a" stroke-width="1.4" fill="none"/></g><g data-find="quail"><use href="#quail" x="326" y="530"/></g></g>
-    <g data-find="parrots"><title>תוכים: דררות</title><use href="#cage" x="416" y="522"/><use href="#parrot" x="416" y="520"/><g data-find="quail"><use href="#quail" x="407" y="530"/></g></g>
+    <g data-find="parrots" data-poke="hop"><title>תוכים: קוקטיילים</title><use href="#cage" x="334" y="522"/><g transform="translate(334 520) scale(.9)"><ellipse rx="4" ry="6" fill="#b8b4ac" stroke="#3d2a14" stroke-width=".8"/><circle cy="-6" r="3" fill="#f2d03a" stroke="#3d2a14" stroke-width=".8"/><circle cx="2" cy="-5" r="1.4" fill="#e07a3a"/><path d="M0 -9 q-2 -5 2 -7" stroke="#f2d03a" stroke-width="1.4" fill="none"/></g><g data-find="quail"><use href="#quail" x="326" y="530"/></g></g>
+    <g data-find="parrots" data-poke="hop"><title>תוכים: דררות</title><use href="#cage" x="416" y="522"/><use href="#parrot" x="416" y="520"/><g data-find="quail"><use href="#quail" x="407" y="530"/></g></g>
 
     <!-- ===== giant mulberry + cabin Tut ===== -->
-    <g><title>עץ התות הענק, ומתחתיו פינת ישיבה עם שולחן גדול</title>
+    <g class="spot" data-photo="11" tabindex="0" role="button" aria-label="עץ התות הענק, ומתחתיו פינת ישיבה עם שולחן גדול – פתיחת תמונה">
       <ellipse cx="474" cy="526" rx="34" ry="7" fill="#3d2a14" opacity=".16"/>
       <circle cx="470" cy="498" r="32" fill="#4f7f3c" stroke="#2c381a" stroke-width="2"/>
       <circle cx="458" cy="486" r="10" fill="#6f9a4a"/>
@@ -685,7 +689,7 @@
       <g fill="#e0533a"><circle cx="1014" cy="250" r="1.6"/><circle cx="1056" cy="270" r="1.6"/><circle cx="1098" cy="250" r="1.6"/></g>
       <text class="lbl small" x="1000" y="222">המשתלה</text>
     </g>
-    <g data-find="parrots"><title>תוכים: דררות</title><use href="#cage" x="954" y="262"/><use href="#parrot" x="948" y="262"/><use href="#parrot" x="960" y="260"/><g data-find="quail"><use href="#quail" x="946" y="271"/></g></g>
+    <g data-find="parrots" data-poke="hop"><title>תוכים: דררות</title><use href="#cage" x="954" y="262"/><use href="#parrot" x="948" y="262"/><use href="#parrot" x="960" y="260"/><g data-find="quail"><use href="#quail" x="946" y="271"/></g></g>
     <g data-find="fish"><title>דגים</title><ellipse cx="946" cy="304" rx="20" ry="11" fill="#5aa3b8" stroke="#2c6575" stroke-width="1.6"/><use href="#fish" x="940" y="304"/><use href="#fish" x="952" y="300"/></g>
     <g><title>ארנבים ותרנגולים</title>
       <rect x="1036" y="290" width="56" height="34" rx="4" fill="#ecdcb4" stroke="#7a4a1e" stroke-width="1.6" stroke-dasharray="5 3"/>
@@ -717,12 +721,12 @@
     <g><title>פינת ישיבה ליד פינת החי</title><rect x="868" y="430" width="24" height="12" rx="2" fill="#8a5a2a" stroke="#3d2a14" stroke-width="1"/><rect x="866" y="444" width="28" height="4" rx="2" fill="#8a5a2a"/><rect x="866" y="424" width="28" height="4" rx="2" fill="#8a5a2a"/></g>
 
     <!-- ===== sheep pen ===== -->
-    <g><title>הכבשים והעז, ולצדם כלב הרועים</title>
+    <g class="spot" data-photo="20" tabindex="0" role="button" aria-label="הכבשים והעז – פתיחת תמונה">
       <rect x="906" y="454" width="52" height="66" rx="4" fill="#dccb9a" stroke="#7a4a1e" stroke-width="2.2" stroke-dasharray="6 4"/>
       <g data-find="sheep"><use href="#sheep" x="922" y="474"/><use href="#sheep" x="938" y="496"/></g><g data-find="goat"><use href="#goat" x="920" y="508"/></g>
       <text class="lbl tiny-c" x="932" y="446">כבשים</text>
     </g>
-    <g data-find="dog"><use href="#dog" x="938" y="538"/></g>
+    <g data-find="dog" data-poke="wag"><use href="#dog" x="938" y="538"/></g>
 
     <!-- ===== cabin Etrog (new) + its big yard ===== -->
     <g class="spot cabin" data-cabin="etrog" tabindex="0" role="button" aria-label="בקתת אתרוג – פרטים">
@@ -1189,6 +1193,6 @@
   <p class="lb-count" aria-live="polite"></p>
 </div>
 
-<script src="script.js?v=9449f75d" defer></script>
+<script src="script.js?v=1f417deb" defer></script>
 </body>
 </html>

@@ -173,6 +173,16 @@ section.wrap{padding:72px 20px}
 .tmap .spa-steam path:nth-child(2){animation-delay:-1.2s;animation-duration:4s}
 .tmap .spa-steam path:nth-child(3){animation-delay:-2.4s}
 @keyframes steamUp{0%{transform:translateY(6px) scaleX(.7);opacity:0}30%{opacity:.95}100%{transform:translateY(-22px) scaleX(1.3);opacity:0}}
+/* little surprises on tap: the trampoline bounces, the parrots hop, the dog wags, the kitchen puffs */
+.tmap [data-poke]{cursor:pointer}
+.tmap [data-poke="bounce"].poke{animation:tramp .9s ease-out 2;transform-box:fill-box;transform-origin:50% 90%}
+@keyframes tramp{0%,100%{transform:none}20%{transform:scale(1.12,.84)}45%{transform:translateY(-5px) scale(.95,1.08)}70%{transform:scale(1.04,.96)}}
+.tmap [data-poke="hop"].poke > :not([href="#cage"]):not(title){animation:hop .35s ease-in-out 4;transform-box:fill-box;transform-origin:center}
+@keyframes hop{50%{transform:translateY(-4px) rotate(-8deg)}}
+.tmap [data-poke="wag"].poke{animation:wag .25s ease-in-out 6;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes wag{25%{transform:rotate(-7deg)}75%{transform:rotate(7deg)}}
+.tmap [data-poke="puff"].poke .smoke{animation:puff .8s ease-out 2;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes puff{0%{transform:none;opacity:.9}100%{transform:translateY(-12px) scale(1.8);opacity:0}}
 .tmap .new-badge{animation:wiggle 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes wiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-5deg)}90%{transform:rotate(5deg)}}
 /* the magnifying glass: drag it (mouse or finger), or click to pick it up, over the map */

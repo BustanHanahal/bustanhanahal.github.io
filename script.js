@@ -171,33 +171,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
     tmap.classList.add('lens-live');
 
-    // finger or pen: press on the glass and drag it; it keeps the spot where it was grabbed,
+    // press on the glass and drag it (finger, pen or mouse); it keeps the spot where it was grabbed,
     // so a finger on the handle leaves the glass in sight. Dragging anywhere else still scrolls the map.
-    let drag = null;
+    let drag = null, skipClick = false;
     lens.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); // no page scroll from the glass (iOS)
     lens.addEventListener('pointerdown', e => {
-      if (e.pointerType === 'mouse') return;
+      skipClick = false;
+      if (held || e.button > 0) return; // a glass that follows the mouse is put down by the click
       e.preventDefault();
       const p = toMap(e);
-      drag = { id: e.pointerId, dx: x - p.x, dy: y - p.y };
+      drag = { id: e.pointerId, dx: x - p.x, dy: y - p.y, cx: e.clientX, cy: e.clientY, moved: false };
       lens.classList.add('held');
-      tmap.classList.add('lens-used');
+      tmap.classList.add('lens-used', 'lens-drag');
       try { lens.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
     });
     lens.addEventListener('pointermove', e => {
       if (!drag || e.pointerId !== drag.id) return;
+      if (Math.abs(e.clientX - drag.cx) + Math.abs(e.clientY - drag.cy) > 4) drag.moved = true;
       const p = toMap(e);
       moveTo(p.x + drag.dx, p.y + drag.dy);
     });
-    const drop = e => { if (drag && e.pointerId === drag.id) { drag = null; lens.classList.remove('held'); } };
+    const drop = e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      skipClick = drag.moved; // a drag is not a click: it does not pick the glass up
+      drag = null;
+      lens.classList.remove('held');
+      tmap.classList.remove('lens-drag');
+    };
     lens.addEventListener('pointerup', drop);
     lens.addEventListener('pointercancel', drop);
-    if (!fine) {
-      const hint = tmap.querySelector('.lens-hint .hint-t');
-      if (hint) hint.textContent = 'גררו אותי';
-    }
 
-    // mouse: click to pick it up, it follows the pointer, click again to put it down
+    // mouse also: a plain click picks it up, it follows the pointer, a click puts it down
     if (fine) {
       const follow = e => { const p = toMap(e); moveTo(p.x, p.y); };
       const setHeld = on => {
@@ -210,7 +214,11 @@ document.addEventListener('DOMContentLoaded', () => {
       lens.setAttribute('tabindex', '0');
       lens.setAttribute('role', 'button');
       lens.setAttribute('aria-pressed', 'false');
-      lens.addEventListener('click', e => { e.stopPropagation(); setHeld(!held); if (held) follow(e); });
+      lens.addEventListener('click', e => {
+        e.stopPropagation();
+        if (skipClick) { skipClick = false; return; }
+        setHeld(!held); if (held) follow(e);
+      });
       tmap.addEventListener('pointermove', e => { if (held && e.pointerType === 'mouse') follow(e); });
       lens.addEventListener('keydown', e => {
         if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setHeld(!held); return; }

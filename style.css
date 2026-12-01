@@ -157,7 +157,7 @@ section.wrap{padding:72px 20px}
 @keyframes rise{0%{transform:translateY(4px);opacity:0}40%{opacity:.85}100%{transform:translateY(-6px);opacity:0}}
 .tmap .new-badge{animation:wiggle 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes wiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-5deg)}90%{transform:rotate(5deg)}}
-/* the magnifying glass: picked up with a mouse, or dragged with a finger, over the map */
+/* the magnifying glass: drag it (mouse or finger), or click to pick it up, over the map */
 .tmap .lens-view{pointer-events:none}
 .tmap .lens-hint{display:none}
 .tmap.lens-live .lens{pointer-events:visiblePainted;cursor:grab;outline:none;touch-action:none;-webkit-user-select:none;user-select:none}
@@ -169,6 +169,7 @@ section.wrap{padding:72px 20px}
 .tmap .lens.held .lens-body{transform:scale(1.07)}
 .tmap .lens.held .lens-shadow{transform:translate(8px,12px);opacity:.75}
 .tmap.lens-held,.tmap.lens-held *{cursor:none}
+.tmap.lens-drag,.tmap.lens-drag *{cursor:grabbing}
 .tmap .lens:focus-visible circle:first-of-type{stroke:#fff}
 /* "who is hiding" game */
 .tmap [data-find]{transform-box:fill-box;transform-origin:center}

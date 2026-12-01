@@ -193,7 +193,7 @@ section.wrap{padding:72px 20px}
 
 /* map teaser in the hero: a folded map that peeks open now and then */
 @media (min-width:701px){.hero-inner{padding-inline-end:250px}}
-.map-teaser{position:absolute;z-index:3;left:max(24px,calc(50% - 550px));bottom:118px;text-decoration:none;color:var(--ink);transform:rotate(-4deg)}
+.map-teaser{position:absolute;z-index:3;left:22px;bottom:118px;text-decoration:none;color:var(--ink);text-shadow:none;transform:rotate(-4deg)}
 .mt-card{position:relative;display:grid;justify-items:center;gap:2px;width:196px;padding:12px 12px 12px;background:var(--card);border-radius:12px;box-shadow:0 4px 0 var(--wood-2),0 14px 30px rgba(0,0,0,.35);animation:mtFloat 4.5s ease-in-out infinite}
 .mt-card::before{content:"";position:absolute;top:-10px;left:50%;width:70px;height:20px;margin-left:-35px;background:rgba(240,226,190,.9);transform:rotate(3deg);box-shadow:0 1px 2px rgba(0,0,0,.15)}
 .mt-map{width:170px;height:auto;overflow:visible;filter:drop-shadow(0 3px 2px rgba(60,35,10,.25))}
@@ -409,7 +409,7 @@ html[dir=rtl] .ticks li::before{transform:rotate(-45deg)}
   .pool-tag{top:21%;left:auto;right:12%}
   .pool-tag::after{left:auto;right:58%;transform:rotate(14deg)}
   /* the header and the bottom bar already carry the buttons on a phone */
-  .hero .btn,.map-teaser{display:none}
+  .hero .btn{display:none}
   .hero-sub{font-weight:600;text-shadow:0 1px 3px rgba(0,0,0,.8),0 0 14px rgba(0,0,0,.55)}
   .cabin-grid{grid-template-columns:1fr}
   .amen-grid{grid-template-columns:1fr}
@@ -424,13 +424,14 @@ html[dir=rtl] .ticks li::before{transform:rotate(-45deg)}
   .g-item{padding:5px}.g-item figcaption{inset:auto 5px 5px 5px}
   .cabin-card::before,.cabin-card::after{display:none}
   .hero-inner{padding-bottom:64px}
-  .map-teaser{bottom:58px;left:0;right:0;margin:0 auto;width:max-content;transform:rotate(-2deg)}
-  .mt-q,.mt-cta{white-space:nowrap}
-  .mt-card{grid-template-columns:auto 84px;justify-items:start;align-items:center;column-gap:12px;row-gap:0;width:auto;padding:8px 14px 8px 10px}
-  .mt-card::before{width:46px;height:14px;top:-7px;margin-left:-23px}
-  .mt-map{width:84px;grid-column:2;grid-row:1/span 2}
-  .mt-q{grid-column:1;grid-row:1;margin:0;font-size:1.15rem;align-self:end}
-  .mt-cta{grid-column:1;grid-row:2;font-size:.85rem;align-self:start}
+  /* on a phone the teaser is just the little folded map and a handwritten question, no card,
+     floating over the pool at the left, right above the text */
+  .map-teaser{bottom:100%;left:16px;margin-bottom:14px;transform:rotate(-6deg)}
+  .mt-card{width:auto;padding:0;gap:0;background:none;box-shadow:none}
+  .mt-card::before,.mt-cta{display:none}
+  .mt-map{width:96px;filter:drop-shadow(0 4px 6px rgba(0,0,0,.55))}
+  .mt-q{margin-top:2px;font-size:1.1rem;white-space:nowrap;color:#fff8e6;text-shadow:0 2px 5px rgba(0,0,0,.8),0 0 16px rgba(0,0,0,.5)}
+  .mt-q::after{content:" ←"}
   .gallery.collapsed{max-height:480px}
   .book-form{padding:20px}
   .sticky-bar{display:grid;grid-template-columns:1fr 1fr;position:fixed;bottom:0;left:0;right:0;z-index:60;box-shadow:0 -6px 20px rgba(0,0,0,.2)}

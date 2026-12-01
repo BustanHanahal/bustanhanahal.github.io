@@ -342,6 +342,7 @@
     <g id="citrus"><use href="#tree"/><circle cx="5" cy="-2" r="2.6" fill="#f08a24" stroke="#8a3e10" stroke-width=".8"/><circle cx="-5" cy="5" r="2.6" fill="#f08a24" stroke="#8a3e10" stroke-width=".8"/><circle cx="2" cy="7" r="2.6" fill="#f08a24" stroke="#8a3e10" stroke-width=".8"/></g>
     <g id="palm"><ellipse cx="4" cy="17" rx="10" ry="3" fill="#3d2a14" opacity=".16"/><path d="M0 17 q2 -10 0 -21" stroke="#7a5228" stroke-width="3.4" fill="none" stroke-linecap="round"/><g fill="#5f8f3a" stroke="#2c381a" stroke-width="1.1"><path d="M0 -4 q-10 -10 -22 -2 q12 -4 22 2z"/><path d="M0 -4 q10 -10 22 -2 q-12 -4 -22 2z"/><path d="M0 -4 q-4 -14 -16 -16 q10 4 16 16z"/><path d="M0 -4 q4 -14 16 -16 q-10 4 -16 16z"/><path d="M0 -4 q-1 -12 0 -20 q2 10 0 20z"/></g></g>
     <g id="bush"><circle r="7" fill="#5f8a44" stroke="#2c381a" stroke-width="1.3"/><circle cx="7" cy="2" r="6" fill="#6f9a4a" stroke="#2c381a" stroke-width="1.3"/></g>
+    <g id="boulder"><path d="M-15 5 q-3 -12 9 -15 q13 -3 19 6 q4 8 -4 12 q-11 5 -24 -3z" fill="#b8b09e" stroke="#5a5244" stroke-width="1.5" stroke-linejoin="round"/><path d="M-7 -6 q6 -3 11 1" stroke="#e4ded0" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
     <g id="rock"><path d="M-8 4 q-2 -8 6 -9 q8 -1 10 6 q1 5 -6 6 q-8 1 -10 -3z" fill="#b8b09e" stroke="#5a5244" stroke-width="1.3"/><path d="M-3 -3 q3 -2 6 0" stroke="#e2dccd" stroke-width="1.4" fill="none"/></g>
     <g id="reeds" stroke="#4f7a3a" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M0 0 q-2 -10 -6 -16 M3 0 q0 -12 2 -20 M6 0 q3 -8 8 -12"/><ellipse cx="5" cy="-18" rx="1.6" ry="4" fill="#7a5228" stroke="none"/></g>
     <g id="bale"><circle r="8" fill="#e8c56a" stroke="#8a6a2a" stroke-width="1.4"/><path d="M0 0 m-4 0 a4 4 0 1 1 4 4" fill="none" stroke="#b08a3a" stroke-width="1.2"/></g>
@@ -445,7 +446,7 @@
 
     <!-- orchard fill (behind everything) -->
     <g class="spot" data-photo="23" tabindex="0" role="button" aria-label="הבוסתן ועצי הפרי – פתיחת תמונה">
-      <use href="#citrus" x="64" y="316"/><use href="#treeD" x="72" y="488"/><use href="#citrus" x="98" y="512"/>
+      <use href="#citrus" x="58" y="298"/><use href="#treeD" x="72" y="488"/><use href="#citrus" x="98" y="512"/>
       <use href="#treeD" x="226" y="342"/><use href="#tree" x="318" y="342"/><use href="#citrus" x="420" y="452"/>
       <use href="#tree" x="452" y="430"/><use href="#citrus" x="412" y="300"/><use href="#tree" x="556" y="330"/>
       <use href="#treeD" x="660" y="420"/><use href="#tree" x="700" y="470"/><use href="#citrus" x="648" y="480"/><use href="#treeD" x="728" y="410"/>
@@ -454,19 +455,19 @@
     </g>
 
     <!-- the rock garden: the high corner behind the fish pond, rising toward the owners' house -->
-    <g class="rockery"><title>המסלעה: הפינה הגבוהה של המתחם, מאחורי אגם הדגים</title>
-      <!-- a raised mound: a soft shadow on the low side gives it height -->
-      <path d="M46 342 q18 -16 44 -10 q22 6 24 26 q2 14 -4 26 q8 16 0 30 q-12 14 -36 10 q-24 -2 -30 -14z" fill="#3d2a14" opacity=".14" transform="translate(5 5)"/>
-      <path d="M46 342 q18 -16 44 -10 q22 6 24 26 q2 14 -4 26 q8 16 0 30 q-12 14 -36 10 q-24 -2 -30 -14z" fill="#b9a47a" stroke="#7d6a46" stroke-width="1.6"/>
-      <path d="M54 350 q16 -10 36 -6 q14 4 14 18 q0 12 -6 22 q2 14 -8 20 q-16 6 -30 0 q-12 -8 -8 -24z" fill="#cdb98e"/>
-      <!-- stacked stones: big at the foot, smaller toward the top -->
-      <use href="#rock" transform="translate(60 418) scale(1.35)"/><use href="#rock" transform="translate(86 424) scale(1.2)"/><use href="#rock" transform="translate(106 402) scale(1.25)"/>
-      <use href="#rock" transform="translate(108 362) scale(1.1)"/><use href="#rock" transform="translate(52 384) scale(1.2)"/><use href="#rock" transform="translate(76 336) scale(1.05)"/>
-      <use href="#rock" transform="translate(70 394) scale(.9)"/><use href="#rock" transform="translate(92 382) scale(.8)"/><use href="#rock" transform="translate(80 360) scale(.75)"/>
-      <!-- rosemary and succulents between the stones -->
-      <g fill="#6f9a4a" stroke="#34401e" stroke-width=".9"><circle cx="62" cy="362" r="5"/><circle cx="96" cy="350" r="4.4"/><circle cx="58" cy="404" r="4"/><circle cx="96" cy="410" r="4.6"/><circle cx="84" cy="406" r="3.2"/></g>
-      <g fill="#8fb862"><circle cx="60" cy="360" r="2"/><circle cx="94" cy="348" r="1.8"/><circle cx="95" cy="408" r="1.8"/></g>
-      <g fill="#c77dbe"><circle cx="64" cy="364" r="1.2"/><circle cx="98" cy="352" r="1.2"/><circle cx="60" cy="406" r="1.2"/></g>
+    <g class="rockery"><title>המסלעה: משטח סלעי מוגבה מאחורי אגם הדגים</title>
+      <!-- a raised rocky shelf; the shadow on its low side gives it height -->
+      <path d="M38 334 Q70 322 102 330 Q122 340 120 368 Q122 396 106 414 Q72 422 38 416 Z" fill="#3d2a14" opacity=".16" transform="translate(4 6)"/>
+      <path d="M38 334 Q70 322 102 330 Q122 340 120 368 Q122 396 106 414 Q72 422 38 416 Z" fill="#d9ceb2" stroke="#8f8466" stroke-width="1.4"/>
+      <path d="M56 356 q10 4 20 0 M60 392 q12 -4 22 2" stroke="#bfb393" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <use href="#bush" x="66" y="374"/>
+      <!-- big boulders ringing the shelf's edge, around the back of the pond -->
+      <use href="#boulder" transform="translate(62 330) scale(1.05)"/>
+      <use href="#boulder" transform="translate(98 334) scale(1.15) rotate(12)"/>
+      <use href="#boulder" transform="translate(116 366) scale(1.1) rotate(70)"/>
+      <use href="#boulder" transform="translate(108 400) scale(1.15) rotate(-10)"/>
+      <use href="#boulder" transform="translate(74 414) scale(1.05)"/>
+      <use href="#boulder" transform="translate(46 412) scale(.9) rotate(-6)"/>
     </g>
 
     <!-- ===== water: upper pond, stream, duck lake ===== -->
@@ -482,7 +483,7 @@
       <path d="M174 388 L188 394 Q194 398 200 402" fill="none" stroke="#5aa3b8" stroke-width="15" stroke-linecap="round"/>
       <path class="flow" d="M174 388 L188 394 Q194 398 200 402" fill="none" stroke="#d6f0f4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 12"/>
       <path d="M134 384 q8 -6 16 0 M160 404 q8 -6 16 0" stroke="#c9eaf0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-      <use href="#rock" x="122" y="372"/><use href="#rock" x="146" y="420"/><use href="#reeds" x="116" y="404"/><use href="#reeds" x="182" y="372"/>
+      <use href="#rock" x="146" y="420"/><use href="#reeds" x="116" y="404"/><use href="#reeds" x="182" y="372"/>
       <g data-find="fish"><g class="swim mini"><use href="#fish" transform="translate(133 395) scale(.85)"/></g><g class="swim s2 mini"><use href="#fish" transform="translate(156 406) scale(-.85 .85)"/></g></g>
       <g data-find="turtle"><ellipse cx="156" cy="392" rx="13" ry="7" fill="#9a9384" stroke="#5a5244" stroke-width="1.2"/><g transform="translate(156 386) scale(1.25)"><ellipse rx="8" ry="6" fill="#f6f3ec" stroke="#6b6458" stroke-width="1.2"/><circle cx="9" cy="0" r="2.6" fill="#f6f3ec" stroke="#6b6458" stroke-width="1"/><path d="M-3 -6 v12 M3 -6 v12 M-8 0 h16" stroke="#c9c2b4" stroke-width=".9"/></g></g>
       <g data-find="turtle"><use href="#turtle" x="132" y="414"/></g>

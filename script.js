@@ -141,10 +141,11 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => targets.forEach(t => t.classList.remove('found')), 3000);
   }));
 
-  // little surprises: tap the trampoline, the parrots, the dog or the field kitchen
-  document.querySelectorAll('.tmap [data-poke]').forEach(el => el.addEventListener('click', () => {
+  // little surprises: tap the trampoline, the parrots, the dog, the kitchen, the peacock, the duck, the rabbits or the sign
+  document.querySelectorAll('.tmap [data-poke]').forEach(el => el.addEventListener('click', e => {
+    e.stopPropagation(); // an animal inside a photo spot plays instead of opening the photo
     el.classList.remove('poke'); void el.getBoundingClientRect(); el.classList.add('poke');
-    clearTimeout(el.pokeT); el.pokeT = setTimeout(() => el.classList.remove('poke'), 1800);
+    clearTimeout(el.pokeT); el.pokeT = setTimeout(() => el.classList.remove('poke'), +el.dataset.pokeMs || 1800);
   }));
 
   /* ---------- magnifying glass: pick it up and look closer (mouse and keyboard), or drag it with a finger ---------- */

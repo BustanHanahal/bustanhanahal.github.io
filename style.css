@@ -157,10 +157,10 @@ section.wrap{padding:72px 20px}
 @keyframes rise{0%{transform:translateY(4px);opacity:0}40%{opacity:.85}100%{transform:translateY(-6px);opacity:0}}
 .tmap .new-badge{animation:wiggle 3.4s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 @keyframes wiggle{0%,80%,100%{transform:rotate(0)}85%{transform:rotate(-5deg)}90%{transform:rotate(5deg)}}
-/* the magnifying glass: with a mouse it can be picked up and moved over the map */
+/* the magnifying glass: picked up with a mouse, or dragged with a finger, over the map */
 .tmap .lens-view{pointer-events:none}
 .tmap .lens-hint{display:none}
-.tmap.lens-live .lens{pointer-events:visiblePainted;cursor:grab;outline:none}
+.tmap.lens-live .lens{pointer-events:visiblePainted;cursor:grab;outline:none;touch-action:none;-webkit-user-select:none;user-select:none}
 .tmap.lens-live .lens-hint{display:inline}
 .tmap.lens-used .lens-hint{display:none}
 .tmap .hint-t{font-size:15px;fill:#5a3b1e;stroke-width:0}

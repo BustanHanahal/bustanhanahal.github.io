@@ -141,7 +141,7 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => targets.forEach(t => t.classList.remove('found')), 3000);
   }));
 
-  /* ---------- magnifying glass: pick it up and look closer (mouse and keyboard; on touch it just lies there) ---------- */
+  /* ---------- magnifying glass: pick it up and look closer (mouse and keyboard), or drag it with a finger ---------- */
   const tmap = document.querySelector('.tmap');
   const lens = tmap && tmap.querySelector('.lens');
   // The glass shows a real copy of the sheet: a <use> copy loses the page's CSS (wrong font, black signs).
@@ -157,7 +157,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
     lens.querySelector('.lens-view').replaceChildren(copy);
   }
-  if (lens && matchMedia('(hover:hover) and (pointer:fine)').matches) {
+  if (lens) {
     const view = lens.querySelector('.lens-view');
     const K = 1.7;
     let x = 466, y = 662, held = false;
@@ -166,29 +166,59 @@ document.addEventListener('DOMContentLoaded', () => {
       lens.setAttribute('transform', `translate(${x} ${y})`);
       view.setAttribute('transform', `scale(${K}) translate(${-x} ${-y})`);
     };
-    const follow = e => {
-      const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(tmap.getScreenCTM().inverse());
-      x = clamp(p.x, 0, 1200); y = clamp(p.y, 0, 720); place();
-    };
-    const setHeld = on => {
-      held = on;
-      lens.classList.toggle('held', on);
-      tmap.classList.toggle('lens-held', on);
-      tmap.classList.add('lens-used');
-      lens.setAttribute('aria-pressed', String(on));
-    };
+    const toMap = e => new DOMPoint(e.clientX, e.clientY).matrixTransform(tmap.getScreenCTM().inverse());
+    const moveTo = (px, py) => { x = clamp(px, 0, 1200); y = clamp(py, 0, 720); place(); };
+    const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
     tmap.classList.add('lens-live');
-    lens.setAttribute('tabindex', '0');
-    lens.setAttribute('role', 'button');
-    lens.setAttribute('aria-pressed', 'false');
-    lens.addEventListener('click', e => { e.stopPropagation(); setHeld(!held); if (held) follow(e); });
-    tmap.addEventListener('pointermove', e => { if (held) follow(e); });
-    lens.addEventListener('keydown', e => {
-      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setHeld(!held); return; }
-      const d = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key];
-      if (d && held) { e.preventDefault(); x = clamp(x + d[0], 0, 1200); y = clamp(y + d[1], 0, 720); place(); }
+
+    // finger or pen: press on the glass and drag it; it keeps the spot where it was grabbed,
+    // so a finger on the handle leaves the glass in sight. Dragging anywhere else still scrolls the map.
+    let drag = null;
+    lens.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); // no page scroll from the glass (iOS)
+    lens.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse') return;
+      e.preventDefault();
+      const p = toMap(e);
+      drag = { id: e.pointerId, dx: x - p.x, dy: y - p.y };
+      lens.classList.add('held');
+      tmap.classList.add('lens-used');
+      try { lens.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
     });
-    document.addEventListener('keydown', e => { if (held && e.key === 'Escape') setHeld(false); });
+    lens.addEventListener('pointermove', e => {
+      if (!drag || e.pointerId !== drag.id) return;
+      const p = toMap(e);
+      moveTo(p.x + drag.dx, p.y + drag.dy);
+    });
+    const drop = e => { if (drag && e.pointerId === drag.id) { drag = null; lens.classList.remove('held'); } };
+    lens.addEventListener('pointerup', drop);
+    lens.addEventListener('pointercancel', drop);
+    if (!fine) {
+      const hint = tmap.querySelector('.lens-hint .hint-t');
+      if (hint) hint.textContent = 'גררו אותי';
+    }
+
+    // mouse: click to pick it up, it follows the pointer, click again to put it down
+    if (fine) {
+      const follow = e => { const p = toMap(e); moveTo(p.x, p.y); };
+      const setHeld = on => {
+        held = on;
+        lens.classList.toggle('held', on);
+        tmap.classList.toggle('lens-held', on);
+        tmap.classList.add('lens-used');
+        lens.setAttribute('aria-pressed', String(on));
+      };
+      lens.setAttribute('tabindex', '0');
+      lens.setAttribute('role', 'button');
+      lens.setAttribute('aria-pressed', 'false');
+      lens.addEventListener('click', e => { e.stopPropagation(); setHeld(!held); if (held) follow(e); });
+      tmap.addEventListener('pointermove', e => { if (held && e.pointerType === 'mouse') follow(e); });
+      lens.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setHeld(!held); return; }
+        const d = { ArrowLeft: [-24, 0], ArrowRight: [24, 0], ArrowUp: [0, -24], ArrowDown: [0, 24] }[e.key];
+        if (d && held) { e.preventDefault(); moveTo(x + d[0], y + d[1]); }
+      });
+      document.addEventListener('keydown', e => { if (held && e.key === 'Escape') setHeld(false); });
+    }
   }
 
   /* ---------- hero map teaser ---------- */

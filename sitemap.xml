@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://bustanhanahal.github.io/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-10</lastmod>
     <image:image><image:loc>https://bustanhanahal.github.io/assets/gallery/01.webp</image:loc></image:image>
     <image:image><image:loc>https://bustanhanahal.github.io/assets/gallery/02.webp</image:loc></image:image>
     <image:image><image:loc>https://bustanhanahal.github.io/assets/gallery/03.webp</image:loc></image:image>
@@ -31,5 +31,10 @@
     <image:image><image:loc>https://bustanhanahal.github.io/assets/gallery/26.webp</image:loc></image:image>
     <image:image><image:loc>https://bustanhanahal.github.io/assets/gallery/27.webp</image:loc></image:image>
     <image:image><image:loc>https://bustanhanahal.github.io/assets/gallery/28.webp</image:loc></image:image>
+    <image:image><image:loc>https://bustanhanahal.github.io/assets/gallery/29.webp</image:loc></image:image>
+    <image:image><image:loc>https://bustanhanahal.github.io/assets/gallery/30.webp</image:loc></image:image>
+    <image:image><image:loc>https://bustanhanahal.github.io/assets/gallery/31.webp</image:loc></image:image>
+    <image:image><image:loc>https://bustanhanahal.github.io/assets/gallery/32.webp</image:loc></image:image>
+    <image:image><image:loc>https://bustanhanahal.github.io/assets/gallery/33.webp</image:loc></image:image>
   </url>
 </urlset>

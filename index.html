@@ -35,7 +35,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Rubik+Dirt&display=swap&text=%D7%90%D7%91%D7%92%D7%93%D7%94%D7%95%D7%96%D7%97%D7%98%D7%99%D7%9A%D7%9B%D7%9C%D7%9D%D7%9E%D7%9F%D7%A0%D7%A1%D7%A2%D7%A3%D7%A4%D7%A5%D7%A6%D7%A7%D7%A8%D7%A9%D7%AA%20%3F%21.%2C%3A%22%27%D6%BE-%E2%80%93" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap&text=%D7%90%D7%91%D7%92%D7%93%D7%94%D7%95%D7%96%D7%97%D7%98%D7%99%D7%9A%D7%9B%D7%9C%D7%9D%D7%9E%D7%9F%D7%A0%D7%A1%D7%A2%D7%A3%D7%A4%D7%A5%D7%A6%D7%A7%D7%A8%D7%A9%D7%AA%20%3F%21.%2C%3A%22%27%D6%BE-%E2%80%93%28%29%C2%B70123456789%E2%86%92%E2%86%90" rel="stylesheet">
 <link rel="preload" as="image" imagesrcset="assets/gallery/hero/01-800.webp 800w, assets/gallery/hero/01-1200.webp 1200w, assets/gallery/01.webp 1600w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=d58ab81b">
+<link rel="stylesheet" href="style.css?v=f3b46d9e">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -501,6 +501,9 @@
     <pattern id="lawn" width="34" height="30" patternUnits="userSpaceOnUse">
       <rect width="34" height="30" fill="#a6cf6e"/><path d="M5 10 q-.5 -2.5 -2 -4 M6.6 10 q0 -3 .6 -4.6 M24 19 q-.3 -2.6 -1.4 -4 M25.6 19 q.4 -2.4 1.8 -3.6 M14 27 q0 -2.8 -.8 -4.2" stroke="#86b44e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
     </pattern>
+    <filter id="soften" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.3"/></filter>
+    <path id="blade" d="M0 0q-.5-2.5-2-4M1.6 0q0-3 .6-4.6M3.2 0q.4-2.4 1.8-3.6" stroke="#86b44e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+    <mask id="lawnFade" maskUnits="userSpaceOnUse" x="470" y="320" width="120" height="150"><path d="M513 351 C 511 342 523 339 535 340 C 549 340 563 337 567 347 C 573 358 568 372 570 389 C 572 409 571 429 565 441 C 559 453 541 450 526 452 C 512 453 507 445 506 431 C 505 417 511 404 508 390 C 505 375 515 363 513 351 Z" fill="#fff" filter="url(#soften)"/><path d="M600 338 C 570 360 556 400 552 440 C 548 460 538 470 528 478" fill="none" stroke="#000" stroke-width="12" stroke-linecap="round"/></mask>
     <pattern id="planks" width="9" height="9" patternUnits="userSpaceOnUse">
       <rect width="9" height="9" fill="#d9ab6a"/><path d="M0 0.5 h9" stroke="#a87a42" stroke-width="1.3"/>
     </pattern>
@@ -754,13 +757,13 @@
       <!-- bridge 2: plain wood like bridge 1, a little redder (owner, 11.12) --><g transform="translate(365 386) rotate(4)"><path d="M-9.8 -21.2q0-.6 .6-.6q.6-.1 9.2-.3q8.6-.2 9.1 .1q.6 .3 .7 .9q0 .5 .1 10.8q0 10.3 .2 20.6q.1 10.3 0 11q-.1 .7-.8 .7q-.7 0-9.3 .1q-8.6 0-9.2-.2q-.6-.1-.7-.7q-.2-.6 .1-10.9q.2-10.3 0-20.6q-.1-10.3 0-10.9z" fill="url(#planks)" stroke="#3d2a14" stroke-width="1.6"/><path d="M-11 -22 v44 M11 -22 v44" stroke="#8e4a2c" stroke-width="3"/><g fill="#5a2a16"><rect x="-12.8" y="-17.8" width="3.6" height="3.6" rx=".6"/><rect x="-12.8" y="-6.8" width="3.6" height="3.6" rx=".6"/><rect x="-12.8" y="4.2" width="3.6" height="3.6" rx=".6"/><rect x="-12.8" y="14.2" width="3.6" height="3.6" rx=".6"/><rect x="9.2" y="-17.8" width="3.6" height="3.6" rx=".6"/><rect x="9.2" y="-6.8" width="3.6" height="3.6" rx=".6"/><rect x="9.2" y="4.2" width="3.6" height="3.6" rx=".6"/><rect x="9.2" y="14.2" width="3.6" height="3.6" rx=".6"/></g><g fill="#c99a5c" stroke="#3d2a14" stroke-width="1.1"><rect x="-13" y="-25" width="26" height="4.2" rx="1"/><rect x="-13" y="20.8" width="26" height="4.2" rx="1"/></g></g>
     </g>
     <g class="spot" data-photo="20" tabindex="0" role="button" aria-label="אגם הברווזים – פתיחת תמונה">
-      <!-- the duck lake sits in a raised earthen bank (owner, 11.12): a grassy mound with an earth rim at the water, and only then the stone row --><path d="M392 360 q2 -32 38 -32 q38 2 40 30 q0 32 -40 34 q-40 0 -38 -32z" transform="translate(433.2 364.4) scale(1.0) translate(-431 -361)" fill="#3d2a14" opacity=".2"/><path d="M392 360 q2 -32 38 -32 q38 2 40 30 q0 32 -40 34 q-40 0 -38 -32z" transform="translate(431 361) scale(1.0) translate(-431 -361)" fill="#b9cc82" stroke="#5f7a32" stroke-width="1.3"/><path d="M392 360 q2 -32 38 -32 q38 2 40 30 q0 32 -40 34 q-40 0 -38 -32z" transform="translate(430 359.8) scale(0.95) translate(-431 -361)" fill="none" stroke="#e1ecbd" stroke-width="2.6" stroke-dasharray="44 200" stroke-dashoffset="-146" stroke-linecap="round"/><g fill="#6f9a4a"><use href="#sprout" x="447.5" y="334.8"/><use href="#sprout" x="424.9" y="331.8"/><use href="#sprout" x="400.6" y="346.1"/><use href="#sprout" x="465.6" y="366.2"/><use href="#sprout" x="453.6" y="383.8"/><use href="#sprout" x="424.9" y="390.2"/><use href="#sprout" x="461.4" y="346.1"/></g><circle cx="435.8" cy="332.2" r="1.1" fill="#f2d03a"/><circle cx="460.8" cy="376.7" r="1.1" fill="#e0533a"/><circle cx="409.4" cy="337.6" r="1.1" fill="#f6f3ec"/><circle cx="438.1" cy="389.4" r="1.1" fill="#c77dbe"/><circle cx="455.8" cy="340.0" r="1.1" fill="#f6f3ec"/><path d="M392 360 q2 -32 38 -32 q38 2 40 30 q0 32 -40 34 q-40 0 -38 -32z" transform="translate(431 361) scale(0.77) translate(-431 -361)" fill="#b08c55" stroke="#7a5a2e" stroke-width=".9"/><path d="M392 360 q2 -32 38 -32 q38 2 40 30 q0 32 -40 34 q-40 0 -38 -32z" transform="translate(431 361) scale(0.69) translate(-431 -361)" fill="#5aa3b8" stroke="#2c6575" stroke-width="2.4"/>
+      <!-- the duck lake sits in a raised earthen bank (owner, 11.12): an earth lip below a grassy top, an earth rim at the water, and only then the stone row --><path d="M392 360 Q394 328 430 328 C 440 328 446 332 452 331 C 466 327 482 330 487 342 C 490 350 488 356 492 360 C 501 363 504 375 497 382 C 492 386 489 388 487 392 C 481 401 466 401 452 395 C 445 392 438 392 430 392 Q390 392 392 360 Z" transform="translate(3 6)" fill="#3d2a14" opacity=".15"/><path d="M392 360 Q394 328 430 328 C 440 328 446 332 452 331 C 466 327 482 330 487 342 C 490 350 488 356 492 360 C 501 363 504 375 497 382 C 492 386 489 388 487 392 C 481 401 466 401 452 395 C 445 392 438 392 430 392 Q390 392 392 360 Z" transform="translate(0 3.5)" fill="#a9824e" stroke="#6b4a24" stroke-width="1.1"/><path d="M392 360 Q394 328 430 328 C 440 328 446 332 452 331 C 466 327 482 330 487 342 C 490 350 488 356 492 360 C 501 363 504 375 497 382 C 492 386 489 388 487 392 C 481 401 466 401 452 395 C 445 392 438 392 430 392 Q390 392 392 360 Z" fill="#b9cc82" stroke="#5f7a32" stroke-width="1.3"/><g fill="#6f9a4a"><use href="#sprout" x="478" y="343"/><use href="#sprout" x="482" y="388"/><use href="#sprout" x="466" y="396"/></g><circle cx="472" cy="337" r="1.1" fill="#f6f3ec"/><circle cx="486" cy="379" r="1.1" fill="#f2d03a"/><path d="M392 360 q2 -32 38 -32 q38 2 40 30 q0 32 -40 34 q-40 0 -38 -32z" transform="translate(430 359.8) scale(0.95) translate(-431 -361)" fill="none" stroke="#e1ecbd" stroke-width="2.6" stroke-dasharray="44 200" stroke-dashoffset="-146" stroke-linecap="round"/><g fill="#6f9a4a"><use href="#sprout" x="447.5" y="334.8"/><use href="#sprout" x="424.9" y="331.8"/><use href="#sprout" x="400.6" y="346.1"/><use href="#sprout" x="465.6" y="366.2"/><use href="#sprout" x="453.6" y="383.8"/><use href="#sprout" x="424.9" y="390.2"/><use href="#sprout" x="461.4" y="346.1"/></g><circle cx="435.8" cy="332.2" r="1.1" fill="#f2d03a"/><circle cx="460.8" cy="376.7" r="1.1" fill="#e0533a"/><circle cx="409.4" cy="337.6" r="1.1" fill="#f6f3ec"/><circle cx="438.1" cy="389.4" r="1.1" fill="#c77dbe"/><circle cx="455.8" cy="340.0" r="1.1" fill="#f6f3ec"/><path d="M392 360 q2 -32 38 -32 q38 2 40 30 q0 32 -40 34 q-40 0 -38 -32z" transform="translate(431 361) scale(0.77) translate(-431 -361)" fill="#b08c55" stroke="#7a5a2e" stroke-width=".9"/><path d="M392 360 q2 -32 38 -32 q38 2 40 30 q0 32 -40 34 q-40 0 -38 -32z" transform="translate(431 361) scale(0.69) translate(-431 -361)" fill="#5aa3b8" stroke="#2c6575" stroke-width="2.4"/>
       <!-- the stream's mouth, drawn over the lake's outline so the water runs straight in -->
       <path d="M386 387.6q2.9 6.2 5.6 4.7q2.8-1.5 5.2-3.3q2.5-1.8 5-3.7q2.4-1.9 4.5-3.8q2.2-1.9 4.1-3.5q1.9-1.6 3.9-2.9q2-1.3 4.3-2.3q2.4-1.1-1.6-7.8q-4-6.8-6.5-5.1q-2.5 1.6-4.9 3.5q-2.4 2-4.5 4.1q-2.2 2-4 3.9q-1.9 1.9-3.7 3.5q-1.9 1.5-4 2.8q-2.1 1.2-4.2 2.4q-2.1 1.2.8 7.5z" fill="#5aa3b8"/>
       <path d="M413 356 q7 -5 14 0 M432 371 q7 -5 14 0" stroke="#c9eaf0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
       <use href="#rock" x="466" y="344"/><use href="#reeds" x="460" y="384"/><use href="#reeds" x="400" y="338"/>
-      <g data-find="ducks"><g class="bob"><use href="#duck" x="421" y="364"/></g><g class="bob b2"><use href="#duck" x="443" y="354"/></g></g>
-      <text class="lbl small" x="434" y="411">אגם הברווזים</text>
+      <g data-find="ducks"><g class="bob"><use href="#duck" x="421" y="364"/></g><g class="bob b2"><use href="#duck" x="443" y="354"/></g><use href="#duck" transform="translate(494 375) scale(.72)"/></g>
+      <text class="lbl small" x="436" y="414">אגם הברווזים</text>
     </g>
 
     <!-- ===== synagogue + dining room ===== -->
@@ -862,17 +865,19 @@
 
     <!-- lawn + fence -->
     <g class="spot" data-photo="29" tabindex="0" role="button" aria-label="המדשאה: טרמפולינה ועץ ערבה – פתיחת תמונה">
-      <path d="M480.5 350.9q.4-3.1 4.9-7.4q4.5-4.2 7.5-4.8q3.1-.6 13.1-.6q10 .1 20 0q10 0 13 .6q3.1 .7 7.6 4.8q4.6 4.2 5.1 7.4q.5 3.1 .1 15.8q-.4 12.6-.1 25.3q.2 12.7 .4 25.3q.2 12.7-.6 15.8q-.7 3-5 7.3q-4.4 4.3-7.4 5.1q-3.1 .7-13.1 .7q-10 0-20-.1q-10-.1-13.2-.5q-3.1-.3-7.6-4.8q-4.4-4.5-4.7-7.6q-.2-3.2-.6-15.9q-.3-12.6 .1-25.3q.4-12.7 .2-25.3q-.2-12.7 .3-15.8z" fill="url(#lawn)" stroke="#6f9a4a" stroke-width="2"/>
+      <!-- the lawn has no outline: lush grass that fades softly into the yard (owner, 11.12) -->
+      <rect x="470" y="320" width="120" height="150" fill="url(#lawn)" mask="url(#lawnFade)" opacity=".85" pointer-events="none"/>
+      <path d="M513 351 C 511 342 523 339 535 340 C 549 340 563 337 567 347 C 573 358 568 372 570 389 C 572 409 571 429 565 441 C 559 453 541 450 526 452 C 512 453 507 445 506 431 C 505 417 511 404 508 390 C 505 375 515 363 513 351 Z" fill="#000" fill-opacity="0"/>
+      <g pointer-events="none"><use href="#blade" x="510" y="350"/><use href="#blade" x="507" y="375"/><use href="#blade" x="509" y="400"/><use href="#blade" x="507" y="425"/><use href="#blade" x="515" y="447"/><use href="#blade" x="535" y="452"/><use href="#blade" x="556" y="447"/><use href="#blade" x="569" y="425"/><use href="#blade" x="570" y="395"/><use href="#blade" x="568" y="365"/><use href="#blade" x="560" y="342"/><use href="#blade" x="538" y="338"/></g>
       <!-- the weeping willow at the lawn's corner -->
       <use href="#willow" transform="translate(541 346) scale(.92)"/>
-      <text class="lbl small" x="522" y="402">המדשאה</text>
     </g>
     <!-- the boundary fence: posts, with two rails running between them (nothing crosses); a gap between the posts at 351 and 366 lets the footpath from the parking through -->
     <path d="M577.6 279V290M580.4 279V290M577.6 297V308M580.4 297V308M577.6 315V326M580.4 315V326M577.6 333V344M580.4 333V344M577.6 373V380M580.4 373V380M577.6 387V398M580.4 387V398M577.6 405V416M580.4 405V416M577.6 423V434M580.4 423V434" stroke="#8a5a2a" stroke-width="1.3"/>
     <g fill="#8a5a2a" stroke="#3d2a14" stroke-width="1"><rect x="576.6" y="272" width="5" height="7" rx="1.2"/><rect x="576.8" y="290" width="5" height="7" rx="1.2"/><rect x="576.9" y="308" width="5" height="7" rx="1.2"/><rect x="577" y="326" width="5" height="7" rx="1.2"/><rect x="576.8" y="344" width="5" height="7" rx="1.2"/><rect x="577" y="366" width="5" height="7" rx="1.2"/><rect x="575.9" y="380" width="5" height="7" rx="1.2"/><rect x="576.5" y="398" width="5" height="7" rx="1.2"/><rect x="577" y="416" width="5" height="7" rx="1.2"/><rect x="576.7" y="434" width="5" height="7" rx="1.2"/></g>
 
     <!-- the trampoline stands on the lawn; tapping it bounces it -->
-    <g data-poke="bounce"><title>טרמפולינה</title>
+    <g data-poke="bounce"><title>טרמפולינה</title><g transform="translate(22 16)">
       <!-- seen from above: the black mat, its blue pad, and the safety net on its ring of posts (photo 26) -->
       <ellipse cx="514" cy="370" rx="19" ry="13" fill="#3d2a14" opacity=".14"/>
       <path d="M527.9 361.3q2.7 3.9 1 8.1q-1.7 4.2-7.1 6.3q-5.5 2.1-11.9 2.2q-6.5 .2-11-3.2q-4.6-3.3-5-7.9q-.4-4.5 3.6-8q4-3.6 10.2-4.2q6.3-.7 11.9 1q5.7 1.8 8.3 5.7z" fill="#dfe6d8" fill-opacity=".35" stroke="#9a9a94" stroke-width="1.1" stroke-dasharray="1.4 2.2"/>
@@ -880,13 +885,12 @@
       <path d="M522.7 367.9q-1.5 2.8-5.4 4.3q-3.9 1.5-8.3 .6q-4.4-.8-6.6-3.4q-2.3-2.5-1.1-5.5q1.1-2.9 5.3-4.2q4.1-1.4 8.6-.7q4.4 .7 6.7 3.4q2.3 2.7 .8 5.5z" fill="#2a2a2a"/>
       <path d="M505 362.6q4 -2 9 -1.6" stroke="#5a5a5a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
       <g fill="#2a2a2a"><circle cx="530.6" cy="366" r="1.5"/><circle cx="525.2" cy="374.9" r="1.5"/><circle cx="512" cy="378.6" r="1.5"/><circle cx="498.8" cy="374.9" r="1.5"/><circle cx="493.4" cy="366" r="1.5"/><circle cx="498.8" cy="357.1" r="1.5"/><circle cx="512" cy="353.4" r="1.5"/><circle cx="525.2" cy="357.1" r="1.5"/></g>
-    </g>
+    </g></g>
 
     <g><title>מסלעה קטנה: מדרגה בין אגם הברווזים למדשאה</title>
-      <path d="M481 336 q9 30 -1 64" stroke="#3d2a14" stroke-width="5" opacity=".13" fill="none" stroke-linecap="round"/>
-      <use href="#boulder" transform="translate(474 338) scale(.5)"/><use href="#boulder" transform="translate(478 351) scale(.55) rotate(70)"/>
-      <use href="#boulder" transform="translate(479 365) scale(.5) rotate(-10)"/><use href="#boulder" transform="translate(477 379) scale(.55)"/><use href="#boulder" transform="translate(471 392) scale(.5) rotate(10)"/>
-      <g transform="translate(473 391)"><title>עגלת פרחים על המסלעה</title>
+      <!-- the stone row follows the raised bank around its east side, bulging out around the ducks' bump; sizes vary like real stones -->
+      <use href="#boulder" transform="translate(465 326) scale(.36) rotate(-8)"/><use href="#boulder" transform="translate(478 329) scale(.48) rotate(14)"/><use href="#rock" transform="translate(487 334) scale(.4)"/><use href="#boulder" transform="translate(493 343) scale(.38) rotate(62)"/><use href="#boulder" transform="translate(497 355) scale(.33) rotate(-20)"/><use href="#boulder" transform="translate(507 366) scale(.55) rotate(70)"/><use href="#boulder" transform="translate(507 380) scale(.52) rotate(100)"/><use href="#boulder" transform="translate(500 391) scale(.36) rotate(-12)"/><use href="#boulder" transform="translate(493 397) scale(.42) rotate(8)"/>
+      <g transform="translate(510 404)"><title>עגלת פרחים על המסלעה</title>
         <path d="M7 0 l5 -3" stroke="#3d2a14" stroke-width="1.2" stroke-linecap="round"/>
         <g fill="#6f9a4a" stroke="#34401e" stroke-width=".7"><circle cx="-3.4" cy="-3" r="2.6"/><circle cx="1.6" cy="-3.6" r="2.8"/><circle cx="5" cy="-2" r="2"/></g>
         <g><circle cx="-3" cy="-4" r=".9" fill="#e0533a"/><circle cx="2" cy="-5" r=".9" fill="#f2d03a"/><circle cx="4.6" cy="-2.8" r=".8" fill="#c77dbe"/></g>
@@ -895,7 +899,7 @@
       </g>
     </g>
 
-    <g data-poke="spin"><title>השלט הכחול על המדשאה: לחצו והחיצים יסתובבו</title><g transform="translate(41 84)"><!-- it stands on the lawn's far side, toward Tut (owner, 11.12) -->
+    <g data-poke="spin"><title>השלט הכחול על המדשאה: לחצו והחיצים יסתובבו</title><g transform="translate(43 92)"><!-- it stands on the lawn's far side, toward Tut (owner, 11.12) -->
       <ellipse cx="495" cy="354" rx="4" ry="1.4" fill="#3d2a14" opacity=".2"/>
       <rect x="493.8" y="333" width="2.6" height="21" rx="1" fill="#2f6fae" stroke="#1f3d5c" stroke-width=".7"/>
       <g class="sign-arrows" fill="#3f86c8" stroke="#1f3d5c" stroke-width=".7" stroke-linejoin="round">
@@ -1001,21 +1005,31 @@
 
     <!-- ===== flow spa ===== -->
     <g class="spot" data-photo="8" tabindex="0" role="button" aria-label="ספא הזרמים המחומם – פתיחת תמונה">
-      <!-- a closed pavilion (photos 02, 03): a black roof edge, white curtains on three sides, the warm pool inside -->
-      <path d="M560 462.8q.2-.6 .8-.7q.6-.2 10.8 0q10.2 .2 20.4 0q10.2-.2 20.4-.1q10.2 .2 11 0q.7-.1 .6 .6q-.2 .8 .1 11q.3 10.2 .3 20.4q-.1 10.2-.3 20.4q-.2 10.2-.3 10.8q0 .6-.6 .7q-.6 .1-10.8-.1q-10.2-.1-20.4-.3q-10.2-.1-20.4 .2q-10.2 .3-11 .4q-.7 0-.7-.7q0-.8 .1-11q.1-10.2-.1-20.4q-.2-10.2-.2-20.4q.1-10.2 .3-10.8z" fill="#f6f3ec" stroke="#3d2a14" stroke-width="2.2"/>
-      <path d="M561 470h62v6q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-1.4 1.6 -2 1z" fill="#e9e4da"/>
-      <path d="M561.2 476v49h5.6q-2.4 -3 0 -6q-2.4 -3 0 -6q-2.4 -3 0 -6q-2.4 -3 0 -6q-2.4 -3 0 -6q-2.4 -3 0 -6q-2.4 -3 0 -6q-2.4 -3 0 -7z M622.8 476v49h-5.6q2.4 -3 0 -6q2.4 -3 0 -6q2.4 -3 0 -6q2.4 -3 0 -6q2.4 -3 0 -6q2.4 -3 0 -6q2.4 -3 0 -6q2.4 -3 0 -7z" fill="#e9e4da"/>
-      <path d="M558 459q34 -3 68 0v9q-34 2 -68 0z" fill="#3a3a3a" stroke="#3d2a14" stroke-width="1.4" stroke-linejoin="round"/>
-      <path d="M566.4 494.5q.5-1.4 2.5-3.7q2-2.3 3.5-2.6q1.6-.2 10.6-.1q9 .1 18-.1q9-.2 10.6 .1q1.6 .2 3.5 2.6q1.9 2.4 2.5 3.8q.6 1.5 .5 7.5q-.1 6-.3 7.6q-.1 1.6-2.5 3.5q-2.4 1.9-3.9 2.3q-1.4 .4-10.4 .4q-9 0-18 .2q-9 .2-10.5-.2q-1.6-.4-4-2.5q-2.4-2-2.4-3.7q-.1-1.6-.2-7.6q-.1-6 .5-7.5z" fill="#4fb0d8" stroke="#1f4a6a" stroke-width="2"/>
+      <!-- photos 02, 03: a white swim spa with turquoise water, curtained on three sides, open toward the path. Warm and inviting: a wooden floor, a soft amber glow, towels by the steps -->
+      <path d="M561 465q31 -3 62 0q2 34 0 70q-31 3 -62 0q-2 -36 0 -70z" transform="translate(2 3)" fill="#3d2a14" opacity=".18"/>
+      <path d="M561 465q31 -3 62 0q2 34 0 70q-31 3 -62 0q-2 -36 0 -70z" fill="#a98a62" stroke="#3d2a14" stroke-width="1.8" stroke-linejoin="round"/>
+      <ellipse cx="590" cy="500" rx="26" ry="28" fill="#ffd27a" opacity=".22"/>
+      <!-- soft curtains, cream and grey, gathered in folds; the front is open and the corners are tied back -->
+      <path d="M561.5 466 h10.2 v11 q-2.6 2 -5.1 0 q-2.6 2 -5.1 0z" fill="#f6f0e2" stroke="#5a5244" stroke-width=".7"/><path d="M571.7 466 h10.2 v11 q-2.5 2 -5.1 0 q-2.5 2 -5.1 0z" fill="#8d8a84" stroke="#5a5244" stroke-width=".7"/><path d="M581.9 466 h10.2 v11 q-2.6 2 -5.1 0 q-2.6 2 -5.1 0z" fill="#f6f0e2" stroke="#5a5244" stroke-width=".7"/><path d="M592.1 466 h10.2 v11 q-2.5 2 -5.1 0 q-2.5 2 -5.1 0z" fill="#8d8a84" stroke="#5a5244" stroke-width=".7"/><path d="M602.3 466 h10.2 v11 q-2.6 2 -5.1 0 q-2.6 2 -5.1 0z" fill="#f6f0e2" stroke="#5a5244" stroke-width=".7"/><path d="M612.5 466 h10.0 v11 q-2.5 2 -5.0 0 q-2.5 2 -5.0 0z" fill="#8d8a84" stroke="#5a5244" stroke-width=".7"/>
+      <path d="M561.5 472v40q4 -6 2.4 -12q2.4 -6 0 -12q2.4 -6 0 -10z" fill="#ece4d2" stroke="#8a8070" stroke-width=".8"/>
+      <path d="M622.5 472v40q-4 -6 -2.4 -12q-2.4 -6 0 -12q-2.4 -6 0 -10z" fill="#ece4d2" stroke="#8a8070" stroke-width=".8"/>
+      <path d="M562 512q3 3 7 2M622 512q-3 3 -7 2" stroke="#c98a3a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+      <path d="M560 464.6q32 -3.4 64 0" stroke="#5a5650" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+      <!-- the white tub and its turquoise water -->
+      <rect x="566" y="480" width="42" height="44" rx="7" fill="#fdfbf6" stroke="#3d2a14" stroke-width="1.6"/>
+      <rect x="570.5" y="484.5" width="33" height="35" rx="4.5" fill="#7fd2dc" stroke="#2c6575" stroke-width="1.4"/>
+      <path d="M597 485.5h4a2 2 0 0 1 2 2v7h-6z" fill="#a9e2e7" opacity=".85"/>
+      <g fill="#e9fbfc"><circle cx="574" cy="490" r=".8"/><circle cx="574" cy="496" r=".8"/><circle cx="574" cy="502" r=".8"/><circle cx="574" cy="508" r=".8"/><circle cx="600" cy="502" r=".8"/><circle cx="600" cy="508" r=".8"/></g>
+      <!-- wooden steps up to the tub, and rolled towels -->
+      <g fill="#c9965a" stroke="#6b4423" stroke-width=".9"><rect x="610" y="500" width="7" height="11" rx="1"/><rect x="611.5" y="513" width="7" height="11" rx="1"/></g><path d="M610.5 503.7h6M610.5 507.3h6M612 516.7h6M612 520.3h6" stroke="#8a5a2a" stroke-width=".7"/>
+      <g stroke="#5a5244" stroke-width=".8"><rect x="566" y="526" width="9" height="4.4" rx="2.2" fill="#fdfbf6"/><rect x="567" y="530.4" width="9" height="4.4" rx="2.2" fill="#f2b8a0"/></g>
       <!-- the spa is on: jets swirl, bubbles rise, the water sways and warm steam drifts up -->
       <g class="spa-on">
-        <g class="spa-jets" fill="none" stroke="#e2f6fc" stroke-width="1.4"><circle cx="575" cy="508" r="3"/><circle cx="609" cy="496" r="3"/></g>
-        <path class="spa-wave" d="M576 501 q5 -5 10 0 t10 0 t10 0" stroke="#e2f6fc" stroke-width="1.8" fill="none" stroke-linecap="round"/>
-        <g class="spa-bubbles" fill="#f2fbfe" stroke="#ffffff" stroke-width=".6"><circle cx="572" cy="512" r="1.6"/><circle cx="579" cy="513" r="1.2"/><circle cx="587" cy="512" r="1.8"/><circle cx="594" cy="513" r="1.3"/><circle cx="601" cy="512" r="1.7"/><circle cx="607" cy="513" r="1.2"/><circle cx="613" cy="511" r="1.5"/></g>
-        <g class="spa-steam" fill="none" stroke-linecap="round"><path d="M577 488 q-5 -7 0 -14 t0 -14 t0 -12"/><path d="M592 486 q5 -7 0 -14 t0 -14 t0 -14"/><path d="M607 488 q-5 -7 0 -14 t0 -14 t0 -12"/></g>
+        <g class="spa-jets" fill="none" stroke="#f2fbfc" stroke-width="1.3"><circle cx="577" cy="510" r="2.6"/><circle cx="596" cy="506" r="2.6"/></g>
+        <path class="spa-wave" d="M575 499 q4 -4 8 0 t8 0 t7 0" stroke="#e2f6fc" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+        <g class="spa-bubbles" fill="#f2fbfe" stroke="#ffffff" stroke-width=".6"><circle cx="575" cy="512" r="1.6"/><circle cx="580" cy="513" r="1.2"/><circle cx="585" cy="512" r="1.8"/><circle cx="589" cy="513" r="1.3"/><circle cx="593" cy="512" r="1.7"/><circle cx="597" cy="513" r="1.2"/><circle cx="601" cy="511" r="1.5"/></g>
+        <g class="spa-steam" fill="none" stroke-linecap="round"><path d="M574 490 q-5 -7 0 -14 t0 -14 t0 -12"/><path d="M587 488 q5 -7 0 -14 t0 -14 t0 -14"/><path d="M600 490 q-5 -7 0 -14 t0 -14 t0 -12"/></g>
       </g>
-      <rect x="560" y="526" width="64" height="11" fill="#f6f3ec" stroke="#3d2a14" stroke-width="2"/>
-      <path d="M568 528v7M576 528v7M584 528v7M600 528v7M608 528v7M616 528v7" stroke="#d6cfc0" stroke-width="1.6" stroke-linecap="round"/>
       <text class="lbl small" x="604" y="560">ספא הזרמים · מחומם</text>
     </g>
 

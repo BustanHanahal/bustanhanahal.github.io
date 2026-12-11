@@ -3,8 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>document.documentElement.classList.add('js');setTimeout(function(){if(!window.bhReady)document.documentElement.classList.remove('js')},4000)</script>
 <title>בוסתן הנחל | צימרים ביבנאל ליד הכנרת · בקתות עץ, בריכה וספא מחומם</title>
-<meta name="description" content="בוסתן הנחל, צימרים ביבנאל 7 דקות מהכנרת: 5 בקתות עץ לזוגות ולמשפחות בתוך בוסתן עצי פרי, נחל וגשרי עץ, בריכה מגודרת, ספא זרמים מחומם ופינת חי. מתאים לשומרי שבת.">
+<meta name="description" content="בוסתן הנחל, צימרים ביבנאל 7 דקות מהכנרת: 5 בקתות עץ לזוגות, למשפחות ולקבוצות בתוך בוסתן עצי פרי, נחל וגשרי עץ, בריכה מגודרת, ספא זרמים מחומם ופינת חי. מתאים לשומרי שבת.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="msvalidate.01" content="3C927F5AAEC47375BE1A475552FE2AD7">
 <link rel="canonical" href="https://bustanhanahal.github.io/">
@@ -29,9 +30,12 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Assistant:wght@400;600;700&family=Gveret+Levin&family=Rubik:wght@600;700&family=Rubik+Dirt&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/gallery/01.webp" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=f178a718">
+<link href="https://fonts.googleapis.com/css2?family=Assistant:wght@400;600;700&family=Rubik:wght@600;700&display=swap" rel="stylesheet">
+<!-- display fonts with Hebrew-only glyph sets (&text=): Rubik Dirt's Latin file alone is 302 KB, and a space or "?" would pull it in -->
+<link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Rubik+Dirt&display=swap&text=%D7%90%D7%91%D7%92%D7%93%D7%94%D7%95%D7%96%D7%97%D7%98%D7%99%D7%9A%D7%9B%D7%9C%D7%9D%D7%9E%D7%9F%D7%A0%D7%A1%D7%A2%D7%A3%D7%A4%D7%A5%D7%A6%D7%A7%D7%A8%D7%A9%D7%AA%20%3F%21.%2C%3A%22%27%D6%BE-%E2%80%93" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap&text=%D7%90%D7%91%D7%92%D7%93%D7%94%D7%95%D7%96%D7%97%D7%98%D7%99%D7%9A%D7%9B%D7%9C%D7%9D%D7%9E%D7%9F%D7%A0%D7%A1%D7%A2%D7%A3%D7%A4%D7%A5%D7%A6%D7%A7%D7%A8%D7%A9%D7%AA%20%3F%21.%2C%3A%22%27%D6%BE-%E2%80%93%28%29%C2%B70123456789%E2%86%92%E2%86%90" rel="stylesheet">
+<link rel="preload" as="image" imagesrcset="assets/gallery/hero/01-800.webp 800w, assets/gallery/hero/01-1200.webp 1200w, assets/gallery/01.webp 1600w" imagesizes="100vw" fetchpriority="high">
+<link rel="stylesheet" href="style.css?v=ebab3b43">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -65,6 +69,13 @@
     { "@type": "LocationFeatureSpecification", "name": "מטבח חוץ ועמדות מנגל", "value": true },
     { "@type": "LocationFeatureSpecification", "name": "חממת משחקים וטרמפולינה", "value": true },
     { "@type": "LocationFeatureSpecification", "name": "בית כנסת במתחם, מתאים לשומרי שבת", "value": true }
+  ],
+  "containsPlace": [
+    {"@type": "Accommodation", "name": "בקתת אתרוג", "url": "https://bustanhanahal.github.io/#cabin-etrog", "description": "הבקתה הגדולה: חדר הורים תחת תקרת עץ קשתית, סלון עם מטבחון ופינת אוכל, וחצר פרטית גדולה.", "occupancy": {"@type": "QuantitativeValue", "maxValue": 10, "unitText": "אורחים"}, "image": "https://bustanhanahal.github.io/assets/gallery/13.webp"},
+    {"@type": "Accommodation", "name": "בקתת תות", "url": "https://bustanhanahal.github.io/#cabin-tut", "description": "בקתה זוגית רגועה, עם מרפסת עץ וחצר פרטית קטנה, ליד עץ תות גדול.", "occupancy": {"@type": "QuantitativeValue", "maxValue": 2, "unitText": "אורחים"}, "image": "https://bustanhanahal.github.io/assets/gallery/11.webp"},
+    {"@type": "Accommodation", "name": "סוויטת גפן", "url": "https://bustanhanahal.github.io/#cabin-gefen", "description": "הסוויטה הזוגית: חלל גדול עם ג'קוזי ענק. לזוג, ועד 4.", "occupancy": {"@type": "QuantitativeValue", "maxValue": 4, "unitText": "אורחים"}, "image": "https://bustanhanahal.github.io/assets/gallery/12.webp", "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "ג'קוזי", "value": true}]},
+    {"@type": "Accommodation", "name": "בקתת תמר", "url": "https://bustanhanahal.github.io/#cabin-tamar", "description": "בקתה למשפחה: חדר הורים נפרד, וחלל משותף עם ג'קוזי ופינת אוכל.", "occupancy": {"@type": "QuantitativeValue", "maxValue": 7, "unitText": "אורחים"}, "image": "https://bustanhanahal.github.io/assets/gallery/15.webp", "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "ג'קוזי", "value": true}]},
+    {"@type": "Accommodation", "name": "בקתת זית", "url": "https://bustanhanahal.github.io/#cabin-zayit", "description": "חלל אחד פתוח ומרווח לכל המשפחה, עם ג'קוזי פינתי ומרפסת ישיבה.", "occupancy": {"@type": "QuantitativeValue", "maxValue": 7, "unitText": "אורחים"}, "image": "https://bustanhanahal.github.io/assets/gallery/17.webp", "amenityFeature": [{"@type": "LocationFeatureSpecification", "name": "ג'קוזי", "value": true}]}
   ]
 }
 </script>
@@ -98,7 +109,15 @@
    "name": "יש בריכה מחוממת?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "כן. בריכת הספא זרמים מחוממת, במתחם סגור, וכלולה בשהייה."
+    "text": "בריכת הספא זרמים מחוממת. היא במתחם סגור, וכלולה בשהייה."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "עד מתי פתוח הספא?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "עד 23:00 בלילה."
    }
   },
   {
@@ -107,6 +126,22 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "הבריכה, בריכת הספא, חממת המשחקים, הטרמפולינה, מטבח החוץ והחצר כולה. חדר האוכל ועיסויים הם בתוספת תשלום ובתיאום מראש."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "מה יש בבקתה?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "מיזוג אוויר, Smart TV, Wi-Fi חופשי, פינת קפה עם קומקום ומקרר, חדר רחצה עם מגבות וחצר פרטית. בתמר, בזית ובגפן יש גם ג'קוזי."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "אפשר לבקש לול או מזרן נוסף?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "כן. ציינו את זה כשאתם מזמינים."
    }
   },
   {
@@ -130,7 +165,7 @@
    "name": "אפשר להזמין את כל המתחם?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "כן, בתיאום מראש. חמש הבקתות יחד מתאימות לעד 30 איש, ויש במתחם גם חדר אוכל לכ־40 איש (בתוספת תשלום), שמשמש גם כבית הכנסת."
+    "text": "כן, בתיאום מראש. חמש הבקתות יחד מתאימות לעד 30 איש. לסעודות של הקבוצה אפשר להזמין גם את חדר האוכל (לכ־40 איש, בתוספת תשלום), שמשמש גם כבית הכנסת."
    }
   },
   {
@@ -139,6 +174,30 @@
    "acceptedAnswer": {
     "@type": "Answer",
     "text": "מאוד. יש טרמפולינה (עד גיל 12), חממת משחקים, פינת חי שמבקרים בה עם מדריך, ובריכה מגודרת. אין מציל, וילדים מתחת לגיל 12 נכנסים לבריכה רק בהשגחת מבוגר. הכניסה לנחל עצמו אסורה."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "יש חניה?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "כן, יש חניה בשפע בסביבת המתחם."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "אפשר לעשן?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "רק בפינת העישון שצמודה לבקתה. בתוך הבקתות לא מעשנים."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "אפשר לשמוע מוזיקה?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "כן, בשעות שהחוק מתיר, ולא בשבת."
    }
   },
   {
@@ -154,7 +213,7 @@
    "name": "איך משריינים, ומה מדיניות הביטול?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "שולחים 30% מקדמה (בביט או בהעברה בנקאית) וטופס הזמנה חתום. ביטול עד 14 יום לפני ההגעה: 10% מהעסקה. בין 14 ל־7 ימים: 50%. פחות מ־7 ימים: 100%."
+    "text": "שולחים 30% מקדמה (בביט או בהעברה בנקאית) וטופס הזמנה חתום. ביטול עד 14 יום לפני ההגעה עולה רק 10% מהעסקה. בין 14 ל־7 ימים לפני: 50%. פחות מ־7 ימים: 100%."
    }
   }
  ]
@@ -168,16 +227,17 @@
 
 <header class="topbar" id="top">
   <a class="brand" href="#top" aria-label="בוסתן הנחל – לראש העמוד">
-    <img src="assets/brand/logo.webp" alt="" width="44" height="44">
+    <img src="assets/brand/logo-96.webp" srcset="assets/brand/logo-96.webp 96w, assets/brand/logo-192.webp 192w" sizes="44px" alt="" width="44" height="44">
     <span>בוסתן הנחל</span>
   </a>
   <nav class="nav" aria-label="ניווט ראשי">
-    <a href="#map">המפה</a>
     <a href="#cabins">הבקתות</a>
-    <a href="#gallery">גלריה</a>
+    <a href="#reviews">ביקורות</a>
+    <a href="#map">המפה</a>
     <a href="#shabbat">שבת</a>
-    <a href="#location">איך מגיעים</a>
+    <a href="#gallery">גלריה</a>
     <a href="#faq">שאלות</a>
+    <a href="#location">איך מגיעים</a>
   </nav>
   <a class="btn btn-small btn-wa" href="#booking">בדיקת זמינות</a>
 </header>
@@ -186,15 +246,16 @@
 
 <!-- ========== HERO ========== -->
 <section class="hero">
-  <img class="hero-bg" src="assets/gallery/01.webp" alt="בריכת האח הגדול: בריכה כחולה מוקפת דק עץ בבוסתן הנחל" width="1600" height="1360" fetchpriority="high">
+  <img class="hero-bg" src="assets/gallery/01.webp" srcset="assets/gallery/hero/01-800.webp 800w, assets/gallery/hero/01-1200.webp 1200w, assets/gallery/01.webp 1600w" sizes="100vw" alt="בריכת האח הגדול: בריכה כחולה מוקפת דק עץ בבוסתן הנחל" width="1600" height="1360" fetchpriority="high">
   <p class="pool-tag" aria-hidden="true">בריכת האח הגדול</p>
   <div class="hero-inner">
-    <p class="eyebrow">יבנאל · גליל תחתון · 7 דקות מהכנרת</p>
+    <p class="eyebrow">צימרים ביבנאל · 7 דקות מהכנרת</p>
     <h1>בוסתן הנחל</h1>
-    <p class="hero-sub">בריכת האח הגדול, ספא זרמים מחומם וחמש בקתות עץ בתוך בוסתן עם נחל.</p>
+    <p class="hero-sub">חמש בקתות עץ בתוך בוסתן עם נחל, פינת חי וספא זרמים מחומם. לזוגות, למשפחות ולקבוצות של עד 30.</p>
     <div class="cta-row">
-      <a class="btn btn-wa" href="#booking">בדיקת זמינות</a>
-      <a class="rating" href="https://maps.google.com/?cid=15714857426608863502" target="_blank" rel="noopener">
+      <a class="btn btn-wa hero-form" href="#booking">בדיקת זמינות</a>
+      <a class="btn btn-wa hero-wa wa-direct" href="https://wa.me/972505555925?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A1%D7%AA%D7%9F%20%D7%94%D7%A0%D7%97%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">וטסאפ: בדיקת זמינות</a>
+      <a class="rating" href="#reviews">
         <span class="stars" aria-hidden="true">★★★★★</span> 4.9 · 34 ביקורות בגוגל
       </a>
     </div>
@@ -234,26 +295,158 @@
 </section>
 
 <!-- ========== INTRO ========== -->
-<section class="intro wrap reveal">
+<section class="intro wrap">
   <div class="intro-text">
-    <h2 class="title">מקום שכיף לחקור</h2>
-    <p>בוסתן הנחל הוא מתחם אירוח כפרי בקצה המושבה יבנאל. בחצר של כ־4 דונם מחכים בוסתן עם יותר מ־200 עצי פרי (כולל כל שבעת המינים), נחל שחוצים בגשרי עץ, ברווזים ודגי נוי, פינת חי ונוף פתוח לרכס פורייה.</p>
-    <p>המתחם נבנה בהשראת כפרי הנופש של תאילנד, והוא מנוהל על ידי משפחה שומרת תורה ומצוות. כאן מגיעים לנשום, לשבת ליד המים, לתת לילדים לגלות את הבוסתן, ולהגיע לכנרת תוך 7 דקות כשמתחשק.</p>
+    <h2 class="title twig">מקום שכיף לחקור</h2>
+    <p class="h-sub">צימרים ביבנאל, בגליל התחתון</p>
+    <p>בוסתן הנחל הוא מתחם אירוח כפרי בקצה המושבה יבנאל, שנבנה בהשראת כפרי הנופש של תאילנד. בחצר של כ־4 דונם מחכים יותר מ־200 עצי פרי (כולל כל שבעת המינים), נחל שחוצים בגשרי עץ, ברווזים ודגי נוי, פינת חי ונוף פתוח לרכס פורייה.</p>
+    <p class="lanes-title">למי זה מתאים?</p>
+    <ul class="lanes">
+      <li><a href="#cabin-gefen"><strong>זוג?</strong> סוויטת גפן, עם ג'קוזי ענק</a></li>
+      <li><a href="#cabin-tamar"><strong>משפחה?</strong> תמר או זית, עד 7, עם ג'קוזי</a></li>
+      <li><a href="#cabin-etrog"><strong>קבוצה?</strong> אתרוג לעשרה, או כל המתחם לעד 30</a></li>
+      <li><a href="#shabbat"><strong>שומרים שבת?</strong> בית כנסת בתוך המתחם</a></li>
+    </ul>
   </div>
-  <dl class="facts">
-    <div><dt>יחידות</dt><dd>5 בקתות עץ</dd></div>
-    <div><dt>מתאים ל</dt><dd>זוגות, משפחות, ואפשר להזמין את כל המתחם</dd></div>
-    <div><dt>כניסה</dt><dd>מ־15:00 (ביום שישי מ־14:00)</dd></div>
-    <div><dt>יציאה</dt><dd>עד 11:00 · במוצ"ש עד שעתיים אחרי צאת השבת</dd></div>
-    <div><dt>מיקום</dt><dd>יבנאל, 7 דקות מהכנרת</dd></div>
-  </dl>
+  <div class="intro-side">
+    <figure class="intro-print">
+      <button type="button" class="open" data-photo="1" aria-label="הגדלת תמונה: הנחל זורם בין הדקלים"><img src="assets/gallery/md/05.webp" srcset="assets/gallery/md/05.webp 640w" sizes="(max-width: 900px) 90vw, 420px" alt="הנחל זורם בין הדקלים והצמחייה, ומעליו גשר עץ" width="640" height="863" loading="lazy" decoding="async"></button>
+    </figure>
+    <dl class="facts reveal">
+      <div><dt>יחידות</dt><dd>5 בקתות עץ</dd></div>
+      <div><dt>למי</dt><dd>זוגות, משפחות וקבוצות (כל המתחם עד 30)</dd></div>
+      <div><dt>כניסה</dt><dd>מ־15:00 (ביום שישי מ־14:00)</dd></div>
+      <div><dt>יציאה</dt><dd>עד 11:00 · במוצ"ש עד שעתיים אחרי צאת השבת</dd></div>
+      <div><dt>מיקום</dt><dd>יבנאל, 7 דקות מהכנרת</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- ========== CABINS ========== -->
+<section class="cabins wrap" id="cabins">
+  <h2 class="title sign">חמש בקתות עץ</h2>
+  <p class="h-sub">צימרים לזוגות, למשפחות ולקבוצות</p>
+  <p class="lead">כל בקתה קרויה על שם עץ, ולכל אחת חצר פרטית. מבקתה זוגית ועד בקתה לעשרה.</p>
+  <p class="swipe-hint" aria-hidden="true">החליקו הצידה לכל חמש הבקתות</p>
+  <div class="cabin-tags">
+    <article id="cabin-etrog" class="cabin-tag ct-new ct-feature">
+      <button type="button" class="open ct-pic" data-photo="4" aria-label="תמונות מבקתת אתרוג"><img src="assets/gallery/md/13.webp" srcset="assets/gallery/md/13.webp 640w, assets/gallery/13.webp 1600w" sizes="(max-width: 900px) calc(100vw - 40px), 640px" alt="בקתת אתרוג: חדר ההורים תחת תקרת עץ קשתית" width="640" height="480" loading="lazy" decoding="async"></button>
+      <div class="ct-body">
+        <p class="ct-badge">חדשה!</p>
+        <h3>אתרוג</h3>
+        <div class="ct-meta"><p class="ct-kind">הבקתה הגדולה</p><p class="ct-cap">עד 10</p></div>
+        <p>חדר הורים תחת תקרת עץ קשתית, סלון עם מטבחון ופינת אוכל, וחצר פרטית גדולה בצד הפנימי של המתחם.</p>
+        <ul class="ct-feat"><li>חדר הורים</li><li>סלון ומטבחון</li><li>חצר פרטית גדולה</li></ul>
+        <a class="btn btn-tag cabin-cta" href="#booking" data-unit="בקתת אתרוג (עד 10)">לבדוק זמינות באתרוג</a>
+      </div>
+    </article>
+    <article id="cabin-tut" class="cabin-tag">
+      <button type="button" class="open ct-pic" data-photo="12" aria-label="תמונות מבקתת תות"><img src="assets/gallery/md/11.webp" srcset="assets/gallery/md/11.webp 640w, assets/gallery/11.webp 765w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 900px) 45vw, 360px" alt="בקתת תות בצל עץ התות" width="640" height="853" loading="lazy" decoding="async"></button>
+      <div class="ct-body">
+        <p class="ct-tree">ליד עץ תות גדול</p>
+        <h3>תות</h3>
+        <div class="ct-meta"><p class="ct-kind">בקתה זוגית</p><p class="ct-cap">לזוג</p></div>
+        <p>בקתה רגועה לשניים, עם מרפסת עץ וחצר פרטית קטנה.</p>
+        <p class="ct-note">בעונה: תותים ישר מהעץ</p>
+        <a class="btn btn-tag cabin-cta" href="#booking" data-unit="בקתת תות (זוגית)">לבדוק זמינות בתות</a>
+      </div>
+    </article>
+    <article id="cabin-gefen" class="cabin-tag">
+      <button type="button" class="open ct-pic" data-photo="2" aria-label="תמונות מסוויטת גפן"><img src="assets/gallery/md/12.webp" srcset="assets/gallery/md/12.webp 640w, assets/gallery/12.webp 748w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 900px) 45vw, 360px" alt="סוויטת גפן: מיטה זוגית וג'קוזי ענק" width="640" height="851" loading="lazy" decoding="async"></button>
+      <div class="ct-body">
+        <p class="ct-tree">ליד הגפנים</p>
+        <h3>גפן</h3>
+        <div class="ct-meta"><p class="ct-kind">הסוויטה הזוגית</p><p class="ct-cap">לזוג, ועד 4</p></div>
+        <p>חלל גדול עם ג'קוזי ענק. זו גם הסוויטה של חתנים וכלות: "ענבי הגפן בענבי הגפן, דבר נאה ומתקבל".</p>
+        <ul class="ct-feat"><li>ג'קוזי ענק</li></ul>
+        <a class="btn btn-tag cabin-cta" href="#booking" data-unit="סוויטת גפן (זוגית, עד 4)">לבדוק זמינות בגפן</a>
+      </div>
+    </article>
+    <article id="cabin-tamar" class="cabin-tag">
+      <button type="button" class="open ct-pic" data-photo="6" aria-label="תמונות מבקתת תמר"><img src="assets/gallery/md/15.webp" srcset="assets/gallery/md/15.webp 640w, assets/gallery/15.webp 1360w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 900px) 45vw, 360px" alt="בקתת תמר: ג'קוזי, פינת אוכל ופינת ישיבה" width="640" height="480" loading="lazy" decoding="async"></button>
+      <div class="ct-body">
+        <p class="ct-tree">ליד דקל תמר גדול</p>
+        <h3>תמר</h3>
+        <div class="ct-meta"><p class="ct-kind">עם חדר הורים נפרד</p><p class="ct-cap">עד 7</p></div>
+        <p>בקתה למשפחה, עם חלל משותף, ג'קוזי ופינת אוכל.</p>
+        <ul class="ct-feat"><li>ג'קוזי</li></ul>
+        <a class="btn btn-tag cabin-cta" href="#booking" data-unit="בקתת תמר (עד 7)">לבדוק זמינות בתמר</a>
+      </div>
+    </article>
+    <article id="cabin-zayit" class="cabin-tag">
+      <button type="button" class="open ct-pic" data-photo="14" aria-label="תמונות מבקתת זית"><img src="assets/gallery/md/17.webp" srcset="assets/gallery/md/17.webp 640w, assets/gallery/17.webp 765w" sizes="(max-width: 700px) calc(100vw - 40px), (max-width: 900px) 45vw, 360px" alt="בקתת זית: מיטה זוגית ומיטת יחיד" width="640" height="853" loading="lazy" decoding="async"></button>
+      <div class="ct-body">
+        <p class="ct-tree">ליד עץ זית עתיק</p>
+        <h3>זית</h3>
+        <div class="ct-meta"><p class="ct-kind">חלל פתוח</p><p class="ct-cap">עד 7</p></div>
+        <p>חלל אחד פתוח ומרווח לכל המשפחה, עם ג'קוזי פינתי ומרפסת ישיבה מול הירוק.</p>
+        <ul class="ct-feat"><li>ג'קוזי</li></ul>
+        <a class="btn btn-tag cabin-cta" href="#booking" data-unit="בקתת זית (עד 7)">לבדוק זמינות בזית</a>
+      </div>
+    </article>
+  </div>
+  <div class="in-every">
+    <h3 class="in-every-title">בכל בקתה</h3>
+    <ul class="every-list">
+      <li>מיזוג אוויר</li>
+      <li>Smart TV ו־Wi-Fi חופשי</li>
+      <li>פינת קפה, קומקום ומקרר</li>
+      <li>חדר רחצה עם מגבות</li>
+      <li>חצר פרטית</li>
+      <li>פלטה ומיחם לשבת, לפי בקשה</li>
+      <li>לול או מזרן נוסף, לפי בקשה</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ========== SPA SPOTLIGHT ========== -->
+<section class="spotlight" id="spa">
+  <div class="spot-media">
+    <div class="spot-print"><img src="assets/gallery/md/02.webp" srcset="assets/gallery/md/02.webp 640w, assets/gallery/02.webp 1600w" sizes="(max-width: 700px) 175vw, (max-width: 900px) 170vw, 85vw" alt="בריכת הספא המחוממת במתחם הסגור" width="1600" height="900" loading="lazy" decoding="async"></div>
+  </div>
+  <div class="spot-text">
+    <p class="eyebrow">החידוש של הבוסתן</p>
+    <h2 class="title">בחוץ חורף. בפנים מים חמים.</h2>
+    <p>בריכת ספא זרמים <strong>מחוממת</strong>, עם ג'טים, במתחם סגור ומוצנע בין וילונות. גם בערב של חורף נכנסים למים חמים.</p>
+    <ul class="ticks">
+      <li>כלולה בשהייה, כמו הבריכה ושאר מתקני החצר</li>
+      <li>פתוחה עד 23:00</li>
+      <li>אפשר להוסיף עיסוי, בתיאום ובתוספת תשלום</li>
+    </ul>
+    <a class="btn btn-wa" href="#booking">בדיקת זמינות</a>
+  </div>
+</section>
+
+<!-- ========== REVIEWS ========== -->
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <h2 class="title">מה אומרים האורחים</h2>
+    <p class="rv-score"><span class="rv-num">4.9</span> <span class="rv-meta"><span class="stars" aria-hidden="true">★★★★★</span> בגוגל (34 ביקורות)</span> <span class="rv-meta rv-we"><span class="rv-sep" aria-hidden="true">· </span>10 ב־Weekend&rlm; (6 חוות דעת)</span></p>
+    <div class="review-grid">
+      <blockquote class="review review-featured reveal"><p class="review-tag">אירוח בשבת</p><p>"התארחנו בשבת. אווירה כפרית. מקום פסטורלי, נוף מהמם. שקט. שטח ענק מושקע ביותר. כיף להתארח."</p><footer>shloimi&amp;sari b · <a href="https://maps.google.com/?cid=15714857426608863502" target="_blank" rel="noopener">ביקורת בגוגל</a></footer></blockquote>
+      <figure class="review-photo reveal"><button type="button" class="open" data-photo="10" aria-label="הגדלת תמונה: ריקו, הכלב של המתחם"><img src="assets/gallery/md/28.webp" srcset="assets/gallery/md/28.webp 640w" sizes="(max-width: 900px) 45vw, 340px" alt="ריקו, הכלב של המתחם, נהנה מליטוף" width="640" height="853" loading="lazy" decoding="async"></button></figure>
+      <blockquote class="review reveal"><p>"מקום מקסים. מלא מרחב וטבע, בעלי חיים, פינות משחק, בריכת זרמים מדהימה ונוף קסום. מארחים מדהימים, נדיבים ואדיבים."</p><footer>עמיטל כהן · <a href="https://maps.google.com/?cid=15714857426608863502" target="_blank" rel="noopener">ביקורת בגוגל</a></footer></blockquote>
+      <blockquote class="review reveal"><p>"מקום כפרי ונעים, אויר טוב, המארחים נחמדים ונעימים, דאגו לנו גם לפרטים הקטנים. מתחם מעניין עם בעלי חיים ומשחקים ופינה לעשות על האש."</p><footer>דניאל והדר סופייב · <a href="https://maps.google.com/?cid=15714857426608863502" target="_blank" rel="noopener">ביקורת בגוגל</a></footer></blockquote>
+      <blockquote class="review reveal"><p>"המקום שקט, נקי, מרווח ומרגיע. … המקום היה נקי מאוד והיו בו הכל לצרכי שהייה של כמה לילות."</p><footer>חיים כ. · <a href="https://www.weekend.co.il/zimmers/bustan-hanachl" target="_blank" rel="noopener">חוות דעת ב־Weekend</a></footer></blockquote>
+    </div>
+    <p class="center"><a class="link" href="https://maps.google.com/?cid=15714857426608863502" target="_blank" rel="noopener">לכל הביקורות בגוגל ←</a></p>
+    <div class="reviews-cta">
+      <p class="reviews-cta-q">רוצים לבדוק תאריך? כתבו לנו.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa wa-direct" href="https://wa.me/972505555925?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A1%D7%AA%D7%9F%20%D7%94%D7%A0%D7%97%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">וטסאפ: בדיקת זמינות</a>
+        <a class="btn btn-tag" href="#booking">לטופס ההזמנה</a>
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- ========== MAP ========== -->
 <section class="map-section" id="map">
   <div class="wrap">
     <h2 class="title sign">מפת הבוסתן</h2>
-    <p class="lead">מה מסתתר מאחורי כל עץ? לחצו על מקום במפה כדי לראות אותו בתמונה, או על בקתה כדי לקרוא עליה.</p>
+    <p class="h-sub">כל המתחם במפה אחת: בקתות, נחל, פינת חי, בריכה וספא</p>
+    <p class="lead">לחצו על מקום במפה כדי לראות אותו בתמונה, או על בקתה כדי לקרוא עליה.</p>
+    <p class="map-hint">גררו את המפה לצדדים, ונסו ללחוץ גם על החיות.</p>
   </div>
   <div class="map-table">
   <div class="map-scroller" tabindex="0" aria-label="מפה מאוירת של המתחם. אפשר לגלול לצדדים">
@@ -400,7 +593,7 @@
       <text class="lbl small" x="214" y="160">יבנאל</text>
     </g>
     <!-- Poriya ridge, north-east (top-right) -->
-    <g class="spot" data-photo="21" tabindex="0" role="button" aria-label="רכס פורייה והנוף – פתיחת תמונה">
+    <g class="spot" data-photo="7" tabindex="0" role="button" aria-label="רכס פורייה והנוף – פתיחת תמונה">
       <path d="M800 160 L846 112 L884 132 L944 68 L1000 108 L1052 58 L1108 98 L1150 74 L1194 108 V162 Z" fill="#c4c98e" stroke="#6b5a2e" stroke-width="2.2" stroke-linejoin="round"/>
       <path d="M944 68 l-10 22 M1052 58 l-10 24 M846 112 l-6 14 M1150 74 l-8 16" stroke="#6b5a2e" stroke-width="1.8"/>
       <path d="M860 150 q40 -20 80 -6 q50 -26 100 -4 q50 -22 100 0" fill="none" stroke="#9aa66a" stroke-width="2"/>
@@ -451,7 +644,7 @@
     </g>
 
     <!-- orchard fill (behind everything) -->
-    <g class="spot" data-photo="23" tabindex="0" role="button" aria-label="הבוסתן ועצי הפרי – פתיחת תמונה">
+    <g class="spot" data-photo="27" tabindex="0" role="button" aria-label="הבוסתן ועצי הפרי – פתיחת תמונה">
       <use href="#citrus" x="58" y="298"/><use href="#treeD" x="72" y="488"/><use href="#citrus" x="98" y="512"/>
       <use href="#treeD" x="226" y="342"/><use href="#olive" x="318" y="342"/><use href="#citrus" x="420" y="452"/>
       <use href="#olive" x="452" y="430"/><use href="#citrus" x="412" y="300"/><use href="#olive" x="556" y="330"/>
@@ -478,13 +671,13 @@
 
     <!-- ===== water: upper pond, stream, duck lake ===== -->
     <!-- the stream comes first: both ponds are drawn over its ends, each with a mouth patch -->
-    <g class="spot" data-photo="5" tabindex="0" role="button" aria-label="הנחל – פתיחת תמונה">
+    <g class="spot" data-photo="1" tabindex="0" role="button" aria-label="הנחל – פתיחת תמונה">
       <path id="stream" d="M188 394 C 212 412 236 406 257 400 S 300 380 330 388 S 382 394 400 378 C 406 372 410 368 416 366" fill="none" stroke="#5aa3b8" stroke-width="15" stroke-linecap="round"/>
       <path class="flow" d="M188 394 C 212 412 236 406 257 400 S 300 380 330 388 S 382 394 400 378 C 406 372 410 368 416 366" fill="none" stroke="#d6f0f4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 12"/>
       <use href="#reeds" x="300" y="398"/><use href="#reeds" x="222" y="414"/>
       <text class="lbl water" x="326" y="420">הנחל</text>
     </g>
-    <g class="spot" data-photo="6" tabindex="0" role="button" aria-label="בריכת הדגים והצבים – פתיחת תמונה">
+    <g class="spot" data-photo="13" tabindex="0" role="button" aria-label="בריכת הדגים והצבים – פתיחת תמונה">
       <path d="M120 392 q4 -26 34 -28 q32 0 36 24 q2 26 -32 30 q-40 2 -38 -26z" fill="#5aa3b8" stroke="#2c6575" stroke-width="2"/>
       <path d="M174 388 L188 394 Q194 398 200 402" fill="none" stroke="#5aa3b8" stroke-width="15" stroke-linecap="round"/>
       <path class="flow" d="M174 388 L188 394 Q194 398 200 402" fill="none" stroke="#d6f0f4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 12"/>
@@ -496,13 +689,13 @@
       <text class="lbl small" x="92" y="442">בריכת הדגים</text>
       <text class="lbl small" x="92" y="462">והצבים</text>
     </g>
-    <g class="spot" data-photo="4" tabindex="0" role="button" aria-label="גשר העץ – פתיחת תמונה">
+    <g class="spot" data-photo="9" tabindex="0" role="button" aria-label="גשר העץ – פתיחת תמונה">
       <g transform="translate(257 400) rotate(-8)"><rect x="-10" y="-22" width="20" height="44" fill="url(#planks)" stroke="#5a3b1e" stroke-width="1.8"/><path d="M-11 -22 v44 M11 -22 v44" stroke="#7a4a1e" stroke-width="3"/></g>
     </g>
-    <g class="spot" data-photo="8" tabindex="0" role="button" aria-label="גשר העץ השני – פתיחת תמונה">
+    <g class="spot" data-photo="3" tabindex="0" role="button" aria-label="גשר העץ השני – פתיחת תמונה">
       <g transform="translate(365 386) rotate(4)"><rect x="-10" y="-22" width="20" height="44" fill="url(#planks)" stroke="#5a3b1e" stroke-width="1.8"/><path d="M-11 -22 v44 M11 -22 v44" stroke="#9a3a22" stroke-width="3"/></g>
     </g>
-    <g class="spot" data-photo="7" tabindex="0" role="button" aria-label="אגם הברווזים – פתיחת תמונה">
+    <g class="spot" data-photo="20" tabindex="0" role="button" aria-label="אגם הברווזים – פתיחת תמונה">
       <path d="M392 360 q2 -32 38 -32 q38 2 40 30 q0 32 -40 34 q-40 0 -38 -32z" fill="#5aa3b8" stroke="#2c6575" stroke-width="2"/>
       <!-- the stream's mouth, drawn over the lake's outline so the water runs straight in -->
       <path d="M384 389 Q394 386 400 378 C 406 372 410 368 418 364" fill="none" stroke="#5aa3b8" stroke-width="15" stroke-linecap="round"/>
@@ -576,7 +769,7 @@
       <text class="lbl tiny-c" x="324" y="322">בית העץ הקטן</text>
     </g>
     <!-- the swing corner by the first bridge: a garden swing, a log bench with a pink cushion and a deer statue -->
-    <g class="spot" data-photo="27" tabindex="0" role="button" aria-label="פינת החמד עם הנדנדה ופסל האיילה – פתיחת תמונה">
+    <g class="spot" data-photo="25" tabindex="0" role="button" aria-label="פינת החמד עם הנדנדה ופסל האיילה – פתיחת תמונה">
       <!-- sandy patch edged with stones -->
       <ellipse cx="302" cy="446" rx="42" ry="17" fill="#dcc590" stroke="#b39a62" stroke-width="1" stroke-dasharray="3 3"/>
       <use href="#rock" transform="translate(264 448) scale(.6)"/><use href="#rock" transform="translate(268 430) scale(.5)"/><use href="#rock" transform="translate(328 460) scale(.55)"/>
@@ -600,7 +793,7 @@
     </g>
 
     <!-- lawn + fence -->
-    <g class="spot" data-photo="26" tabindex="0" role="button" aria-label="המדשאה: טרמפולינה, שולחן פיקניק ועץ ערבה – פתיחת תמונה">
+    <g class="spot" data-photo="29" tabindex="0" role="button" aria-label="המדשאה: טרמפולינה, שולחן פיקניק ועץ ערבה – פתיחת תמונה">
       <rect x="480" y="338" width="72" height="108" rx="16" fill="url(#lawn)" stroke="#6f9a4a" stroke-width="2"/>
       <!-- the weeping willow at the lawn's corner -->
       <ellipse cx="545" cy="362" rx="12" ry="4" fill="#3d2a14" opacity=".15"/>
@@ -644,7 +837,7 @@
     </g>
 
     <!-- ===== big pool ===== -->
-    <g class="spot" data-photo="1" tabindex="0" role="button" aria-label="בריכת האח הגדול – פתיחת תמונה">
+    <g class="spot" data-photo="16" tabindex="0" role="button" aria-label="בריכת האח הגדול – פתיחת תמונה">
       <g transform="rotate(8 480 250)">
         <rect x="436" y="210" width="88" height="80" rx="6" fill="url(#planks)" stroke="#5a3b1e" stroke-width="2"/>
         <path d="M456 226 l40 -6 l14 18 l-6 30 l-34 6 l-18 -20z" fill="#3f9bd0" stroke="#1f4a6a" stroke-width="2.2" stroke-linejoin="round"/>
@@ -694,7 +887,7 @@
     <g data-find="parrots" data-poke="hop"><title>תוכים: דררות</title><use href="#cage" x="416" y="522"/><g><use href="#parrot" x="416" y="520"/></g><g data-find="quail"><use href="#quail" x="407" y="530"/></g></g>
 
     <!-- ===== giant mulberry + cabin Tut ===== -->
-    <g class="spot" data-photo="11" tabindex="0" role="button" aria-label="עץ התות הענק, ומתחתיו פינת ישיבה עם שולחן גדול – פתיחת תמונה">
+    <g class="spot" data-photo="12" tabindex="0" role="button" aria-label="עץ התות הענק, ומתחתיו פינת ישיבה עם שולחן גדול – פתיחת תמונה">
       <ellipse cx="474" cy="526" rx="34" ry="7" fill="#3d2a14" opacity=".16"/>
       <circle cx="470" cy="498" r="32" fill="#4f7f3c" stroke="#2c381a" stroke-width="2"/>
       <circle cx="458" cy="486" r="10" fill="#6f9a4a"/>
@@ -720,7 +913,7 @@
     </g>
 
     <!-- ===== flow spa ===== -->
-    <g class="spot" data-photo="2" tabindex="0" role="button" aria-label="ספא הזרמים המחומם – פתיחת תמונה">
+    <g class="spot" data-photo="8" tabindex="0" role="button" aria-label="ספא הזרמים המחומם – פתיחת תמונה">
       <path d="M560 470 l32 -14 l32 14 v56 h-64z" fill="#f1e8d4" stroke="#3d2a14" stroke-width="2.2" stroke-linejoin="round"/>
       <path d="M592 456 v70 M560 470 l32 14 l32 -14" stroke="#c9bca0" stroke-width="1.6" fill="none"/>
       <rect x="566" y="488" width="52" height="28" rx="8" fill="#4fb0d8" stroke="#1f4a6a" stroke-width="2"/>
@@ -747,7 +940,7 @@
     </g>
 
     <!-- ===== games greenhouse + zula ===== -->
-    <g class="spot" data-photo="18" tabindex="0" role="button" aria-label="חממת המשחקים, הסנוקר והפינג פונג – פתיחת תמונה">
+    <g class="spot" data-photo="11" tabindex="0" role="button" aria-label="חממת המשחקים, הסנוקר והפינג פונג – פתיחת תמונה">
       <rect x="530" y="206" width="188" height="56" rx="16" fill="url(#ribs)" stroke="#5f6a66" stroke-width="2.2"/>
       <path d="M534 214 q-6 20 0 40 M714 214 q6 20 0 40" stroke="#5f6a66" stroke-width="3" fill="none"/>
       <rect x="560" y="224" width="30" height="20" rx="2" fill="#2f6fae" stroke="#3d2a14" stroke-width="1.4"/><path d="M575 224 v20" stroke="#f4efe2" stroke-width="1.6"/><path d="M561 234 h28" stroke="#f4efe2" stroke-width=".8"/>
@@ -765,7 +958,7 @@
     </g>
 
     <!-- ===== horse + donkey ===== -->
-    <g class="spot" data-photo="20" tabindex="0" role="button" aria-label="הסוס והחמור – פתיחת תמונה">
+    <g class="spot" data-photo="15" tabindex="0" role="button" aria-label="הסוס והחמור – פתיחת תמונה">
       <rect x="772" y="294" width="80" height="48" rx="4" fill="#d9c08a" stroke="#7a4a1e" stroke-width="2.2" stroke-dasharray="7 4"/>
       <g><title>ערימת חציר: הסוס והחמור אוכלים ממנה מדי פעם</title><g transform="translate(816 330)"><path d="M-10 4 q0 -8 10 -9 q10 1 10 9z" fill="#e8c56a" stroke="#8a6a2a" stroke-width="1.2"/><path d="M-5 1 l2 -4 M0 -1 l1 -4 M5 1 l2 -3 M-2 3 l-3 -2 M3 3 l3 -2" stroke="#b08a3a" stroke-width=".8"/></g></g><g data-find="horse"><g transform="translate(790 322)"><use href="#horseBody"/><g transform="translate(9 -2)"><g class="graze"><use href="#horseHead" x="-9" y="2"/></g></g></g></g><g data-find="donkey"><g transform="translate(842 330) scale(-1 1)"><use href="#donkeyBody"/><g transform="translate(8 -2)"><g class="graze g2"><use href="#donkeyHead" x="-8" y="2"/></g></g></g></g>
       <text class="lbl tiny-c" x="812" y="286">סוס וחמור</text>
@@ -802,7 +995,7 @@
     </g>
 
     <!-- ===== big petting zoo ===== -->
-    <g class="spot" data-photo="19" tabindex="0" role="button" aria-label="פינת החי הגדולה – פתיחת תמונה">
+    <g class="spot" data-photo="5" tabindex="0" role="button" aria-label="פינת החי הגדולה – פתיחת תמונה">
       <rect x="760" y="454" width="140" height="74" rx="8" fill="url(#net)" stroke="#5a4a32" stroke-width="2.2"/>
       <ellipse cx="878" cy="472" rx="14" ry="8" fill="#5aa3b8" stroke="#2c6575" stroke-width="1.4"/>
       <ellipse cx="878" cy="508" rx="16" ry="10" fill="#5aa3b8" stroke="#2c6575" stroke-width="1.4"/>
@@ -818,12 +1011,12 @@
     <g><title>שולחן פיקניק מעץ ליד פינת החי</title><ellipse cx="881" cy="449" rx="17" ry="3" fill="#3d2a14" opacity=".14"/><path d="M868 428.5 v2 M892 428.5 v2 M868 442 v2 M892 442 v2" stroke="#5a3b1e" stroke-width="1.6"/><g fill="#9a6a36" stroke="#3d2a14" stroke-width=".9"><rect x="866" y="423.5" width="28" height="5" rx="1.4"/><rect x="864" y="430" width="32" height="12.5" rx="1.6"/><rect x="866" y="444" width="28" height="5" rx="1.4"/></g><path d="M864.5 434.2 h31 M864.5 438.4 h31 M866.5 426 h27 M866.5 446.5 h27" stroke="#6b4423" stroke-width=".7"/></g>
 
     <!-- ===== sheep pen ===== -->
-    <g class="spot" data-photo="20" tabindex="0" role="button" aria-label="הכבשים והעז – פתיחת תמונה">
+    <g class="spot" data-photo="15" tabindex="0" role="button" aria-label="הכבשים והעז – פתיחת תמונה">
       <rect x="906" y="454" width="52" height="66" rx="4" fill="#dccb9a" stroke="#7a4a1e" stroke-width="2.2" stroke-dasharray="6 4"/>
       <g><title>שוקת מים</title><rect x="933" y="465" width="18" height="6.5" rx="1.6" fill="#8a7a64" stroke="#3d2a14" stroke-width="1"/><rect x="935" y="466.6" width="14" height="3.2" rx="1" fill="#7cc4da"/><ellipse class="ripple r-trough" cx="940" cy="468.2" rx="2.4" ry="1" fill="none" stroke="#e2f6fc" stroke-width=".7"/></g><g data-find="sheep"><g class="peck sip"><use href="#sheep" x="920" y="472"/></g><g class="amble"><use href="#sheep" x="944" y="487"/></g></g><g data-find="goat"><use href="#goat" transform="translate(934 505) scale(-1 1)"/></g>
       <text class="lbl tiny-c" x="932" y="446">כבשים</text>
     </g>
-    <g class="spot" data-find="dog" data-photo="28" tabindex="0" role="button" aria-label="ריקו, הכלב של המתחם – פתיחת תמונה"><title>ריקו, הכלב של המתחם</title><g transform="translate(938 538)"><path class="dog-tail" d="M-10 -1 q-10 1 -10 -9 q0 -5 4 -6 q0 6 3 8 q3 3 5 3z" fill="#f7f0e2" stroke="#3d2a14" stroke-width="1.3" stroke-linejoin="round"/><use href="#dog"/></g></g>
+    <g class="spot" data-find="dog" data-photo="10" tabindex="0" role="button" aria-label="ריקו, הכלב של המתחם – פתיחת תמונה"><title>ריקו, הכלב של המתחם</title><g transform="translate(938 538)"><path class="dog-tail" d="M-10 -1 q-10 1 -10 -9 q0 -5 4 -6 q0 6 3 8 q3 3 5 3z" fill="#f7f0e2" stroke="#3d2a14" stroke-width="1.3" stroke-linejoin="round"/><use href="#dog"/></g></g>
 
     <!-- ===== cabin Etrog (new) + its big yard ===== -->
     <g class="spot cabin" data-cabin="etrog" tabindex="0" role="button" aria-label="בקתת אתרוג – פרטים">
@@ -979,193 +1172,71 @@
     </div>
   </div>
   <div class="wrap">
-    <p class="map-hint">במובייל: גררו את המפה לצדדים כדי לראות את כולה.</p>
     <div class="find-game">
       <p class="find-title">מי מסתתר במפה? לחצו ונמצא יחד:</p>
       <ul class="find-list">
-        <li><button type="button" data-find-btn="turtle">🐢 הצבים</button></li>
-        <li><button type="button" data-find-btn="peacock">🦚 הטווס</button></li>
-        <li><button type="button" data-find-btn="donkey">🫏 החמור</button></li>
-        <li><button type="button" data-find-btn="dog">🐕 ריקו הכלב</button></li>
-        <li><button type="button" data-find-btn="parrots">🦜 התוכים</button></li>
-        <li><button type="button" data-find-btn="rabbits">🐇 הארנבים</button></li>
-        <li><button type="button" data-find-btn="fish">🐟 הדגים</button></li>
-        <li><button type="button" data-find-btn="ducks">🦆 הברווזים</button></li>
-        <li><button type="button" data-find-btn="horse">🐴 הסוס</button></li>
-        <li><button type="button" data-find-btn="sheep">🐑 הכבשים</button></li>
-        <li><button type="button" data-find-btn="goat">🐐 העז</button></li>
-        <li><button type="button" data-find-btn="hens">🐓 התרנגולות</button></li>
-        <li><button type="button" data-find-btn="turkey">🦃 תרנגול ההודו</button></li>
-        <li><button type="button" data-find-btn="pigeons">🕊️ היונים</button></li>
-        <li><button type="button" data-find-btn="guineafowl">🐦 הפניניות</button></li>
-        <li><button type="button" data-find-btn="quail">🐤 השלווים</button></li>
-        <li><button type="button" data-find-btn="treehouse">🏠 בית העץ הקטן</button></li>
+        <li><button type="button" data-find-btn="turtle"><svg class="fi" viewBox="-9 -7 21.6 14" aria-hidden="true" focusable="false"><use href="#turtle"/></svg> הצבים</button></li>
+        <li><button type="button" data-find-btn="peacock"><svg class="fi" viewBox="-18 -14 32 27" aria-hidden="true" focusable="false"><use href="#peacockBody"/></svg> הטווס</button></li>
+        <li><button type="button" data-find-btn="donkey"><svg class="fi" viewBox="-12 -20 34 33" aria-hidden="true" focusable="false"><use href="#donkeyBody"/><use href="#donkeyHead"/></svg> החמור</button></li>
+        <li><button type="button" data-find-btn="dog"><svg class="fi" viewBox="-13 -13 39 25" aria-hidden="true" focusable="false"><use href="#dog"/></svg> ריקו הכלב</button></li>
+        <li><button type="button" data-find-btn="parrots"><svg class="fi" viewBox="-5 -10 10 23" aria-hidden="true" focusable="false"><use href="#parrot"/></svg> התוכים</button></li>
+        <li><button type="button" data-find-btn="rabbits"><svg class="fi" viewBox="-8.6 -15 19 20.5" aria-hidden="true" focusable="false"><use href="#rabbit"/></svg> הארנבים</button></li>
+        <li><button type="button" data-find-btn="fish"><svg class="fi" viewBox="-11 -6 18 12" aria-hidden="true" focusable="false"><use href="#fish"/></svg> הדגים</button></li>
+        <li><button type="button" data-find-btn="ducks"><svg class="fi" viewBox="-10 -13 25 17.3" aria-hidden="true" focusable="false"><use href="#duck"/></svg> הברווזים</button></li>
+        <li><button type="button" data-find-btn="horse"><svg class="fi" viewBox="-17.6 -16.8 39.6 30.8" aria-hidden="true" focusable="false"><use href="#horseBody"/><use href="#horseHead"/></svg> הסוס</button></li>
+        <li><button type="button" data-find-btn="sheep"><svg class="fi" viewBox="-12 -9 27.4 20" aria-hidden="true" focusable="false"><use href="#sheep"/></svg> הכבשים</button></li>
+        <li><button type="button" data-find-btn="goat"><svg class="fi" viewBox="-11 -17 29 29" aria-hidden="true" focusable="false"><use href="#goat"/></svg> העז</button></li>
+        <li><button type="button" data-find-btn="hens"><svg class="fi" viewBox="-9.7 -10 21.7 16" aria-hidden="true" focusable="false"><use href="#hen"/></svg> התרנגולות</button></li>
+        <li><button type="button" data-find-btn="turkey"><svg class="fi" viewBox="-15.9 -21.6 26.3 31.6" aria-hidden="true" focusable="false"><use href="#turkey"/></svg> תרנגול ההודו</button></li>
+        <li><button type="button" data-find-btn="pigeons"><svg class="fi" viewBox="-9 -6.5 18.4 13.5" aria-hidden="true" focusable="false"><use href="#pigeon"/></svg> היונים</button></li>
+        <li><button type="button" data-find-btn="guineafowl"><svg class="fi" viewBox="-6.4 -11 17.9 19" aria-hidden="true" focusable="false"><use href="#guinea"/></svg> הפניניות</button></li>
+        <li><button type="button" data-find-btn="quail"><svg class="fi" viewBox="-4.6 -4.6 10.4 8.3" aria-hidden="true" focusable="false"><use href="#quail"/></svg> השלווים</button></li>
+        <li><button type="button" data-find-btn="treehouse"><svg class="fi" viewBox="-14 -14 31 31" aria-hidden="true" focusable="false"><use href="#tree"/></svg> בית העץ הקטן</button></li>
       </ul>
     </div>
-    <ul class="legend" aria-label="מקומות במפה">
-      <li><button type="button" data-photo="2">ספא הזרמים המחומם</button></li>
-      <li><button type="button" data-photo="1">בריכת האח הגדול</button></li>
-      <li><button type="button" data-photo="18">חממת המשחקים</button></li>
-      <li><button type="button" data-photo="19">פינת החי</button></li>
-      <li><button type="button" data-photo="7">אגם הברווזים</button></li>
-      <li><button type="button" data-photo="4">גשר העץ והנחל</button></li>
-      <li><button type="button" data-photo="6">בריכת הדגים והצבים</button></li>
-      <li><button type="button" data-photo="22">הערסל</button></li>
-      <li><button type="button" data-photo="23">הבוסתן</button></li>
-    </ul>
-  </div>
-  </div>
-</section>
-
-<!-- ========== SPA SPOTLIGHT ========== -->
-<section class="spotlight" id="spa">
-  <div class="spot-media">
-    <img src="assets/gallery/02.webp" alt="בריכת הספא המחוממת במתחם הסגור" width="1600" height="900" loading="lazy">
-  </div>
-  <div class="spot-text reveal">
-    <p class="eyebrow">החידוש של הבוסתן</p>
-    <h2 class="title">בחוץ חורף. בפנים מים חמים.</h2>
-    <p>בריכת ספא זרמים <strong>מחוממת</strong>, עם ג'טים, במתחם סגור ומוצנע בין וילונות. והיא כלולה בשהייה, כמו הבריכה ושאר מתקני החצר.</p>
-    <ul class="ticks">
-      <li>בריכת זרמים מחוממת במתחם סגור</li>
-      <li>כלולה בשהייה, בלי תוספת תשלום</li>
-      <li>פתוחה עד 23:00</li>
-      <li>אפשר להוסיף עיסוי, בתיאום ובתוספת תשלום</li>
-    </ul>
-    <a class="btn btn-wa" href="#booking">בדיקת זמינות</a>
-  </div>
-</section>
-
-<!-- ========== CABINS ========== -->
-<section class="cabins wrap reveal" id="cabins">
-  <h2 class="title sign">חמש בקתות עץ</h2>
-  <p class="lead">חמישה צימרים מעץ, ולכל בקתה עץ משלה, ומשם גם השם שלה. מבקתה זוגית ועד בקתה לעשרה, ולכל אחת חצר פרטית.</p>
-  <div class="cabin-tags">
-    <article id="cabin-tut" class="cabin-tag">
-      <p class="ct-tree">ליד עץ תות גדול</p>
-      <h3>תות</h3>
-      <p class="ct-kind">בקתה זוגית</p>
-      <p class="ct-cap">לזוג</p>
-      <p>בקתה רגועה לשניים, צמודה לעץ התות הגדול שנתן לה את שמה.</p>
-      <p class="ct-note">התות מהעץ, ממש ליד המרפסת</p>
-      <ul class="ct-feat"><li>חצר פרטית קטנה</li></ul>
-      <button type="button" class="ct-photo" data-photo="10">לתמונה מתות</button>
-    </article>
-    <article id="cabin-gefen" class="cabin-tag">
-      <p class="ct-tree">ליד הגפנים</p>
-      <h3>גפן</h3>
-      <p class="ct-kind">הסוויטה הזוגית</p>
-      <p class="ct-cap">לזוג, ועד 4</p>
-      <p>חלל גדול עם ג'קוזי ענק ומפנק, סמוך לגפנים שלנו. "ענבי הגפן בענבי הגפן": זו גם הסוויטה של חתנים וכלות.</p>
-      <ul class="ct-feat"><li>ג'קוזי ענק</li><li>חצר פרטית קטנה</li></ul>
-      <button type="button" class="ct-photo" data-photo="12">לתמונה מגפן</button>
-    </article>
-    <article id="cabin-tamar" class="cabin-tag">
-      <p class="ct-tree">ליד דקל תמר גדול</p>
-      <h3>תמר</h3>
-      <p class="ct-kind">עם חדר הורים נפרד</p>
-      <p class="ct-cap">עד 7</p>
-      <p>בקתה למשפחה, עם חדר הורים נפרד, צמודה לדקל התמר הגדול.</p>
-      <ul class="ct-feat"><li>ג'קוזי</li><li>חדר הורים נפרד</li><li>חצר פרטית קטנה</li></ul>
-      <button type="button" class="ct-photo" data-photo="15">לתמונה מתמר</button>
-    </article>
-    <article id="cabin-zayit" class="cabin-tag">
-      <p class="ct-tree">ליד עץ זית עתיק</p>
-      <h3>זית</h3>
-      <p class="ct-kind">חלל פתוח</p>
-      <p class="ct-cap">עד 7</p>
-      <p>חלל פתוח ומרווח למשפחה, צמוד לעץ זית גדול ועתיק.</p>
-      <ul class="ct-feat"><li>ג'קוזי</li><li>חצר פרטית קטנה</li></ul>
-      <button type="button" class="ct-photo" data-photo="17">לתמונה מזית</button>
-    </article>
-    <article id="cabin-etrog" class="cabin-tag ct-new">
-      <p class="ct-badge">חדשה!</p>
-      <h3>אתרוג</h3>
-      <p class="ct-kind">הבקתה הגדולה</p>
-      <p class="ct-cap">עד 10</p>
-      <p>חדר הורים, סלון עם מטבחון ופינת אוכל, וחצר פרטית גדולה בצד הפנימי של המתחם.</p>
-      <ul class="ct-feat"><li>חדר הורים</li><li>סלון ומטבחון</li><li>חצר פרטית גדולה</li></ul>
-      <button type="button" class="ct-photo" data-photo="29">לתמונות מאתרוג</button>
-    </article>
-  </div>
-  <div class="cabin-grid">
-    <figure class="cabin-card"><button type="button" class="open" data-photo="12" aria-label="הגדלת תמונה: סוויטת גפן"><img src="assets/gallery/12.webp" alt="סוויטת גפן: מיטה זוגית וג'קוזי ענק" loading="lazy" width="748" height="995"></button><figcaption>סוויטת גפן עם הג'קוזי הענק</figcaption></figure>
-    <figure class="cabin-card"><button type="button" class="open" data-photo="15" aria-label="הגדלת תמונה: בקתת תמר"><img src="assets/gallery/15.webp" alt="החלל המשפחתי בבקתת תמר, עם ג'קוזי ופינת אוכל" loading="lazy" width="1360" height="1020"></button><figcaption>החלל המשפחתי בבקתת תמר</figcaption></figure>
-    <figure class="cabin-card"><button type="button" class="open" data-photo="10" aria-label="הגדלת תמונה: בקתת תות"><img src="assets/gallery/10.webp" alt="בקתת תות והמרפסת שלה" loading="lazy" width="1080" height="792"></button><figcaption>בקתת תות והמרפסת שלה</figcaption></figure>
-  </div>
-  <ul class="amen-list">
-    <li>מיזוג אוויר</li>
-    <li>Smart TV</li>
-    <li>Wi-Fi חופשי</li>
-    <li>פינת קפה, קומקום ומקרר</li>
-    <li>חדר רחצה עם מגבות</li>
-    <li>חצר פרטית לכל בקתה</li>
-    <li>פלטה ומיחם לשבת, לפי בקשה</li>
-    <li>אפשר להוסיף מזרן או לול</li>
-  </ul>
-</section>
-
-<!-- ========== GALLERY ========== -->
-<section class="gallery-section" id="gallery">
-  <div class="wrap">
-    <h2 class="title">תסתובבו בבוסתן</h2>
-    <p class="lead">לחצו על תמונה להגדלה.</p>
-    <div class="gallery" id="galleryGrid">
-      <figure class="g-item"><button type="button" class="open" data-photo="1" aria-label="הגדלה: בריכת האח הגדול, מוקפת דק עץ חדש"><img src="assets/gallery/thumbs/01.webp" srcset="assets/gallery/thumbs/01.webp 240w, assets/gallery/md/01.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/01.webp" alt="בריכת האח הגדול, מוקפת דק עץ חדש" width="240" height="204" loading="lazy" decoding="async"></button><figcaption>בריכת האח הגדול, מוקפת דק עץ חדש</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="2" aria-label="הגדלה: בריכת הספא המחוממת, מתחם סגור ופרטי"><img src="assets/gallery/thumbs/02.webp" srcset="assets/gallery/thumbs/02.webp 240w, assets/gallery/md/02.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/02.webp" alt="בריכת הספא המחוממת, מתחם סגור ופרטי" width="240" height="135" loading="lazy" decoding="async"></button><figcaption>בריכת הספא המחוממת, מתחם סגור ופרטי</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="3" aria-label="הגדלה: בריכת הזרמים: זרמים, ג&#x27;טים ושקט"><img src="assets/gallery/thumbs/03.webp" srcset="assets/gallery/thumbs/03.webp 240w, assets/gallery/md/03.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/03.webp" alt="בריכת הזרמים: זרמים, ג&#x27;טים ושקט" width="240" height="135" loading="lazy" decoding="async"></button><figcaption>בריכת הזרמים: זרמים, ג&#x27;טים ושקט</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="4" aria-label="הגדלה: גשר העץ מעל הנחל"><img src="assets/gallery/thumbs/04.webp" srcset="assets/gallery/thumbs/04.webp 240w, assets/gallery/md/04.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/04.webp" alt="גשר העץ מעל הנחל" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>גשר העץ מעל הנחל</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="5" aria-label="הגדלה: הנחל זורם בין הדקלים והצמחייה"><img src="assets/gallery/thumbs/05.webp" srcset="assets/gallery/thumbs/05.webp 240w, assets/gallery/md/05.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/05.webp" alt="הנחל זורם בין הדקלים והצמחייה" width="240" height="324" loading="lazy" decoding="async"></button><figcaption>הנחל זורם בין הדקלים והצמחייה</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="6" aria-label="הגדלה: בריכות הנוי והסלעים"><img src="assets/gallery/thumbs/06.webp" srcset="assets/gallery/thumbs/06.webp 240w, assets/gallery/md/06.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/06.webp" alt="בריכות הנוי והסלעים" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>בריכות הנוי והסלעים</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="7" aria-label="הגדלה: הברווזים של הנחל"><img src="assets/gallery/thumbs/07.webp" srcset="assets/gallery/thumbs/07.webp 240w, assets/gallery/md/07.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/07.webp" alt="הברווזים של הנחל" width="240" height="300" loading="lazy" decoding="async"></button><figcaption>הברווזים של הנחל</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="8" aria-label="הגדלה: הבוסתן, הגשר והנוף לרכס"><img src="assets/gallery/thumbs/08.webp" srcset="assets/gallery/thumbs/08.webp 240w, assets/gallery/md/08.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/08.webp" alt="הבוסתן, הגשר והנוף לרכס" width="240" height="135" loading="lazy" decoding="async"></button><figcaption>הבוסתן, הגשר והנוף לרכס</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="9" aria-label="הגדלה: הגן בלילה"><img src="assets/gallery/thumbs/09.webp" srcset="assets/gallery/thumbs/09.webp 240w, assets/gallery/md/09.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/09.webp" alt="הגן בלילה" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>הגן בלילה</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="10" aria-label="הגדלה: בקתת תות והמרפסת שלה"><img src="assets/gallery/thumbs/10.webp" srcset="assets/gallery/thumbs/10.webp 240w, assets/gallery/md/10.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/10.webp" alt="בקתת תות והמרפסת שלה" width="240" height="176" loading="lazy" decoding="async"></button><figcaption>בקתת תות והמרפסת שלה</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="11" aria-label="הגדלה: בקתת תות בצל עץ התות"><img src="assets/gallery/thumbs/11.webp" srcset="assets/gallery/thumbs/11.webp 240w, assets/gallery/md/11.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/11.webp" alt="בקתת תות בצל עץ התות" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>בקתת תות בצל עץ התות</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="12" aria-label="הגדלה: סוויטת גפן עם הג&#x27;קוזי הענק"><img src="assets/gallery/thumbs/12.webp" srcset="assets/gallery/thumbs/12.webp 240w, assets/gallery/md/12.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/12.webp" alt="סוויטת גפן עם הג&#x27;קוזי הענק" width="240" height="319" loading="lazy" decoding="async"></button><figcaption>סוויטת גפן עם הג&#x27;קוזי הענק</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="13" aria-label="הגדלה: בקתת אתרוג החדשה: חדר ההורים תחת תקרת עץ קשתית"><img src="assets/gallery/thumbs/13.webp" srcset="assets/gallery/thumbs/13.webp 240w, assets/gallery/md/13.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/13.webp" alt="בקתת אתרוג החדשה: חדר ההורים תחת תקרת עץ קשתית" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>בקתת אתרוג החדשה: חדר ההורים תחת תקרת עץ קשתית</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="14" aria-label="הגדלה: סוויטת גפן: מיטה זוגית ו־Smart TV"><img src="assets/gallery/thumbs/14.webp" srcset="assets/gallery/thumbs/14.webp 240w, assets/gallery/md/14.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/14.webp" alt="סוויטת גפן: מיטה זוגית ו־Smart TV" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>סוויטת גפן: מיטה זוגית ו־Smart TV</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="15" aria-label="הגדלה: בקתת תמר: ג&#x27;קוזי, פינת אוכל ופינת ישיבה"><img src="assets/gallery/thumbs/15.webp" srcset="assets/gallery/thumbs/15.webp 240w, assets/gallery/md/15.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/15.webp" alt="בקתת תמר: ג&#x27;קוזי, פינת אוכל ופינת ישיבה" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>בקתת תמר: ג&#x27;קוזי, פינת אוכל ופינת ישיבה</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="16" aria-label="הגדלה: ג&#x27;קוזי פינתי בבקתת זית"><img src="assets/gallery/thumbs/16.webp" srcset="assets/gallery/thumbs/16.webp 240w, assets/gallery/md/16.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/16.webp" alt="ג&#x27;קוזי פינתי בבקתת זית" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>ג&#x27;קוזי פינתי בבקתת זית</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="17" aria-label="הגדלה: בקתת זית: מקום לכל המשפחה"><img src="assets/gallery/thumbs/17.webp" srcset="assets/gallery/thumbs/17.webp 240w, assets/gallery/md/17.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/17.webp" alt="בקתת זית: מקום לכל המשפחה" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>בקתת זית: מקום לכל המשפחה</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="18" aria-label="הגדלה: חממת המשחקים והסנוקר"><img src="assets/gallery/thumbs/18.webp" srcset="assets/gallery/thumbs/18.webp 240w, assets/gallery/md/18.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/18.webp" alt="חממת המשחקים והסנוקר" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>חממת המשחקים והסנוקר</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="19" aria-label="הגדלה: טווס בפינת החי"><img src="assets/gallery/thumbs/19.webp" srcset="assets/gallery/thumbs/19.webp 240w, assets/gallery/md/19.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/19.webp" alt="טווס בפינת החי" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>טווס בפינת החי</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="20" aria-label="הגדלה: סוס וכבשה בפינת החי"><img src="assets/gallery/thumbs/20.webp" srcset="assets/gallery/thumbs/20.webp 240w, assets/gallery/md/20.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/20.webp" alt="סוס וכבשה בפינת החי" width="240" height="426" loading="lazy" decoding="async"></button><figcaption>סוס וכבשה בפינת החי</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="21" aria-label="הגדלה: שקיעה מול הרכס"><img src="assets/gallery/thumbs/21.webp" srcset="assets/gallery/thumbs/21.webp 240w, assets/gallery/md/21.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/21.webp" alt="שקיעה מול הרכס" width="240" height="329" loading="lazy" decoding="async"></button><figcaption>שקיעה מול הרכס</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="22" aria-label="הגדלה: ערסל בצל העצים"><img src="assets/gallery/thumbs/22.webp" srcset="assets/gallery/thumbs/22.webp 240w, assets/gallery/md/22.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/22.webp" alt="ערסל בצל העצים" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>ערסל בצל העצים</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="23" aria-label="הגדלה: פריחה בבוסתן"><img src="assets/gallery/thumbs/23.webp" srcset="assets/gallery/thumbs/23.webp 240w, assets/gallery/md/23.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/23.webp" alt="פריחה בבוסתן" width="240" height="135" loading="lazy" decoding="async"></button><figcaption>פריחה בבוסתן</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="24" aria-label="הגדלה: בקתת זית: מרפסת ישיבה מול הירוק"><img src="assets/gallery/thumbs/24.webp" srcset="assets/gallery/thumbs/24.webp 240w, assets/gallery/md/24.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/24.webp" alt="בקתת זית: מרפסת ישיבה מול הירוק" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>בקתת זית: מרפסת ישיבה מול הירוק</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="25" aria-label="הגדלה: שקיעה מעל בריכת הנוי"><img src="assets/gallery/thumbs/25.webp" srcset="assets/gallery/thumbs/25.webp 240w, assets/gallery/md/25.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/25.webp" alt="שקיעה מעל בריכת הנוי" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>שקיעה מעל בריכת הנוי</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="26" aria-label="הגדלה: הצצה לקצה המדשאה: טרמפולינה, שולחן פיקניק ועץ ערבה"><img src="assets/gallery/thumbs/26.webp" srcset="assets/gallery/thumbs/26.webp 240w, assets/gallery/md/26.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/26.webp" alt="הצצה לקצה המדשאה: טרמפולינה, שולחן פיקניק ועץ ערבה" width="240" height="136" loading="lazy" decoding="async"></button><figcaption>הצצה לקצה המדשאה: טרמפולינה, שולחן פיקניק ועץ ערבה</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="27" aria-label="הגדלה: נדנדה בפינת החמד, ליד פסל האיילה"><img src="assets/gallery/thumbs/27.webp" srcset="assets/gallery/thumbs/27.webp 240w, assets/gallery/md/27.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/27.webp" alt="נדנדה בפינת החמד, ליד פסל האיילה" width="240" height="136" loading="lazy" decoding="async"></button><figcaption>נדנדה בפינת החמד, ליד פסל האיילה</figcaption></figure>
-      <figure class="g-item tall"><button type="button" class="open" data-photo="28" aria-label="הגדלה: ריקו, הכלב של המתחם, נהנה מליטוף"><img src="assets/gallery/thumbs/28.webp" srcset="assets/gallery/thumbs/28.webp 240w, assets/gallery/md/28.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/28.webp" alt="ריקו, הכלב של המתחם, נהנה מליטוף" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>ריקו, הכלב של המתחם, נהנה מליטוף</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="29" aria-label="הגדלה: בקתת אתרוג: הסלון והמטבחון"><img src="assets/gallery/thumbs/29.webp" srcset="assets/gallery/thumbs/29.webp 240w, assets/gallery/md/29.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/29.webp" alt="בקתת אתרוג: הסלון והמטבחון" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>בקתת אתרוג: הסלון והמטבחון</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="30" aria-label="הגדלה: בקתת אתרוג: מיטות עם נשלפת בסלון"><img src="assets/gallery/thumbs/30.webp" srcset="assets/gallery/thumbs/30.webp 240w, assets/gallery/md/30.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/30.webp" alt="בקתת אתרוג: מיטות עם נשלפת בסלון" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>בקתת אתרוג: מיטות עם נשלפת בסלון</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="31" aria-label="הגדלה: בקתת אתרוג: פינת האוכל, עם חלון אל הדשא"><img src="assets/gallery/thumbs/31.webp" srcset="assets/gallery/thumbs/31.webp 240w, assets/gallery/md/31.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/31.webp" alt="בקתת אתרוג: פינת האוכל, עם חלון אל הדשא" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>בקתת אתרוג: פינת האוכל, עם חלון אל הדשא</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="32" aria-label="הגדלה: בקתת אתרוג: חדר ההורים ופתח לחדר הרחצה"><img src="assets/gallery/thumbs/32.webp" srcset="assets/gallery/thumbs/32.webp 240w, assets/gallery/md/32.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/32.webp" alt="בקתת אתרוג: חדר ההורים ופתח לחדר הרחצה" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>בקתת אתרוג: חדר ההורים ופתח לחדר הרחצה</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="33" aria-label="הגדלה: החצר הפרטית הגדולה של בקתת אתרוג"><img src="assets/gallery/thumbs/33.webp" srcset="assets/gallery/thumbs/33.webp 240w, assets/gallery/md/33.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/33.webp" alt="החצר הפרטית הגדולה של בקתת אתרוג" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>החצר הפרטית הגדולה של בקתת אתרוג</figcaption></figure>
+    <div class="map-key">
+      <p class="map-key-title" id="mapKeyTitle">מקרא: מקומות במפה</p>
+      <p class="map-key-note">לחצו על מקום כדי לראות אותו בתמונה</p>
+      <ol class="legend" aria-labelledby="mapKeyTitle">
+        <li><button type="button" data-photo="8">ספא הזרמים המחומם</button></li>
+        <li><button type="button" data-photo="16">בריכת האח הגדול</button></li>
+        <li><button type="button" data-photo="11">חממת המשחקים</button></li>
+        <li><button type="button" data-photo="5">פינת החי</button></li>
+        <li><button type="button" data-photo="20">אגם הברווזים</button></li>
+        <li><button type="button" data-photo="9">גשר העץ והנחל</button></li>
+        <li><button type="button" data-photo="13">בריכת הדגים והצבים</button></li>
+        <li><button type="button" data-photo="22">הערסל</button></li>
+        <li><button type="button" data-photo="27">הבוסתן</button></li>
+      </ol>
     </div>
-    <p class="gallery-more"><button type="button" class="btn btn-nav" id="galleryMore" aria-controls="galleryGrid" aria-expanded="false" hidden>לכל 33 התמונות</button></p>
+    <div class="map-cta">
+      <p class="map-cta-q">מצאתם את הבקתה שלכם?</p>
+      <a class="btn btn-wa" href="#booking">בודקים זמינות</a>
+      <a class="map-cta-wa wa-direct" href="https://wa.me/972505555925?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A1%D7%AA%D7%9F%20%D7%94%D7%A0%D7%97%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">או כתבו לנו בווטסאפ</a>
+    </div>
+  </div>
   </div>
 </section>
 
 <!-- ========== AMENITIES ========== -->
-<section class="amenities wrap reveal" id="amenities">
+<section class="amenities wrap" id="amenities">
   <h2 class="title sign">מה יש בחצר</h2>
+  <p class="h-sub">מתחם צימרים עם בריכה, ספא ופינת חי</p>
   <div class="amen-grid">
-    <div class="amen"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 5 C13 15 9 20 9 25 a11 11 0 0 0 22 0 c0 -5 -4 -10 -11 -20z" fill="#5aa3b8" stroke="#2c6575" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 26 q0 5 5 6" fill="none" stroke="#e4f4f7" stroke-width="2" stroke-linecap="round"/></svg>מים</h3><p>בריכה מגודרת של 6.5×7.5 מ' עם דק עץ, ולצדה בריכת ספא זרמים מחוממת, ונחל עם גשרי עץ ובריכות נוי.</p></div>
-    <div class="amen"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 36 v-12" stroke="#7a4e24" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="17" r="12" fill="#5f8f3a" stroke="#2c381a" stroke-width="1.8"/><circle cx="15" cy="15" r="2.4" fill="#f08a24"/><circle cx="24" cy="12" r="2.4" fill="#f08a24"/><circle cx="23" cy="21" r="2.4" fill="#f08a24"/></svg>בוסתן</h3><p>יותר מ־200 עצי פרי, ביניהם כל שבעת המינים, וצמחי תבלין ומרפא לקטיף.</p></div>
-    <div class="amen"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><ellipse cx="17" cy="27" rx="11" ry="8" fill="#f2efe8" stroke="#3d2a14" stroke-width="1.8"/><circle cx="27" cy="19" r="6" fill="#f2efe8" stroke="#3d2a14" stroke-width="1.8"/><path d="M25 14 q-3 -10 0 -11 q3 2 2 11 M29 14 q2 -10 5 -10 q1 3 -2 11" fill="#f2efe8" stroke="#3d2a14" stroke-width="1.6" stroke-linejoin="round"/><circle cx="29" cy="18.5" r="1.2" fill="#3d2a14"/><circle cx="6.5" cy="27" r="2.6" fill="#fff" stroke="#3d2a14" stroke-width="1.2"/></svg>פינת חי</h3><p>סוס וחמור, כבשים ועז, טווסים, תרנגולי הודו, פניניות, יונים, שלווים, תרנגולות, ארנבים, ברווזים, צבים, דגי נוי ותוכים, ועוד. ביקור בפינת החי עם מדריך. <a href="#map">חפשו אותם במפה</a></p></div>
-    <div class="amen"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="14" fill="#fbf3df" stroke="#3d2a14" stroke-width="1.8"/><path d="M20 6 a14 14 0 0 1 0 28 a7 14 0 0 1 0 -28z" fill="#e0533a"/><path d="M6 20 h28" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 6 a7 14 0 0 0 0 28" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="14" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>משחקים</h3><p>חממת משחקים עם סנוקר ופינת זולה, פינג פונג, טרמפולינה לילדים, ערסל ונדנדה.</p></div>
-    <div class="amen"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M8 18 h24 l-2 12 q-1 4 -5 4 h-10 q-4 0 -5 -4z" fill="#5d6b74" stroke="#3d2a14" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 18 h28" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 14 q0 -3 3 -3 q3 0 3 3" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9 q-2 -3 0 -5 M20 8 q-2 -3 0 -5 M26 9 q-2 -3 0 -5" fill="none" stroke="#b08a52" stroke-width="1.6" stroke-linecap="round"/></svg>אוכל בחוץ</h3><p>מטבח חוץ עם כיריים גז ועמדות מנגל, וחדר אוכל לכ־40 איש, בתוספת תשלום (הוא גם בית הכנסת של המתחם).</p></div>
-    <div class="amen"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 34 C8 25 5 19 5 14 a7.5 7.5 0 0 1 15 -2 a7.5 7.5 0 0 1 15 2 c0 5 -3 11 -15 20z" fill="#c2405a" stroke="#6b1a2e" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 13 q1 -3 4 -3" fill="none" stroke="#f5c6cf" stroke-width="2" stroke-linecap="round"/><path d="M33 4 v6 M30 7 h6" stroke="#e0a530" stroke-width="1.8" stroke-linecap="round"/></svg>פינוקים ואירועים</h3><p>עיסויים (בתוספת תשלום), ימי הולדת, הצעות נישואין ואירועים קטנים, בתיאום מראש.</p></div>
+    <div class="amen amen-water amen-has-photo"><figure class="amen-photo"><button type="button" class="open" data-photo="18" aria-label="הגדלת תמונה: שקיעה מעל בריכת הנוי"><img src="assets/gallery/md/25.webp" srcset="assets/gallery/md/25.webp 640w, assets/gallery/25.webp 675w" sizes="(max-width: 700px) calc(100vw - 40px), 420px" alt="שקיעה מעל בריכת הנוי, בין הדקלים" width="640" height="853" loading="lazy" decoding="async"></button></figure><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 5 C13 15 9 20 9 25 a11 11 0 0 0 22 0 c0 -5 -4 -10 -11 -20z" fill="#5aa3b8" stroke="#2c6575" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 26 q0 5 5 6" fill="none" stroke="#e4f4f7" stroke-width="2" stroke-linecap="round"/></svg>מים</h3><p>בריכה מגודרת עם דק עץ, בריכת ספא זרמים מחוממת במתחם סגור, ונחל עם גשרי עץ ובריכות נוי. הבריכה והספא כלולים בשהייה.</p></div>
+    <div class="amen amen-orchard"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 36 v-12" stroke="#7a4e24" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="17" r="12" fill="#5f8f3a" stroke="#2c381a" stroke-width="1.8"/><circle cx="15" cy="15" r="2.4" fill="#f08a24"/><circle cx="24" cy="12" r="2.4" fill="#f08a24"/><circle cx="23" cy="21" r="2.4" fill="#f08a24"/></svg>בוסתן</h3><p>יותר מ־200 עצי פרי, ביניהם כל שבעת המינים, וצמחי תבלין ומרפא לקטיף.</p></div>
+    <div class="amen amen-animals amen-has-photo"><figure class="amen-photo"><button type="button" class="open" data-photo="5" aria-label="הגדלת תמונה: טווס בפינת החי"><img src="assets/gallery/md/19.webp" srcset="assets/gallery/md/19.webp 640w, assets/gallery/19.webp 675w" sizes="(max-width: 700px) calc(100vw - 40px), 420px" alt="טווס פורש זנב בפינת החי" width="640" height="853" loading="lazy" decoding="async"></button></figure><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><ellipse cx="17" cy="27" rx="11" ry="8" fill="#f2efe8" stroke="#3d2a14" stroke-width="1.8"/><circle cx="27" cy="19" r="6" fill="#f2efe8" stroke="#3d2a14" stroke-width="1.8"/><path d="M25 14 q-3 -10 0 -11 q3 2 2 11 M29 14 q2 -10 5 -10 q1 3 -2 11" fill="#f2efe8" stroke="#3d2a14" stroke-width="1.6" stroke-linejoin="round"/><circle cx="29" cy="18.5" r="1.2" fill="#3d2a14"/><circle cx="6.5" cy="27" r="2.6" fill="#fff" stroke="#3d2a14" stroke-width="1.2"/></svg>פינת חי</h3><p>סוס וחמור, כבשים ועז, טווסים, תוכים, ארנבים ועוד הרבה חברים. לפינת החי נכנסים עם מדריך. <a class="amen-maplink" href="#map">חפשו אותם במפה</a></p></div>
+    <div class="amen amen-games"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="14" fill="#fbf3df" stroke="#3d2a14" stroke-width="1.8"/><path d="M20 6 a14 14 0 0 1 0 28 a7 14 0 0 1 0 -28z" fill="#e0533a"/><path d="M6 20 h28" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 6 a7 14 0 0 0 0 28" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="14" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>משחקים</h3><p>חממת משחקים עם סנוקר (מגיל 15), פינג פונג ופינת זולה. לקטנים: טרמפולינה עד גיל 12, ערסל ונדנדה.</p></div>
+    <div class="amen amen-food amen-plain"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M8 18 h24 l-2 12 q-1 4 -5 4 h-10 q-4 0 -5 -4z" fill="#5d6b74" stroke="#3d2a14" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 18 h28" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 14 q0 -3 3 -3 q3 0 3 3" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9 q-2 -3 0 -5 M20 8 q-2 -3 0 -5 M26 9 q-2 -3 0 -5" fill="none" stroke="#b08a52" stroke-width="1.6" stroke-linecap="round"/></svg>אוכל בחוץ</h3><p>מטבח חוץ עם כיריים גז ועמדות מנגל. לסעודה של קבוצה אפשר להזמין את חדר האוכל (לכ־40 איש), בתוספת תשלום ובתיאום.</p></div>
+    <div class="amen amen-treats amen-plain"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 34 C8 25 5 19 5 14 a7.5 7.5 0 0 1 15 -2 a7.5 7.5 0 0 1 15 2 c0 5 -3 11 -15 20z" fill="#c2405a" stroke="#6b1a2e" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 13 q1 -3 4 -3" fill="none" stroke="#f5c6cf" stroke-width="2" stroke-linecap="round"/><path d="M33 4 v6 M30 7 h6" stroke="#e0a530" stroke-width="1.8" stroke-linecap="round"/></svg>פינוקים ואירועים</h3><p>עיסוי בתוספת תשלום. ימי הולדת, הצעות נישואין ואירועים קטנים, בתיאום מראש.</p></div>
   </div>
 </section>
 
 <!-- ========== SHABBAT ========== -->
 <section class="shabbat" id="shabbat">
-  <div class="wrap reveal">
-    <h2 class="title">שבת בבוסתן</h2>
+  <div class="wrap">
+    <h2 class="title twig">שבת בבוסתן</h2>
+    <p class="h-sub">צימרים לשומרי שבת, עם בית כנסת בתוך המתחם</p>
     <p class="lead">המתחם בהנהלה שומרת תורה ומצוות ומתאים לציבור הדתי ולשומרי מסורת.</p>
     <ul class="shabbat-list">
       <li><strong>בית כנסת בתוך המתחם</strong>, שמשמש גם כחדר אוכל</li>
@@ -1173,19 +1244,151 @@
       <li><strong>שעון שבת מרכזי</strong> לתאורה הראשית. אפשר לקבל שעון שבת לשקע או למזגן</li>
       <li><strong>הגעה ביום שישי</strong> מ־14:00 ועד שעה לפני כניסת השבת</li>
       <li><strong>יציאה במוצ"ש</strong> עד שעתיים אחרי צאת השבת</li>
-      <li>מתוך כבוד לשכנים: בלי מוזיקה ובלי מנגל בשבת. הצוות שומר שבת ולא נמצא במקום במהלכה</li>
+      <li><strong>בלי מוזיקה ובלי מנגל בשבת</strong>, מתוך כבוד לשכנים</li>
+      <li><strong>הצוות שומר שבת</strong>, ולכן אין שירות בשבת</li>
     </ul>
+    <div class="shabbat-cta">
+      <p class="shabbat-cta-q">רוצים שבת בבוסתן? כתבו לנו איזו שבת, ונבדוק.</p>
+      <div class="cta-row">
+        <a class="btn btn-wa wa-direct" href="https://wa.me/972505555925?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A1%D7%AA%D7%9F%20%D7%94%D7%A0%D7%97%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA%20%D7%9C%D7%A9%D7%91%D7%AA" target="_blank" rel="noopener">בודקים שבת בווטסאפ</a>
+        <a class="btn btn-tag" href="#booking">לטופס ההזמנה</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== GALLERY ========== -->
+<section class="gallery-section" id="gallery">
+  <div class="wrap">
+    <h2 class="title twig">תסתובבו בבוסתן</h2>
+    <p class="h-sub">תמונות מהבקתות, מהבוסתן ומפינת החי</p>
+    <p class="lead">לחצו על תמונה להגדלה.</p>
+    <div class="gallery" id="galleryGrid">
+      <figure class="g-item tall"><button type="button" class="open" data-photo="1" aria-label="הגדלה: הנחל זורם בין הדקלים והצמחייה"><img src="assets/gallery/thumbs/05.webp" srcset="assets/gallery/thumbs/05.webp 240w, assets/gallery/md/05.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/05.webp" alt="הנחל זורם בין הדקלים והצמחייה" width="240" height="324" loading="lazy" decoding="async"></button><figcaption>הנחל זורם בין הדקלים והצמחייה</figcaption></figure>
+      <figure class="g-item tall" data-set="gefen"><button type="button" class="open" data-photo="2" aria-label="הגדלה: סוויטת גפן עם הג&#x27;קוזי הענק"><img src="assets/gallery/thumbs/12.webp" srcset="assets/gallery/thumbs/12.webp 240w, assets/gallery/md/12.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/12.webp" alt="סוויטת גפן עם הג&#x27;קוזי הענק" width="240" height="319" loading="lazy" decoding="async"></button><figcaption>סוויטת גפן עם הג&#x27;קוזי הענק</figcaption></figure>
+      <figure class="g-item wide"><button type="button" class="open" data-photo="3" aria-label="הגדלה: הבוסתן, הגשר והנוף לרכס"><img src="assets/gallery/thumbs/08.webp" srcset="assets/gallery/thumbs/08.webp 240w, assets/gallery/md/08.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/08.webp" alt="הבוסתן, הגשר והנוף לרכס" width="240" height="135" loading="lazy" decoding="async"></button><figcaption>הבוסתן, הגשר והנוף לרכס</figcaption></figure>
+      <figure class="g-item wide" data-set="etrog"><button type="button" class="open" data-photo="4" aria-label="הגדלה: בקתת אתרוג החדשה: חדר ההורים תחת תקרת עץ קשתית"><img src="assets/gallery/thumbs/13.webp" srcset="assets/gallery/thumbs/13.webp 240w, assets/gallery/md/13.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/13.webp" alt="בקתת אתרוג החדשה: חדר ההורים תחת תקרת עץ קשתית" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>בקתת אתרוג החדשה: חדר ההורים תחת תקרת עץ קשתית</figcaption></figure>
+      <figure class="g-item tall"><button type="button" class="open" data-photo="5" aria-label="הגדלה: טווס בפינת החי"><img src="assets/gallery/thumbs/19.webp" srcset="assets/gallery/thumbs/19.webp 240w, assets/gallery/md/19.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/19.webp" alt="טווס בפינת החי" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>טווס בפינת החי</figcaption></figure>
+      <figure class="g-item wide" data-set="tamar"><button type="button" class="open" data-photo="6" aria-label="הגדלה: בקתת תמר: ג&#x27;קוזי, פינת אוכל ופינת ישיבה"><img src="assets/gallery/thumbs/15.webp" srcset="assets/gallery/thumbs/15.webp 240w, assets/gallery/md/15.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/15.webp" alt="בקתת תמר: ג&#x27;קוזי, פינת אוכל ופינת ישיבה" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>בקתת תמר: ג&#x27;קוזי, פינת אוכל ופינת ישיבה</figcaption></figure>
+      <figure class="g-item tall"><button type="button" class="open" data-photo="7" aria-label="הגדלה: שקיעה מול הרכס"><img src="assets/gallery/thumbs/21.webp" srcset="assets/gallery/thumbs/21.webp 240w, assets/gallery/md/21.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/21.webp" alt="שקיעה מול הרכס" width="240" height="329" loading="lazy" decoding="async"></button><figcaption>שקיעה מול הרכס</figcaption></figure>
+      <figure class="g-item wide"><button type="button" class="open" data-photo="8" aria-label="הגדלה: בריכת הספא המחוממת, מתחם סגור ופרטי"><img src="assets/gallery/thumbs/02.webp" srcset="assets/gallery/thumbs/02.webp 240w, assets/gallery/md/02.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/02.webp" alt="בריכת הספא המחוממת, מתחם סגור ופרטי" width="240" height="135" loading="lazy" decoding="async"></button><figcaption>בריכת הספא המחוממת, מתחם סגור ופרטי</figcaption></figure>
+      <figure class="g-item tall"><button type="button" class="open" data-photo="9" aria-label="הגדלה: גשר העץ מעל הנחל"><img src="assets/gallery/thumbs/04.webp" srcset="assets/gallery/thumbs/04.webp 240w, assets/gallery/md/04.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/04.webp" alt="גשר העץ מעל הנחל" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>גשר העץ מעל הנחל</figcaption></figure>
+      <figure class="g-item tall"><button type="button" class="open" data-photo="10" aria-label="הגדלה: ריקו, הכלב של המתחם, נהנה מליטוף"><img src="assets/gallery/thumbs/28.webp" srcset="assets/gallery/thumbs/28.webp 240w, assets/gallery/md/28.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/28.webp" alt="ריקו, הכלב של המתחם, נהנה מליטוף" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>ריקו, הכלב של המתחם, נהנה מליטוף</figcaption></figure>
+      <figure class="g-item tall"><button type="button" class="open" data-photo="11" aria-label="הגדלה: חממת המשחקים והסנוקר"><img src="assets/gallery/thumbs/18.webp" srcset="assets/gallery/thumbs/18.webp 240w, assets/gallery/md/18.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/18.webp" alt="חממת המשחקים והסנוקר" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>חממת המשחקים והסנוקר</figcaption></figure>
+      <figure class="g-item tall" data-set="tut"><button type="button" class="open" data-photo="12" aria-label="הגדלה: בקתת תות בצל עץ התות"><img src="assets/gallery/thumbs/11.webp" srcset="assets/gallery/thumbs/11.webp 240w, assets/gallery/md/11.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/11.webp" alt="בקתת תות בצל עץ התות" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>בקתת תות בצל עץ התות</figcaption></figure>
+      <figure class="g-item tall"><button type="button" class="open" data-photo="13" aria-label="הגדלה: בריכות הנוי והסלעים"><img src="assets/gallery/thumbs/06.webp" srcset="assets/gallery/thumbs/06.webp 240w, assets/gallery/md/06.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/06.webp" alt="בריכות הנוי והסלעים" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>בריכות הנוי והסלעים</figcaption></figure>
+      <figure class="g-item tall" data-set="zayit"><button type="button" class="open" data-photo="14" aria-label="הגדלה: בקתת זית: מקום לכל המשפחה"><img src="assets/gallery/thumbs/17.webp" srcset="assets/gallery/thumbs/17.webp 240w, assets/gallery/md/17.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/17.webp" alt="בקתת זית: מקום לכל המשפחה" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>בקתת זית: מקום לכל המשפחה</figcaption></figure>
+      <figure class="g-item tall"><button type="button" class="open" data-photo="15" aria-label="הגדלה: סוס וכבשה בפינת החי"><img src="assets/gallery/thumbs/20.webp" srcset="assets/gallery/thumbs/20.webp 240w, assets/gallery/md/20.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/20.webp" alt="סוס וכבשה בפינת החי" width="240" height="426" loading="lazy" decoding="async"></button><figcaption>סוס וכבשה בפינת החי</figcaption></figure>
+      <figure class="g-item"><button type="button" class="open" data-photo="16" aria-label="הגדלה: בריכת האח הגדול, מוקפת דק עץ חדש"><img src="assets/gallery/thumbs/01.webp" srcset="assets/gallery/thumbs/01.webp 240w, assets/gallery/md/01.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/01.webp" alt="בריכת האח הגדול, מוקפת דק עץ חדש" width="240" height="204" loading="lazy" decoding="async"></button><figcaption>בריכת האח הגדול, מוקפת דק עץ חדש</figcaption></figure>
+      <figure class="g-item tall" data-set="gefen"><button type="button" class="open" data-photo="17" aria-label="הגדלה: סוויטת גפן: מיטה זוגית ו־Smart TV"><img src="assets/gallery/thumbs/14.webp" srcset="assets/gallery/thumbs/14.webp 240w, assets/gallery/md/14.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/14.webp" alt="סוויטת גפן: מיטה זוגית ו־Smart TV" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>סוויטת גפן: מיטה זוגית ו־Smart TV</figcaption></figure>
+      <figure class="g-item tall"><button type="button" class="open" data-photo="18" aria-label="הגדלה: שקיעה מעל בריכת הנוי"><img src="assets/gallery/thumbs/25.webp" srcset="assets/gallery/thumbs/25.webp 240w, assets/gallery/md/25.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/25.webp" alt="שקיעה מעל בריכת הנוי" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>שקיעה מעל בריכת הנוי</figcaption></figure>
+      <figure class="g-item wide" data-set="etrog"><button type="button" class="open" data-photo="19" aria-label="הגדלה: בקתת אתרוג: הסלון והמטבחון"><img src="assets/gallery/thumbs/29.webp" srcset="assets/gallery/thumbs/29.webp 240w, assets/gallery/md/29.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/29.webp" alt="בקתת אתרוג: הסלון והמטבחון" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>בקתת אתרוג: הסלון והמטבחון</figcaption></figure>
+      <figure class="g-item tall"><button type="button" class="open" data-photo="20" aria-label="הגדלה: הברווזים של הנחל"><img src="assets/gallery/thumbs/07.webp" srcset="assets/gallery/thumbs/07.webp 240w, assets/gallery/md/07.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/07.webp" alt="הברווזים של הנחל" width="240" height="300" loading="lazy" decoding="async"></button><figcaption>הברווזים של הנחל</figcaption></figure>
+      <figure class="g-item tall" data-set="zayit"><button type="button" class="open" data-photo="21" aria-label="הגדלה: בקתת זית: מרפסת ישיבה מול הירוק"><img src="assets/gallery/thumbs/24.webp" srcset="assets/gallery/thumbs/24.webp 240w, assets/gallery/md/24.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/24.webp" alt="בקתת זית: מרפסת ישיבה מול הירוק" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>בקתת זית: מרפסת ישיבה מול הירוק</figcaption></figure>
+      <figure class="g-item tall"><button type="button" class="open" data-photo="22" aria-label="הגדלה: ערסל בצל העצים"><img src="assets/gallery/thumbs/22.webp" srcset="assets/gallery/thumbs/22.webp 240w, assets/gallery/md/22.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/22.webp" alt="ערסל בצל העצים" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>ערסל בצל העצים</figcaption></figure>
+      <figure class="g-item wide" data-set="etrog"><button type="button" class="open" data-photo="23" aria-label="הגדלה: בקתת אתרוג: חדר ההורים ופתח לחדר הרחצה"><img src="assets/gallery/thumbs/32.webp" srcset="assets/gallery/thumbs/32.webp 240w, assets/gallery/md/32.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/32.webp" alt="בקתת אתרוג: חדר ההורים ופתח לחדר הרחצה" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>בקתת אתרוג: חדר ההורים ופתח לחדר הרחצה</figcaption></figure>
+      <figure class="g-item tall" data-set="zayit"><button type="button" class="open" data-photo="24" aria-label="הגדלה: ג&#x27;קוזי פינתי בבקתת זית"><img src="assets/gallery/thumbs/16.webp" srcset="assets/gallery/thumbs/16.webp 240w, assets/gallery/md/16.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/16.webp" alt="ג&#x27;קוזי פינתי בבקתת זית" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>ג&#x27;קוזי פינתי בבקתת זית</figcaption></figure>
+      <figure class="g-item wide"><button type="button" class="open" data-photo="25" aria-label="הגדלה: נדנדה בפינת החמד, ליד פסל האיילה"><img src="assets/gallery/thumbs/27.webp" srcset="assets/gallery/thumbs/27.webp 240w, assets/gallery/md/27.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/27.webp" alt="נדנדה בפינת החמד, ליד פסל האיילה" width="240" height="136" loading="lazy" decoding="async"></button><figcaption>נדנדה בפינת החמד, ליד פסל האיילה</figcaption></figure>
+      <figure class="g-item wide" data-set="tut"><button type="button" class="open" data-photo="26" aria-label="הגדלה: בקתת תות והמרפסת שלה"><img src="assets/gallery/thumbs/10.webp" srcset="assets/gallery/thumbs/10.webp 240w, assets/gallery/md/10.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/10.webp" alt="בקתת תות והמרפסת שלה" width="240" height="176" loading="lazy" decoding="async"></button><figcaption>בקתת תות והמרפסת שלה</figcaption></figure>
+      <figure class="g-item wide"><button type="button" class="open" data-photo="27" aria-label="הגדלה: פריחה בבוסתן"><img src="assets/gallery/thumbs/23.webp" srcset="assets/gallery/thumbs/23.webp 240w, assets/gallery/md/23.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/23.webp" alt="פריחה בבוסתן" width="240" height="135" loading="lazy" decoding="async"></button><figcaption>פריחה בבוסתן</figcaption></figure>
+      <figure class="g-item wide" data-set="etrog"><button type="button" class="open" data-photo="28" aria-label="הגדלה: בקתת אתרוג: שתי מיטות יחיד עם נשלפות, בסלון"><img src="assets/gallery/thumbs/30.webp" srcset="assets/gallery/thumbs/30.webp 240w, assets/gallery/md/30.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/30.webp" alt="בקתת אתרוג: שתי מיטות יחיד עם נשלפות, בסלון" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>בקתת אתרוג: שתי מיטות יחיד עם נשלפות, בסלון</figcaption></figure>
+      <figure class="g-item wide"><button type="button" class="open" data-photo="29" aria-label="הגדלה: הצצה לקצה המדשאה: טרמפולינה, שולחן פיקניק ועץ ערבה"><img src="assets/gallery/thumbs/26.webp" srcset="assets/gallery/thumbs/26.webp 240w, assets/gallery/md/26.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/26.webp" alt="הצצה לקצה המדשאה: טרמפולינה, שולחן פיקניק ועץ ערבה" width="240" height="136" loading="lazy" decoding="async"></button><figcaption>הצצה לקצה המדשאה: טרמפולינה, שולחן פיקניק ועץ ערבה</figcaption></figure>
+      <figure class="g-item wide" data-set="etrog"><button type="button" class="open" data-photo="30" aria-label="הגדלה: בקתת אתרוג: פינת האוכל, עם חלון אל הדשא"><img src="assets/gallery/thumbs/31.webp" srcset="assets/gallery/thumbs/31.webp 240w, assets/gallery/md/31.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/31.webp" alt="בקתת אתרוג: פינת האוכל, עם חלון אל הדשא" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>בקתת אתרוג: פינת האוכל, עם חלון אל הדשא</figcaption></figure>
+      <figure class="g-item tall"><button type="button" class="open" data-photo="31" aria-label="הגדלה: בריכת הנוי מוארת בלילה"><img src="assets/gallery/thumbs/09.webp" srcset="assets/gallery/thumbs/09.webp 240w, assets/gallery/md/09.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/09.webp" alt="בריכת הנוי מוארת בלילה" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>בריכת הנוי מוארת בלילה</figcaption></figure>
+      <figure class="g-item wide" data-set="etrog"><button type="button" class="open" data-photo="32" aria-label="הגדלה: החצר הפרטית הגדולה של בקתת אתרוג"><img src="assets/gallery/thumbs/33.webp" srcset="assets/gallery/thumbs/33.webp 240w, assets/gallery/md/33.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/33.webp" alt="החצר הפרטית הגדולה של בקתת אתרוג" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>החצר הפרטית הגדולה של בקתת אתרוג</figcaption></figure>
+      <figure class="g-item wide"><button type="button" class="open" data-photo="33" aria-label="הגדלה: בריכת הספא: ג&#x27;טים ומים מחוממים"><img src="assets/gallery/thumbs/03.webp" srcset="assets/gallery/thumbs/03.webp 240w, assets/gallery/md/03.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/03.webp" alt="בריכת הספא: ג&#x27;טים ומים מחוממים" width="240" height="135" loading="lazy" decoding="async"></button><figcaption>בריכת הספא: ג&#x27;טים ומים מחוממים</figcaption></figure>
+    </div>
+    <p class="gallery-more"><button type="button" class="btn btn-tag" id="galleryMore" aria-controls="galleryGrid" aria-expanded="false" hidden>לכל 33 התמונות</button></p>
+  </div>
+</section>
+
+<!-- ========== FAQ ========== -->
+<section class="faq wrap" id="faq">
+  <div class="faq-head">
+    <h2 class="title">שאלות נפוצות</h2>
+    <p class="faq-more">לא מצאתם תשובה? <a class="wa-direct" href="https://wa.me/972505555925?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A1%D7%AA%D7%9F%20%D7%94%D7%A0%D7%97%D7%9C%20%D7%95%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94" target="_blank" rel="noopener">שאלו אותנו בווטסאפ</a> <span class="nowrap">או התקשרו: <a href="tel:+972505555925">050-555-5925</a></span></p>
+  </div>
+  <div class="faq-list">
+  <details><summary>מתי אפשר להגיע ומתי עוזבים?</summary><p>כניסה מ־15:00, וביום שישי מ־14:00 ועד שעה לפני כניסת השבת. יציאה עד 11:00, ובמוצאי שבת או חג עד שעתיים אחרי צאת השבת. אם צריך גמישות, תשאלו.</p></details>
+  <details><summary>יש בריכה מחוממת?</summary><p>בריכת הספא זרמים מחוממת. היא במתחם סגור, וכלולה בשהייה.</p></details>
+  <details><summary>עד מתי פתוח הספא?</summary><p>עד 23:00 בלילה.</p></details>
+  <details><summary>מה כלול בשהייה?</summary><p>הבריכה, בריכת הספא, חממת המשחקים, הטרמפולינה, מטבח החוץ והחצר כולה. חדר האוכל ועיסויים הם בתוספת תשלום ובתיאום מראש.</p></details>
+  <details><summary>מה יש בבקתה?</summary><p>מיזוג אוויר, Smart TV, Wi-Fi חופשי, פינת קפה עם קומקום ומקרר, חדר רחצה עם מגבות וחצר פרטית. בתמר, בזית ובגפן יש גם ג'קוזי.</p></details>
+  <details><summary>אפשר לבקש לול או מזרן נוסף?</summary><p>כן. ציינו את זה כשאתם מזמינים.</p></details>
+  <details><summary>כמה גדולה הבריכה?</summary><p>6.5 על 7.5 מטר, מגודרת ומוקפת דק עץ. לפני שהגיעה לבוסתן היא שימשה בסט של "האח הגדול", ומכאן הכינוי "בריכת האח הגדול".</p></details>
+  <details><summary>המקום מתאים לשומרי שבת?</summary><p>כן. המתחם בהנהלה שומרת תורה ומצוות, יש בית כנסת בתוך המתחם, פלטות ומיחמים ושעון שבת.</p></details>
+  <details><summary>אפשר להזמין את כל המתחם?</summary><p>כן, בתיאום מראש. חמש הבקתות יחד מתאימות לעד 30 איש. לסעודות של הקבוצה אפשר להזמין גם את חדר האוכל (לכ־40 איש, בתוספת תשלום), שמשמש גם כבית הכנסת.</p></details>
+  <details><summary>זה מתאים לילדים?</summary><p>מאוד. יש טרמפולינה (עד גיל 12), חממת משחקים, פינת חי שמבקרים בה עם מדריך, ובריכה מגודרת. אין מציל, וילדים מתחת לגיל 12 נכנסים לבריכה רק בהשגחת מבוגר. הכניסה לנחל עצמו אסורה.</p></details>
+  <details><summary>יש חניה?</summary><p>כן, יש חניה בשפע בסביבת המתחם.</p></details>
+  <details><summary>אפשר לעשן?</summary><p>רק בפינת העישון שצמודה לבקתה. בתוך הבקתות לא מעשנים.</p></details>
+  <details><summary>אפשר לשמוע מוזיקה?</summary><p>כן, בשעות שהחוק מתיר, ולא בשבת.</p></details>
+  <details><summary>אפשר להגיע עם כלב?</summary><p>לא. אי אפשר להכניס בעלי חיים למתחם.</p></details>
+  <details><summary>איך משריינים, ומה מדיניות הביטול?</summary><p>שולחים 30% מקדמה (בביט או בהעברה בנקאית) וטופס הזמנה חתום. ביטול עד 14 יום לפני ההגעה עולה רק 10% מהעסקה. בין 14 ל־7 ימים לפני: 50%. פחות מ־7 ימים: 100%.</p></details>
+  </div>
+</section>
+
+<!-- ========== BOOKING ========== -->
+<section class="booking" id="booking">
+  <div class="wrap">
+    <h2 class="title sign">יוצאים למסע?</h2>
+    <p class="h-sub">בדיקת זמינות והזמנה</p>
+    <p class="lead">בוחרים תאריך, לוחצים, וההודעה נפתחת בווטסאפ מוכנה לשליחה.</p>
+    <div class="book-grid">
+    <form class="book-form" id="bookForm" novalidate>
+      <div class="row">
+        <label>תאריך הגעה<input type="date" name="from" id="bookFrom" required></label>
+        <label>מספר לילות<select name="nights"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option value="7+">7 ומעלה</option></select></label>
+      </div>
+      <div class="row">
+        <label>מבוגרים<input type="number" name="adults" min="1" max="40" value="2" inputmode="numeric"></label>
+        <label>ילדים<input type="number" name="kids" min="0" max="40" value="0" inputmode="numeric"></label>
+      </div>
+      <fieldset>
+        <legend>מה מחפשים? <span class="legend-hint">(אפשר לסמן כמה)</span></legend>
+        <label class="pill"><input type="checkbox" name="unit" value="עוד לא החלטנו, אשמח להמלצה" checked><span>תמליצו לנו</span></label>
+        <label class="pill"><input type="checkbox" name="unit" value="בקתת תות (זוגית)"><span>תות · זוגית</span></label>
+        <label class="pill"><input type="checkbox" name="unit" value="סוויטת גפן (זוגית, עד 4)"><span>גפן · סוויטה זוגית</span></label>
+        <label class="pill"><input type="checkbox" name="unit" value="בקתת תמר (עד 7)"><span>תמר · עד 7</span></label>
+        <label class="pill"><input type="checkbox" name="unit" value="בקתת זית (עד 7)"><span>זית · עד 7</span></label>
+        <label class="pill"><input type="checkbox" name="unit" value="בקתת אתרוג (עד 10)"><span>אתרוג · עד 10</span></label>
+        <label class="pill"><input type="checkbox" name="unit" value="כל המתחם"><span>כל המתחם</span></label>
+      </fieldset>
+      <fieldset>
+        <legend>תוספות שמעניינות אותנו</legend>
+        <label class="pill"><input type="checkbox" name="extra" value="פלטה ומיחם לשבת"><span>פלטה ומיחם לשבת</span></label>
+        <label class="pill"><input type="checkbox" name="extra" value="לול או מזרן נוסף"><span>לול / מזרן נוסף</span></label>
+        <label class="pill"><input type="checkbox" name="extra" value="עיסוי"><span>עיסוי</span></label>
+        <label class="pill"><input type="checkbox" name="extra" value="חדר אוכל לקבוצה"><span>חדר האוכל לקבוצה</span></label>
+      </fieldset>
+      <label>שם<input type="text" name="name" autocomplete="name"></label>
+      <label>הערות<textarea name="notes" rows="2" placeholder="אירוע מיוחד, שבת, שאלות..."></textarea></label>
+      <p class="form-err" id="formErr" role="alert" hidden>נא לבחור תאריך הגעה.</p>
+      <button class="btn btn-wa btn-big" type="submit">שליחה בווטסאפ</button>
+      <p class="form-ok" id="formOk" role="status"></p>
+    </form>
+    <aside class="book-side" aria-label="עוד דרכים ליצור קשר">
+      <p class="book-side-or">מעדיפים לדבר?</p>
+      <a class="book-phone" href="tel:+972505555925">050-555-5925</a>
+      <a class="btn btn-wa wa-direct book-wa" href="https://wa.me/972505555925?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A1%D7%AA%D7%9F%20%D7%94%D7%A0%D7%97%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">או כתבו לנו בווטסאפ</a>
+      <ul class="book-facts">
+        <li>משריינים ב־30% מקדמה, בביט או בהעברה</li>
+        <li>ביטול עד 14 יום לפני ההגעה: רק 10%</li>
+        <li>כניסה מ־15:00, יציאה עד 11:00</li>
+      </ul>
+      <figure class="book-photo reveal"><button type="button" class="open" data-photo="7" aria-label="הגדלת תמונה: שקיעה מול הרכס"><img src="assets/gallery/md/21.webp" srcset="assets/gallery/md/21.webp 640w, assets/gallery/21.webp 746w" sizes="(max-width: 900px) 80vw, 420px" alt="שקיעה מול הרכס, וסוס רועה בשדה" width="640" height="878" loading="lazy" decoding="async"></button></figure>
+    </aside>
+    </div>
   </div>
 </section>
 
 <!-- ========== LOCATION ========== -->
-<section class="location wrap reveal" id="location">
+<section class="location wrap" id="location">
   <div class="loc-text">
     <h2 class="title">איך מגיעים</h2>
     <p><strong>פארק גורן, יבנאל</strong>, בקצה המושבה ליד כביש 767, בגליל התחתון. משם 7 דקות נסיעה לכנרת.</p>
     <div class="cta-row">
-      <a class="btn btn-nav" href="https://waze.com/ul?ll=32.7076644,35.5106086&amp;navigate=yes" target="_blank" rel="noopener">ניווט ב־Waze</a>
-      <a class="btn btn-nav" href="https://maps.google.com/?cid=15714857426608863502" target="_blank" rel="noopener">Google Maps</a>
+      <a class="btn btn-tag" href="https://waze.com/ul?ll=32.7076644,35.5106086&amp;navigate=yes" target="_blank" rel="noopener">ניווט ב־Waze</a>
+      <a class="btn btn-tag" href="https://maps.google.com/?cid=15714857426608863502" target="_blank" rel="noopener">Google Maps</a>
     </div>
     <h3>בסביבה</h3>
     <p>חופי הכנרת, נהר הירדן ושייט קייקים, מעיינות חמים, מסלולי טיול ותצפיות על עמק הירדן.</p>
@@ -1195,81 +1398,14 @@
   </div>
 </section>
 
-<!-- ========== REVIEWS ========== -->
-<section class="reviews" id="reviews">
-  <div class="wrap">
-    <h2 class="title">מה אומרים האורחים</h2>
-    <p class="lead"><span class="stars" aria-hidden="true">★★★★★</span> 4.9 בגוגל (34 ביקורות) · 10 ב־Weekend (6 חוות דעת)</p>
-    <div class="review-grid">
-      <blockquote class="review reveal"><p>"התארחנו בשבת. אווירה כפרית. מקום פסטורלי, נוף מהמם. שקט. שטח ענק מושקע ביותר. כיף להתארח."</p><footer>shloimi&amp;sari b · ביקורת בגוגל</footer></blockquote>
-      <blockquote class="review reveal"><p>"מקום מקסים. מלא מרחב וטבע, בעלי חיים, פינות משחק, בריכת זרמים מדהימה ונוף קסום. מארחים מדהימים, נדיבים ואדיבים."</p><footer>עמיטל כהן · ביקורת בגוגל</footer></blockquote>
-      <blockquote class="review reveal"><p>"מקום כפרי ונעים, אויר טוב, המארחים נחמדים ונעימים, דאגו לנו גם לפרטים הקטנים. מתחם מעניין עם בעלי חיים ומשחקים ופינה לעשות על האש."</p><footer>דניאל והדר סופייב · ביקורת בגוגל</footer></blockquote>
-      <blockquote class="review reveal"><p>"המקום שקט, נקי, מרווח ומרגיע. [...] המקום היה נקי מאוד והיו בו הכל לצרכי שהייה של כמה לילות."</p><footer>חיים כ. · חוות דעת ב־Weekend</footer></blockquote>
-    </div>
-    <p class="center"><a class="link" href="https://maps.google.com/?cid=15714857426608863502" target="_blank" rel="noopener">לכל הביקורות בגוגל ←</a></p>
-  </div>
-</section>
-
-<!-- ========== FAQ ========== -->
-<section class="faq wrap reveal" id="faq">
-  <h2 class="title">שאלות נפוצות</h2>
-  <details><summary>מתי אפשר להגיע ומתי עוזבים?</summary><p>כניסה מ־15:00, וביום שישי מ־14:00 ועד שעה לפני כניסת השבת. יציאה עד 11:00, ובמוצאי שבת או חג עד שעתיים אחרי צאת השבת. אם צריך גמישות, תשאלו.</p></details>
-  <details><summary>יש בריכה מחוממת?</summary><p>כן. בריכת הספא זרמים מחוממת, במתחם סגור, וכלולה בשהייה.</p></details>
-  <details><summary>מה כלול בשהייה?</summary><p>הבריכה, בריכת הספא, חממת המשחקים, הטרמפולינה, מטבח החוץ והחצר כולה. חדר האוכל ועיסויים הם בתוספת תשלום ובתיאום מראש.</p></details>
-  <details><summary>כמה גדולה הבריכה?</summary><p>6.5 על 7.5 מטר, מגודרת ומוקפת דק עץ. לפני שהגיעה לבוסתן היא שימשה בסט של "האח הגדול", ומכאן הכינוי "בריכת האח הגדול".</p></details>
-  <details><summary>המקום מתאים לשומרי שבת?</summary><p>כן. המתחם בהנהלה שומרת תורה ומצוות, יש בית כנסת בתוך המתחם, פלטות ומיחמים ושעון שבת.</p></details>
-  <details><summary>אפשר להזמין את כל המתחם?</summary><p>כן, בתיאום מראש. חמש הבקתות יחד מתאימות לעד 30 איש, ויש במתחם גם חדר אוכל לכ־40 איש (בתוספת תשלום), שמשמש גם כבית הכנסת.</p></details>
-  <details><summary>זה מתאים לילדים?</summary><p>מאוד. יש טרמפולינה (עד גיל 12), חממת משחקים, פינת חי שמבקרים בה עם מדריך, ובריכה מגודרת. אין מציל, וילדים מתחת לגיל 12 נכנסים לבריכה רק בהשגחת מבוגר. הכניסה לנחל עצמו אסורה.</p></details>
-  <details><summary>אפשר להגיע עם כלב?</summary><p>לא. אי אפשר להכניס בעלי חיים למתחם.</p></details>
-  <details><summary>איך משריינים, ומה מדיניות הביטול?</summary><p>שולחים 30% מקדמה (בביט או בהעברה בנקאית) וטופס הזמנה חתום. ביטול עד 14 יום לפני ההגעה: 10% מהעסקה. בין 14 ל־7 ימים: 50%. פחות מ־7 ימים: 100%.</p></details>
-</section>
-
-<!-- ========== BOOKING ========== -->
-<section class="booking" id="booking">
-  <div class="wrap">
-    <h2 class="title sign">יוצאים למסע?</h2>
-    <p class="lead">ממלאים, לוחצים, וההודעה נפתחת בווטסאפ מוכנה לשליחה.</p>
-    <form class="book-form" id="bookForm" novalidate>
-      <div class="row">
-        <label>תאריך הגעה<input type="date" name="from" required></label>
-        <label>מספר לילות<select name="nights"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option value="7+">7 ומעלה</option></select></label>
-      </div>
-      <div class="row">
-        <label>מבוגרים<input type="number" name="adults" min="1" max="40" value="2" inputmode="numeric"></label>
-        <label>ילדים<input type="number" name="kids" min="0" max="40" value="0" inputmode="numeric"></label>
-      </div>
-      <fieldset>
-        <legend>מה מחפשים?</legend>
-        <label class="pill"><input type="radio" name="unit" value="עוד לא החלטנו, אשמח להמלצה" checked><span>תמליצו לנו</span></label>
-        <label class="pill"><input type="radio" name="unit" value="בקתת תות (זוגית)"><span>תות · זוגית</span></label>
-        <label class="pill"><input type="radio" name="unit" value="סוויטת גפן (זוגית, עד 4)"><span>גפן · סוויטה זוגית</span></label>
-        <label class="pill"><input type="radio" name="unit" value="בקתת תמר (עד 7)"><span>תמר · עד 7</span></label>
-        <label class="pill"><input type="radio" name="unit" value="בקתת זית (עד 7)"><span>זית · עד 7</span></label>
-        <label class="pill"><input type="radio" name="unit" value="בקתת אתרוג (עד 10)"><span>אתרוג · עד 10</span></label>
-        <label class="pill"><input type="radio" name="unit" value="כמה בקתות / כל המתחם"><span>כמה בקתות / כל המתחם</span></label>
-      </fieldset>
-      <fieldset>
-        <legend>תוספות שמעניינות אותנו</legend>
-        <label class="pill"><input type="checkbox" name="extra" value="עיסוי"><span>עיסוי</span></label>
-        <label class="pill"><input type="checkbox" name="extra" value="חדר אוכל לקבוצה"><span>חדר האוכל לקבוצה</span></label>
-      </fieldset>
-      <label>שם<input type="text" name="name" autocomplete="name"></label>
-      <label>הערות<textarea name="notes" rows="2" placeholder="אירוע מיוחד, שבת, שאלות..."></textarea></label>
-      <p class="form-err" id="formErr" role="alert" hidden>נא לבחור תאריך הגעה.</p>
-      <button class="btn btn-wa btn-big" type="submit">שליחה בווטסאפ</button>
-      <p class="or">או בטלפון: <a href="tel:+972505555925">050-555-5925</a></p>
-    </form>
-  </div>
-</section>
-
 </main>
 
 <footer class="footer">
-  <img src="assets/brand/logo.webp" alt="לוגו בוסתן הנחל" width="72" height="72" loading="lazy">
+  <img src="assets/brand/logo-192.webp" srcset="assets/brand/logo-96.webp 96w, assets/brand/logo-192.webp 192w" sizes="72px" alt="לוגו בוסתן הנחל" width="72" height="72" loading="lazy" decoding="async">
   <p><strong>בוסתן הנחל</strong> · צימרים ביבנאל, ליד הכנרת · פארק גורן · <a href="tel:+972505555925">050-555-5925</a></p>
   <p><a href="https://www.facebook.com/BUSTANhanachal/" target="_blank" rel="noopener">פייסבוק</a> · <a href="https://maps.google.com/?cid=15714857426608863502" target="_blank" rel="noopener">Google Maps</a></p>
-  <p class="tiny">התמונות להמחשה. המפה מאוירת ואינה בקנה מידה.</p>
-  <details class="terms" id="coupon-terms">
+  <p class="tiny">המפה מאוירת ואינה בקנה מידה.</p>
+  <details class="terms" id="coupon-terms" data-coupon-only hidden>
     <summary>תקנון שובר ההנחה</summary>
     <ol>
       <li>השובר מקנה הנחה בשיעור 5% ממחיר הלינה בלבד. ההנחה אינה חלה על שירותים בתוספת תשלום, ובהם עיסויים, חדר האוכל ואירועים.</li>
@@ -1286,18 +1422,18 @@
 <!-- sticky mobile bar -->
 <div class="sticky-bar" aria-label="יצירת קשר מהירה">
   <a href="tel:+972505555925" class="sb-call">התקשרו</a>
-  <a href="#booking" class="sb-wa">וטסאפ</a>
+  <a href="https://wa.me/972505555925?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A1%D7%AA%D7%9F%20%D7%94%D7%A0%D7%97%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA" class="sb-wa wa-direct" target="_blank" rel="noopener">וטסאפ</a>
 </div>
 
 <!-- lightbox -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="תצוגת תמונה" hidden>
   <button type="button" class="lb-close" aria-label="סגירה">×</button>
   <button type="button" class="lb-prev" aria-label="התמונה הקודמת">›</button>
-  <figure class="lb-figure"><img alt=""><figcaption></figcaption></figure>
+  <figure class="lb-figure"><img alt=""><figcaption><span class="lb-cap"></span><a class="lb-cta" href="#booking" hidden></a></figcaption></figure>
   <button type="button" class="lb-next" aria-label="התמונה הבאה">‹</button>
   <p class="lb-count" aria-live="polite"></p>
 </div>
 
-<script src="script.js?v=3dd8db69" defer></script>
+<script src="script.js?v=1ca7b90b" defer></script>
 </body>
 </html>

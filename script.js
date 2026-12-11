@@ -1,45 +1,71 @@
+window.bhReady = true; // the inline guard in <head> keeps .reveal content visible if this file never arrives
+
 document.addEventListener('DOMContentLoaded', () => {
   const PHONE = '972505555925';
+  const PHONE_SHOWN = '050-555-5925';
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // phones and tablets: open WhatsApp in the same tab (in-app browsers such as Instagram's block popups)
+  const touch = matchMedia('(pointer: coarse)').matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+  const CABIN = { tut: 'תות', gefen: 'גפן', tamar: 'תמר', zayit: 'זית', etrog: 'אתרוג' };
 
   /* ---------- gallery data (fixed order, from the static markup) ---------- */
   const items = [...document.querySelectorAll('#galleryGrid .g-item')].map(fig => {
     const img = fig.querySelector('img');
-    return { src: img.dataset.full, cap: fig.querySelector('figcaption').textContent, alt: img.alt };
+    const src = img.dataset.full;
+    return { src, md: src.replace('assets/gallery/', 'assets/gallery/md/'), cap: fig.querySelector('figcaption').textContent, alt: img.alt, set: fig.dataset.set || null };
   });
 
   /* ---------- lightbox ---------- */
   const lb = document.getElementById('lightbox');
   const lbImg = lb.querySelector('img');
-  const lbCap = lb.querySelector('figcaption');
+  const lbCap = lb.querySelector('.lb-cap');
+  const lbCta = lb.querySelector('.lb-cta');
   const lbCount = lb.querySelector('.lb-count');
-  let idx = 0, lastFocus = null;
+  const lbPrev = lb.querySelector('.lb-prev'), lbNext = lb.querySelector('.lb-next');
+  // list = the photo indexes being browsed (all of them, or one cabin's), pos = place in that list
+  let list = items.map((_, n) => n), pos = 0, set = null, small = false, lastFocus = null;
+  const unitOf = s => document.querySelector(`#cabin-${s} .cabin-cta`)?.dataset.unit;
+  const file = it => (small ? it.md : it.src);
 
-  function show(i) {
-    idx = (i + items.length) % items.length;
-    const it = items[idx];
-    lbImg.src = it.src; lbImg.alt = it.alt;
+  function show(p) {
+    pos = (p + list.length) % list.length;
+    const it = items[list[pos]];
+    lbImg.src = file(it); lbImg.alt = it.alt;
     lbCap.textContent = it.cap;
-    lbCount.textContent = `${idx + 1} מתוך ${items.length}`;
-    // preload neighbours
-    [idx + 1, idx - 1].forEach(n => { const p = new Image(); p.src = items[(n + items.length) % items.length].src; });
+    lbCount.textContent = set ? `${CABIN[set]} · ${pos + 1} מתוך ${list.length}` : `${pos + 1} מתוך ${list.length}`;
+    // a cabin photo gets a small "check this cabin" link
+    const s = it.set && unitOf(it.set) ? it.set : null;
+    lbCta.hidden = !s;
+    if (s) { lbCta.textContent = `לבדוק זמינות ב${CABIN[s]}`; lbCta.dataset.set = s; }
+    // preload the neighbours, at the size this screen uses
+    if (list.length > 1) [pos + 1, pos - 1].forEach(n => { const im = new Image(); im.src = file(items[list[(n + list.length) % list.length]]); });
   }
-  function open(i) {
+  // from a cabin card (setName given): browse only that cabin's photos; anywhere else: all of them
+  function open(i, setName) {
+    if (!items[i]) return;
     lastFocus = document.activeElement;
-    show(i);
+    set = setName && items[i].set === setName ? setName : null;
+    list = set ? items.map((it, n) => (it.set === set ? n : -1)).filter(n => n >= 0) : items.map((_, n) => n);
+    // small screens, or a screen where the 640 px file is already sharp: md/ instead of the full photo
+    small = matchMedia('(max-width: 700px)').matches || innerWidth * 0.92 * devicePixelRatio <= 700;
+    lbPrev.hidden = lbNext.hidden = list.length < 2;
+    show(list.indexOf(i));
     lb.hidden = false;
     document.body.style.overflow = 'hidden';
     lb.querySelector('.lb-close').focus();
   }
-  function close() {
+  function close(restoreFocus = true) {
     lb.hidden = true;
     document.body.style.overflow = '';
     lbImg.removeAttribute('src');
-    if (lastFocus) lastFocus.focus();
+    if (restoreFocus && lastFocus) lastFocus.focus();
   }
-  // anything with data-photo="N" (1-based) opens photo N
+  // anything with data-photo="N" (1-based) opens photo N; a cabin card's photo opens that cabin's set
   function bindOpeners(root) {
     root.querySelectorAll('[data-photo]').forEach(el => {
-      const go = () => open(parseInt(el.dataset.photo, 10) - 1);
+      const i = parseInt(el.dataset.photo, 10) - 1;
+      const card = el.closest('.cabin-tag');
+      const go = () => open(i, card ? items[i]?.set : null);
       el.addEventListener('click', go);
       if (!/^(BUTTON|A)$/.test(el.tagName)) {
         el.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } });
@@ -48,20 +74,27 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   bindOpeners(document);
 
-  lb.querySelector('.lb-close').addEventListener('click', close);
-  lb.querySelector('.lb-next').addEventListener('click', () => show(idx + 1));
-  lb.querySelector('.lb-prev').addEventListener('click', () => show(idx - 1));
+  lb.querySelector('.lb-close').addEventListener('click', () => close());
+  lbNext.addEventListener('click', () => show(pos + 1));
+  lbPrev.addEventListener('click', () => show(pos - 1));
+  lbCta.addEventListener('click', e => {
+    e.preventDefault();
+    const unit = unitOf(lbCta.dataset.set);
+    close(false);
+    pickCabin(unit, true); // a jump, not a glide: a smooth scroll can't start in the frame the page was locked
+  });
   lb.addEventListener('click', e => { if (e.target === lb || e.target.classList.contains('lb-figure')) close(); });
   document.addEventListener('keydown', e => {
     if (lb.hidden) return;
     if (e.key === 'Escape') close();
     // RTL: left arrow = next, right arrow = previous
-    if (e.key === 'ArrowLeft') show(idx + 1);
-    if (e.key === 'ArrowRight') show(idx - 1);
+    if (e.key === 'ArrowLeft') show(pos + 1);
+    if (e.key === 'ArrowRight') show(pos - 1);
     if (e.key === 'Tab') { // keep focus inside the dialog
-      const f = [...lb.querySelectorAll('button')];
+      const f = [...lb.querySelectorAll('button, a[href]')].filter(el => !el.hidden && el.getClientRects().length);
       const first = f[0], last = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      if (!lb.contains(document.activeElement)) { e.preventDefault(); first.focus(); }
+      else if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
@@ -71,12 +104,9 @@ document.addEventListener('DOMContentLoaded', () => {
   lb.addEventListener('touchend', e => {
     if (x0 === null) return;
     const dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0;
-    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(dx > 0 ? idx + 1 : idx - 1);
+    if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) show(dx > 0 ? pos + 1 : pos - 1);
     x0 = null;
   });
-
-  /* ---------- reveal on scroll ---------- */
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   /* ---------- logo: back to the top (its #top is the sticky bar itself, so the plain link never moved) ---------- */
   document.querySelector('.brand')?.addEventListener('click', e => {
@@ -85,6 +115,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (location.hash) history.replaceState(null, '', location.pathname + location.search);
   });
 
+  /* ---------- reveal on scroll ---------- */
   const revs = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) revs.forEach(r => r.classList.add('in'));
   else {
@@ -134,6 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const targets = [...document.querySelectorAll(`.tmap [data-find="${btn.dataset.findBtn}"]`)];
     if (!targets.length) return;
     document.querySelectorAll('.find-list button.on').forEach(b => b.classList.remove('on'));
+    document.querySelectorAll('.tmap .found').forEach(t => t.classList.remove('found')); // one animal at a time
     btn.classList.add('on');
     revealInMap(targets[0]);
     document.getElementById('map').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'nearest' });
@@ -181,19 +213,32 @@ document.addEventListener('DOMContentLoaded', () => {
     // press on the glass and drag it (finger, pen or mouse); it keeps the spot where it was grabbed,
     // so a finger on the handle leaves the glass in sight. Dragging anywhere else still scrolls the map.
     let drag = null, skipClick = false;
-    lens.addEventListener('touchstart', e => e.preventDefault(), { passive: false }); // no page scroll from the glass (iOS)
+    // A finger on the glass: if it rests a moment or slides sideways, it drags the glass and the page stays still.
+    // A quick swipe up or down is a page scroll that happened to start on the glass, so the page scrolls.
+    // (The glass has touch-action:auto in CSS so this choice can be made after the touch starts.)
+    lens.addEventListener('touchmove', e => {
+      if (!drag || drag.touch === false) return;
+      if (drag.mode === 'drag') { if (e.cancelable) e.preventDefault(); return; }
+      if (drag.mode === 'scroll') return;
+      const t = e.touches[0], dx = Math.abs(t.clientX - drag.cx), dy = Math.abs(t.clientY - drag.cy);
+      if (dx + dy < 4) return;
+      if (performance.now() - drag.t0 > 150 || dx > dy) { drag.mode = 'drag'; if (e.cancelable) e.preventDefault(); }
+      else drag.mode = 'scroll';
+    }, { passive: false });
     lens.addEventListener('pointerdown', e => {
       skipClick = false;
       if (held || e.button > 0) return; // a glass that follows the mouse is put down by the click
       e.preventDefault();
       const p = toMap(e);
-      drag = { id: e.pointerId, dx: x - p.x, dy: y - p.y, cx: e.clientX, cy: e.clientY, moved: false };
+      const isTouch = e.pointerType === 'touch';
+      drag = { id: e.pointerId, dx: x - p.x, dy: y - p.y, cx: e.clientX, cy: e.clientY, moved: false, touch: isTouch, mode: isTouch ? null : 'drag', t0: performance.now() };
       lens.classList.add('held');
       tmap.classList.add('lens-used', 'lens-drag');
       try { lens.setPointerCapture(e.pointerId); } catch (err) { /* pointer already gone */ }
     });
     lens.addEventListener('pointermove', e => {
       if (!drag || e.pointerId !== drag.id) return;
+      if (drag.mode !== 'drag') return; // a touch that has not become a drag yet (see touchmove)
       if (Math.abs(e.clientX - drag.cx) + Math.abs(e.clientY - drag.cy) > 4) drag.moved = true;
       const p = toMap(e);
       moveTo(p.x + drag.dx, p.y + drag.dy);
@@ -236,12 +281,25 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  // the map's ~50 looping animations pause while the map is off screen (CSS: .tmap.anim-off)
+  if (tmap && 'IntersectionObserver' in window) {
+    new IntersectionObserver(([en]) => tmap.classList.toggle('anim-off', !en.isIntersecting), { rootMargin: '150px 0px' }).observe(tmap);
+  }
+
   /* ---------- hero map teaser ---------- */
   const teaser = document.querySelector('.map-teaser');
   if (teaser) {
     const mini = teaser.querySelector('.mt-map');
-    // every few seconds the folded map peeks open, then folds back
-    if (!reduce) setInterval(() => { mini.classList.add('peek'); setTimeout(() => mini.classList.remove('peek'), 1300); }, 5200);
+    // every few seconds the folded map peeks open, then folds back; only while the hero is on screen
+    let peekT = null;
+    const peek = on => {
+      if (on && !peekT && !reduce) peekT = setInterval(() => { mini.classList.add('peek'); setTimeout(() => mini.classList.remove('peek'), 1300); }, 5200);
+      if (!on && peekT) { clearInterval(peekT); peekT = null; }
+    };
+    const hero = document.querySelector('.hero');
+    if (hero && 'IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { peek(en.isIntersecting); hero.classList.toggle('anim-off', !en.isIntersecting); }).observe(hero);
+    } else peek(true);
     teaser.addEventListener('click', e => {
       e.preventDefault();
       document.getElementById('map').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
@@ -280,44 +338,174 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ---------- booking form → WhatsApp ---------- */
   const form = document.getElementById('bookForm');
   const err = document.getElementById('formErr');
-  const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
-  form.from.min = today.toISOString().slice(0, 10);
+  const ok = document.getElementById('formOk');
+  const F = form.elements;
+  const from = F.from;
+  const pad = n => String(n).padStart(2, '0');
+  const iso = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const parse = v => { const [y, m, d] = v.split('-').map(Number); return new Date(y, m - 1, d); };
+  const dmy = d => `${pad(d.getDate())}.${pad(d.getMonth() + 1)}.${d.getFullYear()}`;
+  const later = new Date(); later.setFullYear(later.getFullYear() + 2);
+  from.min = iso(new Date());
+  from.max = iso(later);
 
-  document.querySelectorAll('[data-extra="spa"]').forEach(a => a.addEventListener('click', () => {
-    const cb = form.querySelector('input[name="extra"][value="בריכת הספא המחוממת"]');
-    if (cb) cb.checked = true;
+  /* cabins: several can be ticked; "תמליצו לנו" and "כל המתחם" each stand alone */
+  const units = [...form.querySelectorAll('input[name="unit"]')];
+  const REC = units[0]; // "עוד לא החלטנו, אשמח להמלצה" (first in the markup)
+  const WHOLE = units.find(b => b.value === 'כל המתחם');
+  function syncUnits(changed) {
+    if (changed && changed.checked) {
+      if (changed === REC || changed === WHOLE) units.forEach(b => { if (b !== changed) b.checked = false; });
+      else { REC.checked = false; if (WHOLE) WHOLE.checked = false; }
+    }
+    if (!units.some(b => b.checked)) REC.checked = true; // nothing ticked = "recommend"
+  }
+  units.forEach(b => b.addEventListener('change', () => syncUnits(b)));
+
+  // "לבדוק זמינות ב..." (cabin cards and the lightbox): tick that cabin and go to the form
+  let pickedT = null;
+  function pickCabin(unit, jump = false) {
+    const box = units.find(b => b.value === unit);
+    if (!box) return;
+    box.checked = true;
+    syncUnits(box);
+    const pill = box.closest('.pill');
+    document.querySelectorAll('.pill.just-picked').forEach(p => p.classList.remove('just-picked'));
+    pill.classList.add('just-picked'); // stage 3: a short highlight on the pill that was ticked
+    clearTimeout(pickedT); pickedT = setTimeout(() => pill.classList.remove('just-picked'), 2400);
+    document.getElementById('booking').scrollIntoView({ behavior: jump ? 'instant' : reduce ? 'auto' : 'smooth', block: 'start' });
+    box.focus({ preventScroll: true });
+  }
+  document.querySelectorAll('.cabin-cta[data-unit]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    pickCabin(a.dataset.unit);
   }));
+
+  /* numbers: whole, within range; an empty field stays empty (the message then leaves it out) */
+  const LIMITS = { adults: [1, 40], kids: [0, 40] };
+  const count = name => {
+    const el = F[name], [lo, hi] = LIMITS[name];
+    if (el.value.trim() === '') return null;
+    const v = Math.min(hi, Math.max(lo, Math.round(Number(el.value))));
+    if (!Number.isFinite(v)) { el.value = ''; return null; }
+    el.value = v;
+    return v;
+  };
+  Object.keys(LIMITS).forEach(name => F[name].addEventListener('change', () => count(name)));
+
+  /* the arrival date: required, not in the past, not years ahead (a typo) */
+  function setErr(msg) {
+    err.textContent = msg || '';
+    err.hidden = !msg;
+    if (msg) { from.setAttribute('aria-invalid', 'true'); from.setAttribute('aria-describedby', 'formErr'); }
+    else { from.removeAttribute('aria-invalid'); from.removeAttribute('aria-describedby'); }
+  }
+  function dateProblem() {
+    const v = from.value;
+    if (!v) return 'נא לבחור תאריך הגעה.';
+    if (v < iso(new Date())) return 'התאריך הזה כבר עבר. נא לבחור תאריך הגעה מהיום והלאה.';
+    if (v > iso(later)) return 'נא לבדוק את השנה בתאריך ההגעה.';
+    return '';
+  }
+  from.addEventListener('change', () => { if (!err.hidden) setErr(dateProblem()); });
 
   // a discount code from the printed voucher's QR (?coupon=BUSTAN5) rides along in the WhatsApp message
   const coupon = (new URLSearchParams(location.search).get('coupon') || '').toUpperCase();
   const couponOk = /^[A-Z0-9]{3,12}$/.test(coupon);
+  const terms = document.getElementById('coupon-terms');
   if (couponOk) {
+    if (terms) terms.hidden = false; // the voucher terms show only to voucher holders
     const note = document.createElement('p');
     note.className = 'coupon-note';
     note.textContent = `קוד ההנחה מהשובר, ${coupon}, יצורף להודעה. `;
-    const terms = document.createElement('a');
-    terms.href = '#coupon-terms'; terms.textContent = 'בכפוף לתקנון';
-    terms.addEventListener('click', () => { document.getElementById('coupon-terms').open = true; });
-    note.append(terms);
+    const link = document.createElement('a');
+    link.href = '#coupon-terms'; link.textContent = 'בכפוף לתקנון';
+    link.addEventListener('click', () => { if (terms) terms.open = true; });
+    note.append(link);
     form.querySelector('button[type="submit"]').before(note);
   }
 
-  const fmt = d => { const [y, m, day] = d.split('-'); return `${day}.${m}.${y}`; };
+  /* the message */
+  const DAY = ['יום ראשון', 'יום שני', 'יום שלישי', 'יום רביעי', 'יום חמישי', 'יום שישי', 'שבת'];
+  const nightsText = n => (n === 1 ? 'לילה אחד' : `${n} לילות`);
+  const people = (n, one, many) => (n === 1 ? one : `${n} ${many}`);
+  // "א, ב וג" (the Hebrew "and" sticks to the last item, with a maqaf before a digit)
+  const and = arr => (arr.length < 2 ? arr.join('') : `${arr.slice(0, -1).join(', ')} ${/^\d/.test(arr[arr.length - 1]) ? 'ו־' : 'ו'}${arr[arr.length - 1]}`);
+
+  function buildMessage() {
+    const arrive = parse(from.value);
+    const openEnd = F.nights.value === '7+';
+    const nights = openEnd ? 7 : parseInt(F.nights.value, 10);
+    const lines = ['שלום, הגעתי מהאתר של בוסתן הנחל 🌿', 'אשמח לבדוק זמינות:'];
+    lines.push(`הגעה: ${DAY[arrive.getDay()]}, ${dmy(arrive)}`);
+    if (openEnd) lines.push('משך השהייה: 7 לילות ומעלה');
+    else {
+      const leave = new Date(arrive); leave.setDate(leave.getDate() + nights);
+      lines.push(`יציאה: ${leave.getDay() === 6 ? 'מוצאי שבת' : DAY[leave.getDay()]}, ${dmy(leave)} (${nightsText(nights)})`);
+    }
+    // a Friday night inside the stay
+    let shabbat = false;
+    for (let k = 0; k < nights; k++) { const d = new Date(arrive); d.setDate(d.getDate() + k); if (d.getDay() === 5) shabbat = true; }
+    if (shabbat) lines.push('השהייה כוללת שבת.');
+    const adults = count('adults'), kids = count('kids');
+    const who = [];
+    if (adults !== null) who.push(people(adults, 'מבוגר אחד', 'מבוגרים'));
+    if (kids) who.push(people(kids, 'ילד אחד', 'ילדים'));
+    if (who.length) lines.push(`אורחים: ${and(who)}.`);
+    const picked = units.filter(b => b.checked).map(b => b.value);
+    lines.push(`מחפשים: ${and(picked.length ? picked : [REC.value])}.`);
+    const extras = [...form.querySelectorAll('input[name="extra"]:checked')].map(c => c.value);
+    if (extras.length) lines.push(`תוספות שמעניינות אותנו: ${and(extras)}.`);
+    const notes = F.notes.value.trim(), name = F.name.value.trim();
+    if (notes) lines.push(`הערות: ${notes}`);
+    if (couponOk) lines.push(`קוד הנחה מהשובר: ${coupon}`);
+    if (name) lines.push(`תודה, ${name}`);
+    return lines.join('\n');
+  }
+
+  // the line under the button: what happens now, and a way out if WhatsApp did not open
+  function showSent(url, blocked) {
+    const wa = document.createElement('a');
+    wa.href = url;
+    if (!touch) { wa.target = '_blank'; wa.rel = 'noopener'; }
+    const tel = document.createElement('a');
+    tel.href = 'tel:+' + PHONE; tel.textContent = PHONE_SHOWN; tel.dir = 'ltr';
+    if (blocked) {
+      wa.textContent = 'לחצו כאן לפתיחת ההודעה בווטסאפ';
+      ok.replaceChildren('הדפדפן לא פתח את וטסאפ. ', wa, ', או התקשרו: ', tel);
+    } else {
+      wa.textContent = 'לפתוח שוב';
+      ok.replaceChildren('ההודעה מחכה לכם בווטסאפ, רק ללחוץ על שליחה. לא נפתח? ', wa, ' או להתקשר: ', tel);
+    }
+    ok.classList.toggle('is-blocked', !!blocked);
+  }
+  // test hook: window.__bhGo can replace the same-tab navigation (nothing else uses it)
+  const go = url => (window.__bhGo || (u => location.assign(u)))(url);
+
   form.addEventListener('submit', e => {
     e.preventDefault();
-    if (!form.from.value) { err.hidden = false; form.from.focus(); return; }
-    err.hidden = true;
-    const extras = [...form.querySelectorAll('input[name="extra"]:checked')].map(c => c.value);
-    const lines = [
-      'שלום, הגעתי מהאתר של בוסתן הנחל 🌿',
-      `אשמח לבדוק זמינות מ־${fmt(form.from.value)}, ${form.nights.value} לילות.`,
-      `מבוגרים: ${form.adults.value || 2}, ילדים: ${form.kids.value || 0}.`,
-      `מחפשים: ${form.unit.value}.`
-    ];
-    if (extras.length) lines.push(`מתעניינים גם ב: ${extras.join(', ')}.`);
-    if (form.notes.value.trim()) lines.push(`הערות: ${form.notes.value.trim()}`);
-    if (couponOk) lines.push(`קוד הנחה מהשובר: ${coupon}`);
-    if (form.name.value.trim()) lines.push(`תודה, ${form.name.value.trim()}`);
-    window.open(`https://wa.me/${PHONE}?text=${encodeURIComponent(lines.join('\n'))}`, '_blank', 'noopener');
+    const problem = dateProblem();
+    setErr(problem);
+    if (problem) { from.focus(); return; }
+    const url = `https://wa.me/${PHONE}?text=${encodeURIComponent(buildMessage())}`;
+    if (touch) { showSent(url, false); go(url); return; }
+    const w = window.open(url, '_blank');
+    if (w) { try { w.opener = null; } catch (er) { /* cross-origin already */ } }
+    showSent(url, !w);
   });
+
+  /* sticky bar (phones and tablets): out of the way while the booking form is on screen,
+     and on phones also while the hero's own WhatsApp button is on screen (two identical buttons) */
+  const bar = document.querySelector('.sticky-bar');
+  if (bar && 'IntersectionObserver' in window) {
+    let inBooking = false, heroBtn = false;
+    const sync = () => bar.classList.toggle('sb-off', inBooking || heroBtn);
+    new IntersectionObserver(([en]) => { inBooking = en.isIntersecting; sync(); }, { rootMargin: '-70px 0px -20% 0px' }) // 70px: under the sticky top bar
+      .observe(document.getElementById('booking'));
+    const heroWa = document.querySelector('.hero-wa');
+    // display:none (wider screens) never intersects, so the bar is not held back there
+    if (heroWa) new IntersectionObserver(([en]) => { heroBtn = en.isIntersecting; sync(); }).observe(heroWa);
+  }
+  // direct WhatsApp links: same tab on phones (in-app browsers block new windows)
+  if (touch) document.querySelectorAll('a.wa-direct[target]').forEach(a => a.removeAttribute('target'));
 });

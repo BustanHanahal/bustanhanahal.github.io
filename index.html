@@ -35,7 +35,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Rubik+Dirt&display=swap&text=%D7%90%D7%91%D7%92%D7%93%D7%94%D7%95%D7%96%D7%97%D7%98%D7%99%D7%9A%D7%9B%D7%9C%D7%9D%D7%9E%D7%9F%D7%A0%D7%A1%D7%A2%D7%A3%D7%A4%D7%A5%D7%A6%D7%A7%D7%A8%D7%A9%D7%AA%20%3F%21.%2C%3A%22%27%D6%BE-%E2%80%93" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap&text=%D7%90%D7%91%D7%92%D7%93%D7%94%D7%95%D7%96%D7%97%D7%98%D7%99%D7%9A%D7%9B%D7%9C%D7%9D%D7%9E%D7%9F%D7%A0%D7%A1%D7%A2%D7%A3%D7%A4%D7%A5%D7%A6%D7%A7%D7%A8%D7%A9%D7%AA%20%3F%21.%2C%3A%22%27%D6%BE-%E2%80%93%28%29%C2%B70123456789%E2%86%92%E2%86%90" rel="stylesheet">
 <link rel="preload" as="image" imagesrcset="assets/gallery/hero/01-800.webp 800w, assets/gallery/hero/01-1200.webp 1200w, assets/gallery/01.webp 1600w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=5c23c3d7">
+<link rel="stylesheet" href="style.css?v=2310dd8a">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -445,11 +445,26 @@
   <div class="wrap">
     <h2 class="title sign">מפת הבוסתן</h2>
     <p class="h-sub">כל המתחם במפה אחת: בקתות, נחל, פינת חי, בריכה וספא</p>
-    <p class="lead">לחצו על מקום במפה כדי לראות אותו בתמונה, או על בקתה כדי לקרוא עליה.</p>
-    <p class="map-hint">גררו את המפה לצדדים, ונסו ללחוץ גם על החיות.</p>
+    <p class="lead">לחצו על בקתה כדי לבדוק זמינות, על מקום כדי לראות אותו בתמונה, ועל החיות סתם בשביל הכיף.</p>
+    <p class="map-hint">גררו את המפה לצדדים. את זכוכית המגדלת אפשר להזיז מהידית.</p>
   </div>
   <div class="map-table">
-  <div class="map-scroller" tabindex="0" aria-label="מפה מאוירת של המתחם. אפשר לגלול לצדדים">
+  <a class="map-skip" href="#mapCta">דילוג על המפה, לבדיקת זמינות</a>
+  <!-- phones and tablets (the map pans sideways): jump chips that slide the map to a cabin or an area -->
+  <div class="wrap map-jump" hidden>
+    <p class="map-jump-t" id="mapJumpT">קפיצה במפה:</p>
+    <ul class="map-jump-list" aria-labelledby="mapJumpT">
+      <li><button type="button" data-jump='[data-cabin="etrog"]'>אתרוג</button></li>
+      <li><button type="button" data-jump='[data-cabin="tut"]'>תות</button></li>
+      <li><button type="button" data-jump='[data-cabin="gefen"]'>גפן</button></li>
+      <li><button type="button" data-jump='[data-cabin="zayit"]'>זית</button></li>
+      <li><button type="button" data-jump='[data-cabin="tamar"]'>תמר</button></li>
+      <li><button type="button" data-jump='.spot[data-photo="8"]' class="mj-area">הספא והבריכה</button></li>
+      <li><button type="button" data-jump='.spot[data-photo="5"]' class="mj-area">פינת החי</button></li>
+      <li><button type="button" data-jump='a[aria-label^="דרך הגישה"]' class="mj-area">דרך הגישה</button></li>
+    </ul>
+  </div>
+  <div class="map-scroller" tabindex="0" role="region" aria-label="מפה מאוירת של המתחם. אפשר לגלול לצדדים">
     <div class="map-frame">
 <div class="map-board">
 <svg class="tmap-shadow" viewBox="-36 -30 1272 786" aria-hidden="true" focusable="false">
@@ -458,8 +473,7 @@
   <use href="#tornEdge" transform="translate(8 15)" fill="#0d0601" opacity=".62" filter="url(#sheetBlur)"/>
   <use href="#tornEdge" transform="translate(1.2 2.6)" fill="#0d0601" opacity=".6" filter="url(#sheetBlur2)"/>
 </svg>
-<svg class="tmap" viewBox="-36 -30 1272 786" role="img" aria-labelledby="tmap-title tmap-desc">
-  <title id="tmap-title">מפת בוסתן הנחל</title>
+<svg class="tmap" viewBox="-36 -30 1272 786" role="group" aria-label="מפת בוסתן הנחל" aria-describedby="tmap-desc">
   <desc id="tmap-desc">איור של המתחם, מבית הכנסת וחדר האוכל במערב ועד בקתת אתרוג וכביש 767 במזרח: המסלעה, בריכת הדגים והצבים, הנחל עם שני גשרי עץ, אגם הברווזים, חמש הבקתות (זית, גפן, תמר, תות ואתרוג), בריכת האח הגדול, ספא הזרמים, חממת המשחקים והזולה, המדשאה, פינת החמד עם הנדנדה, המצפה והתוכים, מטבח השטח, המשתלה, האסם, פינת החי הגדולה, הכבשים והעז, הסוס והחמור, והחניה.</desc>
   <defs>
     <filter id="rough" x="-5%" y="-5%" width="110%" height="110%">
@@ -479,11 +493,13 @@
     <pattern id="field" width="16" height="16" patternUnits="userSpaceOnUse" patternTransform="rotate(-6)">
       <rect width="16" height="16" fill="#ead49a"/><path d="M0 8 h16" stroke="#dcc07e" stroke-width="2.2"/>
     </pattern>
-    <pattern id="grass" width="26" height="26" patternUnits="userSpaceOnUse">
-      <rect width="26" height="26" fill="#b4cc84"/><path d="M5 10 l2 -5 l2 5 M17 22 l2 -5 l2 5" stroke="#97b866" stroke-width="1.4" fill="none"/>
+    <!-- grass: loose tufts of 1-3 blades at uneven spots, a wide tile so the repeat doesn't show -->
+    <pattern id="grass" width="120" height="104" patternUnits="userSpaceOnUse">
+      <rect width="120" height="104" fill="#b4cc84"/><path d="M20 40 q14 -9 30 -2 q12 8 -4 12 q-18 3 -26 -10z M84 70 q12 -6 22 1 q6 7 -8 8 q-12 0 -14 -9z" fill="#bdd391" opacity=".8"/>
+      <g fill="none" stroke-linecap="round" stroke-width="1.3"><path stroke="#97b866" d="M47.3 10.7q-0.3 -2.8 -1.4 -4.7M49.5 10.7q0 -2.3 0.2 -3.9M51.7 10.7q0.3 -3.4 1.6 -5.7M27 58.3q-0.2 -2.6 -1 -4.3M29.1 58.3q-0.1 -3.2 -0.5 -5.3M31.2 58.3q0.2 -2.2 1.2 -3.6M107.3 71.9q0.1 -3 0.6 -5M55.7 82.5q-0.3 -2.6 -1.5 -4.4M58.3 82.5q-0.1 -3.2 -0.4 -5.3M60.9 82.5q0.4 -3 2.2 -5"/><path stroke="#89a858" d="M9.9 18.4q-0.3 -2.5 -1.3 -4.2M11.9 18.4q0.1 -2.7 0.5 -4.5M13.9 18.4q0.3 -2.5 1.5 -4.2M96.3 23.4q-0.2 -1.6 -0.8 -2.7M97.9 23.4q-0.1 -2.5 -0.3 -4.1M99.5 23.4q0.3 -2.2 1.7 -3.7M80.6 47.5q-0.1 -2.9 -0.4 -4.8M82.9 47.5q0.2 -3.1 0.9 -5.2M8.8 87.3q-0.4 -4.1 -1.8 -6.8M11.4 87.3q-0.1 -3.7 -0.3 -6.2M14 87.3q0.4 -3.9 2 -6.5M91 94.4q0 -2.8 0.1 -4.6"/></g>
     </pattern>
-    <pattern id="lawn" width="14" height="14" patternUnits="userSpaceOnUse">
-      <rect width="14" height="14" fill="#a6cf6e"/><path d="M3 9 l2 -4 l2 4" stroke="#86b44e" stroke-width="1.2" fill="none"/>
+    <pattern id="lawn" width="34" height="30" patternUnits="userSpaceOnUse">
+      <rect width="34" height="30" fill="#a6cf6e"/><path d="M5 10 q-.5 -2.5 -2 -4 M6.6 10 q0 -3 .6 -4.6 M24 19 q-.3 -2.6 -1.4 -4 M25.6 19 q.4 -2.4 1.8 -3.6 M14 27 q0 -2.8 -.8 -4.2" stroke="#86b44e" stroke-width="1.2" fill="none" stroke-linecap="round"/>
     </pattern>
     <pattern id="planks" width="9" height="9" patternUnits="userSpaceOnUse">
       <rect width="9" height="9" fill="#d9ab6a"/><path d="M0 0.5 h9" stroke="#a87a42" stroke-width="1.3"/>
@@ -494,8 +510,9 @@
     <pattern id="gravel" width="12" height="12" patternUnits="userSpaceOnUse">
       <rect width="12" height="12" fill="#ddd0ae"/><circle cx="3" cy="3" r="1.2" fill="#b9a67e"/><circle cx="9" cy="8" r="1.4" fill="#ab976e"/>
     </pattern>
-    <pattern id="net" width="8" height="8" patternUnits="userSpaceOnUse">
-      <rect width="8" height="8" fill="#e9dcae"/><path d="M0 0 L8 8 M8 0 L0 8" stroke="#7a6a4a" stroke-width=".7" opacity=".55"/>
+    <!-- hexagonal chicken wire, as in the photos: the wires only ever meet three at a time, nothing crosses -->
+    <pattern id="net" width="10" height="17.3" patternUnits="userSpaceOnUse">
+      <rect width="10" height="17.3" fill="#e9dcae"/><path d="M0 2.9 L5 0 L10 2.9 V8.7 L5 11.5 L0 8.7Z M5 11.5 V17.3" fill="none" stroke="#7a6a4a" stroke-width=".7" opacity=".5"/>
     </pattern>
     <pattern id="ribs" width="13" height="13" patternUnits="userSpaceOnUse">
       <rect width="13" height="13" fill="#eef0ea"/><path d="M0.5 0 v13" stroke="#b9c0b8" stroke-width="2"/>
@@ -505,7 +522,7 @@
     </pattern>
 
     <!-- old map on a table -->
-    <path id="tornEdge" d="M0.0 10.4L6.0 13.2L12.0 11.7L18.0 11.2L24.0 10.5L30.0 8.5L36.0 10.1L42.0 8.3L48.0 6.2L54.0 7.3L60.0 4.6L66.0 4.9L72.0 8.1L78.0 7.3L84.0 7.4L90.0 7.3L96.0 8.5L102.0 9.4L108.0 8.4L114.0 8.2L120.0 7.1L126.0 9.2L132.0 6.4L138.0 7.2L144.0 7.6L150.0 5.0L156.0 6.0L162.0 5.9L168.0 4.2L174.0 3.9L180.0 1.1L186.0 1.3L192.0 0.6L198.0 1.0L204.0 0.6L210.0 0.6L216.0 0.6L222.0 0.6L228.0 4.4L234.0 7.9L240.0 9.4L246.0 11.2L252.0 15.4L258.0 11.4L264.0 8.0L270.0 5.2L276.0 2.4L282.0 0.6L288.0 0.6L294.0 1.1L300.0 1.4L306.0 1.9L312.0 2.7L318.0 2.1L324.0 3.6L330.0 2.9L336.0 3.8L342.0 5.0L348.0 5.1L354.0 4.2L360.0 6.2L366.0 5.5L372.0 5.3L378.0 3.8L384.0 5.2L390.0 4.3L396.0 5.4L402.0 4.7L408.0 5.5L414.0 4.9L420.0 5.2L426.0 3.8L432.0 4.5L438.0 4.6L444.0 4.8L450.0 3.3L456.0 4.6L462.0 4.7L468.0 4.1L474.0 4.9L480.0 4.8L486.0 3.6L492.0 3.6L498.0 2.5L504.0 4.4L510.0 4.6L516.0 3.2L522.0 3.7L528.0 3.6L534.0 3.4L540.0 1.6L546.0 3.1L552.0 2.2L558.0 2.1L564.0 1.7L570.0 3.6L576.0 3.6L582.0 4.4L588.0 5.0L594.0 6.5L600.0 7.1L606.0 6.9L612.0 8.2L618.0 7.4L624.0 7.3L630.0 6.7L636.0 5.2L642.0 4.1L648.0 3.6L654.0 2.5L660.0 1.8L666.0 0.6L672.0 1.5L678.0 0.8L684.0 2.8L690.0 3.1L696.0 4.7L702.0 6.7L708.0 7.2L714.0 7.0L720.0 9.0L726.0 9.4L732.0 10.6L738.0 14.0L744.0 18.0L750.0 18.0L756.0 19.7L762.0 20.6L768.0 22.1L774.0 26.1L780.0 24.7L786.0 24.6L792.0 25.7L798.0 26.0L804.0 20.7L810.0 20.6L816.0 16.5L822.0 16.3L828.0 11.9L834.0 9.2L840.0 7.1L846.0 5.7L852.0 5.1L858.0 2.1L864.0 2.9L870.0 1.6L876.0 3.0L882.0 2.2L888.0 0.6L894.0 0.6L900.0 0.6L906.0 2.3L912.0 0.6L918.0 1.7L924.0 1.7L930.0 2.6L936.0 3.0L942.0 3.9L948.0 2.8L954.0 5.2L960.0 4.5L966.0 5.8L972.0 5.8L978.0 6.3L984.0 7.4L990.0 7.7L996.0 7.8L1002.0 9.2L1008.0 9.0L1014.0 7.7L1020.0 9.8L1026.0 14.3L1032.0 13.8L1038.0 16.7L1044.0 18.3L1050.0 19.1L1056.0 20.8L1062.0 22.4L1068.0 20.6L1074.0 22.0L1080.0 23.4L1086.0 19.0L1092.0 20.7L1098.0 15.8L1104.0 15.4L1110.0 12.4L1116.0 12.6L1122.0 8.6L1128.0 8.8L1134.0 7.6L1140.0 6.6L1146.0 11.7L1152.0 11.6L1158.0 12.6L1164.0 14.4L1170.0 16.3L1176.0 16.1L1182.0 16.0L1188.0 18.8L1194.0 18.2L1180.4 0.0L1178.6 6.0L1176.1 12.0L1178.4 18.0L1183.4 24.0L1184.8 30.0L1187.3 36.0L1190.2 42.0L1193.5 48.0L1194.0 54.0L1196.1 60.0L1194.3 66.0L1195.4 72.0L1197.1 78.0L1197.8 84.0L1195.8 90.0L1196.9 96.0L1196.7 102.0L1198.8 108.0L1197.5 114.0L1198.3 120.0L1198.6 126.0L1198.2 132.0L1197.3 138.0L1197.8 144.0L1197.4 150.0L1197.8 156.0L1195.5 162.0L1193.9 168.0L1191.4 174.0L1189.0 180.0L1186.1 186.0L1189.0 192.0L1191.4 198.0L1192.7 204.0L1193.9 210.0L1193.0 216.0L1195.1 222.0L1193.8 228.0L1192.7 234.0L1193.7 240.0L1194.4 246.0L1194.7 252.0L1196.0 258.0L1196.3 264.0L1196.8 270.0L1196.6 276.0L1197.1 282.0L1196.2 288.0L1198.8 294.0L1198.9 300.0L1199.3 306.0L1199.4 312.0L1199.4 318.0L1199.4 324.0L1199.4 330.0L1199.4 336.0L1198.7 342.0L1199.4 348.0L1198.4 354.0L1198.9 360.0L1198.6 366.0L1198.8 372.0L1197.1 378.0L1198.9 384.0L1196.9 390.0L1197.4 396.0L1195.9 402.0L1195.2 408.0L1196.3 414.0L1195.8 420.0L1195.9 426.0L1195.1 432.0L1195.3 438.0L1194.2 444.0L1192.6 450.0L1194.4 456.0L1194.6 462.0L1194.5 468.0L1195.3 474.0L1194.4 480.0L1195.0 486.0L1197.1 492.0L1197.4 498.0L1196.9 504.0L1196.8 510.0L1198.3 516.0L1199.4 522.0L1198.6 528.0L1199.4 534.0L1199.4 540.0L1199.4 546.0L1199.4 552.0L1199.4 558.0L1199.4 564.0L1199.4 570.0L1199.4 576.0L1199.4 582.0L1199.4 588.0L1199.4 594.0L1199.4 600.0L1199.4 606.0L1199.4 612.0L1199.4 618.0L1199.4 624.0L1199.4 630.0L1198.7 636.0L1199.1 642.0L1197.9 648.0L1196.9 654.0L1196.7 660.0L1196.9 666.0L1196.5 672.0L1193.5 678.0L1195.4 684.0L1191.9 690.0L1190.2 696.0L1189.2 702.0L1185.1 708.0L1183.4 714.0L1200.0 705.8L1194.0 703.2L1188.0 705.0L1182.0 705.5L1176.0 707.4L1170.0 709.7L1164.0 713.2L1158.0 715.2L1152.0 714.4L1146.0 714.3L1140.0 715.8L1134.0 716.4L1128.0 716.5L1122.0 716.1L1116.0 716.5L1110.0 715.4L1104.0 714.9L1098.0 715.7L1092.0 716.0L1086.0 714.1L1080.0 715.8L1074.0 715.2L1068.0 714.8L1062.0 714.5L1056.0 715.2L1050.0 714.3L1044.0 714.6L1038.0 713.4L1032.0 714.1L1026.0 713.3L1020.0 714.2L1014.0 714.2L1008.0 715.0L1002.0 715.7L996.0 715.0L990.0 715.8L984.0 715.4L978.0 716.4L972.0 716.8L966.0 718.3L960.0 717.0L954.0 718.5L948.0 719.3L942.0 719.4L936.0 719.3L930.0 718.1L924.0 714.4L918.0 708.7L912.0 712.7L906.0 714.6L900.0 715.4L894.0 714.6L888.0 714.8L882.0 715.2L876.0 713.9L870.0 713.3L864.0 712.6L858.0 712.7L852.0 710.4L846.0 709.0L840.0 708.7L834.0 709.9L828.0 708.1L822.0 708.7L816.0 706.9L810.0 707.5L804.0 706.0L798.0 706.5L792.0 708.5L786.0 708.2L780.0 706.9L774.0 708.6L768.0 708.7L762.0 705.6L756.0 704.7L750.0 705.0L744.0 705.6L738.0 709.6L732.0 712.9L726.0 713.8L720.0 713.3L714.0 715.3L708.0 716.3L702.0 716.6L696.0 717.2L690.0 716.5L684.0 717.3L678.0 716.4L672.0 717.9L666.0 717.5L660.0 717.7L654.0 715.5L648.0 715.7L642.0 715.4L636.0 715.7L630.0 716.0L624.0 716.3L618.0 714.0L612.0 714.7L606.0 715.6L600.0 715.0L594.0 714.9L588.0 713.0L582.0 712.3L576.0 714.2L570.0 712.5L564.0 713.8L558.0 712.9L552.0 712.5L546.0 713.3L540.0 713.0L534.0 714.4L528.0 715.7L522.0 714.5L516.0 714.6L510.0 715.9L504.0 715.5L498.0 715.9L492.0 716.9L486.0 716.1L480.0 716.0L474.0 715.7L468.0 715.0L462.0 715.8L456.0 714.0L450.0 714.2L444.0 713.7L438.0 714.1L432.0 713.9L426.0 714.0L420.0 713.0L414.0 713.9L408.0 713.0L402.0 712.6L396.0 712.9L390.0 713.4L384.0 714.0L378.0 714.0L372.0 713.3L366.0 712.8L360.0 712.6L354.0 713.0L348.0 714.6L342.0 713.3L336.0 715.6L330.0 714.9L324.0 717.3L318.0 716.0L312.0 716.9L306.0 716.7L300.0 717.4L294.0 718.6L288.0 718.7L282.0 719.4L276.0 719.4L270.0 719.4L264.0 719.4L258.0 719.4L252.0 719.4L246.0 719.4L240.0 719.4L234.0 719.4L228.0 719.4L222.0 719.4L216.0 719.4L210.0 719.4L204.0 718.2L198.0 717.7L192.0 718.1L186.0 718.2L180.0 718.5L174.0 716.5L168.0 716.5L162.0 715.7L156.0 716.3L150.0 714.7L144.0 716.4L138.0 716.1L132.0 716.2L126.0 715.3L120.0 714.6L114.0 716.9L108.0 715.8L102.0 715.7L96.0 717.6L90.0 718.4L84.0 717.3L78.0 716.9L72.0 717.1L66.0 717.9L60.0 719.0L54.0 719.2L48.0 719.1L42.0 718.2L36.0 718.9L30.0 716.0L24.0 715.7L18.0 713.3L12.0 711.9L6.0 710.4L10.0 720.0L7.9 714.0L7.3 708.0L6.8 702.0L5.0 696.0L4.9 690.0L3.4 684.0L5.0 678.0L5.8 672.0L5.0 666.0L4.2 660.0L4.6 654.0L4.6 648.0L4.4 642.0L4.5 636.0L5.7 630.0L4.1 624.0L5.6 618.0L5.2 612.0L5.1 606.0L4.6 600.0L4.0 594.0L4.1 588.0L3.8 582.0L2.4 576.0L2.9 570.0L0.6 564.0L0.6 558.0L0.6 552.0L0.6 546.0L0.6 540.0L0.6 534.0L0.9 528.0L1.2 522.0L1.5 516.0L4.6 510.0L6.6 504.0L9.7 498.0L12.0 492.0L9.7 486.0L8.8 480.0L5.1 474.0L4.3 468.0L4.5 462.0L6.1 456.0L7.1 450.0L6.0 444.0L6.2 438.0L7.1 432.0L8.0 426.0L8.4 420.0L8.0 414.0L7.3 408.0L7.4 402.0L8.8 396.0L7.8 390.0L6.4 384.0L7.2 378.0L6.5 372.0L7.5 366.0L5.6 360.0L5.9 354.0L5.2 348.0L6.1 342.0L7.3 336.0L6.0 330.0L5.4 324.0L7.0 318.0L4.6 312.0L5.4 306.0L6.9 300.0L4.8 294.0L7.1 288.0L6.3 282.0L5.6 276.0L6.6 270.0L7.5 264.0L7.6 258.0L8.2 252.0L7.2 246.0L7.9 240.0L10.2 234.0L8.9 228.0L9.1 222.0L8.0 216.0L8.5 210.0L10.2 204.0L9.3 198.0L8.5 192.0L7.4 186.0L11.9 180.0L14.5 174.0L12.2 168.0L17.2 162.0L18.3 156.0L21.3 150.0L18.2 144.0L15.8 138.0L12.2 132.0L12.3 126.0L12.6 120.0L12.3 114.0L9.7 108.0L8.2 102.0L5.7 96.0L8.5 90.0L9.8 84.0L12.9 78.0L11.6 72.0L12.4 66.0L12.9 60.0L13.1 54.0L11.5 48.0L10.7 42.0L10.4 36.0L11.2 30.0L13.0 24.0L13.6 18.0L17.2 12.0L18.9 6.0Z"/>
+    <path id="tornEdge" d="M0 10.4l6 2.8l6-1.5l6-.5l6-.7l6-2l6 1.6l6-1.8l6-2.1l6 1.1l6-2.7l6 .3l6 3.2l6-.8l6 .1l6-.1l6 1.2l6 .9l6-1l6-.2l6-1.1l6 2.1l6-2.8l6 .8l6 .4l6-2.6l6 1l6-.1l6-1.7l6-.3l6-2.8l6 .2l6-.7l6 .4l6-.4l6 0l6 0l6 0l6 3.8l6 3.5l6 1.5l6 1.8l6 4.2l6-4l6-3.4l6-2.8l6-2.8l6-1.8l6 0l6 .5l6 .3l6 .5l6 .8l6-.6l6 1.5l6-.7l6 .9l6 1.2l6 .1l6-.9l6 2l6-.7l6-.2l6-1.5l6 1.4l6-.9l6 1.1l6-.7l6 .8l6-.6l6 .3l6-1.4l6 .7l6 .1l6 .2l6-1.5l6 1.3l6 .1l6-.6l6 .8l6-.1l6-1.2l6 0l6-1.1l6 1.9l6 .2l6-1.4l6 .5l6-.1l6-.2l6-1.8l6 1.5l6-.9l6-.1l6-.4l6 1.9l6 0l6 .8l6 .6l6 1.5l6 .6l6-.2l6 1.3l6-.8l6-.1l6-.6l6-1.5l6-1.1l6-.5l6-1.1l6-.7l6-1.2l6 .9l6-.7l6 2l6 .3l6 1.6l6 2l6 .5l6-.2l6 2l6 .4l6 1.2l6 3.4l6 4l6 0l6 1.7l6 .9l6 1.5l6 4l6-1.4l6-.1l6 1.1l6 .3l6-5.3l6-.1l6-4.1l6-.2l6-4.4l6-2.7l6-2.1l6-1.4l6-.6l6-3l6 .8l6-1.3l6 1.4l6-.8l6-1.6l6 0l6 0l6 1.7l6-1.7l6 1.1l6 0l6 .9l6 .4l6 .9l6-1.1l6 2.4l6-.7l6 1.3l6 0l6 .5l6 1.1l6 .3l6 .1l6 1.4l6-.2l6-1.3l6 2.1l6 4.5l6-.5l6 2.9l6 1.6l6 .8l6 1.7l6 1.6l6-1.8l6 1.4l6 1.4l6-4.4l6 1.7l6-4.9l6-.4l6-3l6 .2l6-4l6 .2l6-1.2l6-1l6 5.1l6-.1l6 1l6 1.8l6 1.9l6-.2l6-.1l6 2.8l6-.6l-13.6-18.2l-1.8 6l-2.5 6l2.3 6l5 6l1.4 6l2.5 6l2.9 6l3.3 6l.5 6l2.1 6l-1.8 6l1.1 6l1.7 6l.7 6l-2 6l1.1 6l-.2 6l2.1 6l-1.3 6l.8 6l.3 6l-.4 6l-.9 6l.5 6l-.4 6l.4 6l-2.3 6l-1.6 6l-2.5 6l-2.4 6l-2.9 6l2.9 6l2.4 6l1.3 6l1.2 6l-.9 6l2.1 6l-1.3 6l-1.1 6l1 6l.7 6l.3 6l1.3 6l.3 6l.5 6l-.2 6l.5 6l-.9 6l2.6 6l.1 6l.4 6l.1 6l0 6l0 6l0 6l0 6l-.7 6l.7 6l-1 6l.5 6l-.3 6l.2 6l-1.7 6l1.8 6l-2 6l.5 6l-1.5 6l-.7 6l1.1 6l-.5 6l.1 6l-.8 6l.2 6l-1.1 6l-1.6 6l1.8 6l.2 6l-.1 6l.8 6l-.9 6l.6 6l2.1 6l.3 6l-.5 6l-.1 6l1.5 6l1.1 6l-.8 6l.8 6l0 6l0 6l0 6l0 6l0 6l0 6l0 6l0 6l0 6l0 6l0 6l0 6l0 6l0 6l0 6l0 6l-.7 6l.4 6l-1.2 6l-1 6l-.2 6l.2 6l-.4 6l-3 6l1.9 6l-3.5 6l-1.7 6l-1 6l-4.1 6l-1.7 6l16.6-8.2l-6-2.6l-6 1.8l-6 .5l-6 1.9l-6 2.3l-6 3.5l-6 2l-6-.8l-6-.1l-6 1.5l-6 .6l-6 .1l-6-.4l-6 .4l-6-1.1l-6-.5l-6 .8l-6 .3l-6-1.9l-6 1.7l-6-.6l-6-.4l-6-.3l-6 .7l-6-.9l-6 .3l-6-1.2l-6 .7l-6-.8l-6 .9l-6 0l-6 .8l-6 .7l-6-.7l-6 .8l-6-.4l-6 1l-6 .4l-6 1.5l-6-1.3l-6 1.5l-6 .8l-6 .1l-6-.1l-6-1.2l-6-3.7l-6-5.7l-6 4l-6 1.9l-6 .8l-6-.8l-6 .2l-6 .4l-6-1.3l-6-.6l-6-.7l-6 .1l-6-2.3l-6-1.4l-6-.3l-6 1.2l-6-1.8l-6 .6l-6-1.8l-6 .6l-6-1.5l-6 .5l-6 2l-6-.3l-6-1.3l-6 1.7l-6 .1l-6-3.1l-6-.9l-6 .3l-6 .6l-6 4l-6 3.3l-6 .9l-6-.5l-6 2l-6 1l-6 .3l-6 .6l-6-.7l-6 .8l-6-.9l-6 1.5l-6-.4l-6 .2l-6-2.2l-6 .2l-6-.3l-6 .3l-6 .3l-6 .3l-6-2.3l-6 .7l-6 .9l-6-.6l-6-.1l-6-1.9l-6-.7l-6 1.9l-6-1.7l-6 1.3l-6-.9l-6-.4l-6 .8l-6-.3l-6 1.4l-6 1.3l-6-1.2l-6 .1l-6 1.3l-6-.4l-6 .4l-6 1l-6-.8l-6-.1l-6-.3l-6-.7l-6 .8l-6-1.8l-6 .2l-6-.5l-6 .4l-6-.2l-6 .1l-6-1l-6 .9l-6-.9l-6-.4l-6 .3l-6 .5l-6 .6l-6 0l-6-.7l-6-.5l-6-.2l-6 .4l-6 1.6l-6-1.3l-6 2.3l-6-.7l-6 2.4l-6-1.3l-6 .9l-6-.2l-6 .7l-6 1.2l-6 .1l-6 .7l-6 0l-6 0l-6 0l-6 0l-6 0l-6 0l-6 0l-6 0l-6 0l-6 0l-6 0l-6 0l-6-1.2l-6-.5l-6 .4l-6 .1l-6 .3l-6-2l-6 0l-6-.8l-6 .6l-6-1.6l-6 1.7l-6-.3l-6 .1l-6-.9l-6-.7l-6 2.3l-6-1.1l-6-.1l-6 1.9l-6 .8l-6-1.1l-6-.4l-6 .2l-6 .8l-6 1.1l-6 .2l-6-.1l-6-.9l-6 .7l-6-2.9l-6-.3l-6-2.4l-6-1.4l-6-1.5l4 9.6l-2.1-6l-.6-6l-.5-6l-1.8-6l-.1-6l-1.5-6l1.6-6l.8-6l-.8-6l-.8-6l.4-6l0-6l-.2-6l.1-6l1.2-6l-1.6-6l1.5-6l-.4-6l-.1-6l-.5-6l-.6-6l.1-6l-.3-6l-1.4-6l.5-6l-2.3-6l0-6l0-6l0-6l0-6l0-6l.3-6l.3-6l.3-6l3.1-6l2-6l3.1-6l2.3-6l-2.3-6l-.9-6l-3.7-6l-.8-6l.2-6l1.6-6l1-6l-1.1-6l.2-6l.9-6l.9-6l.4-6l-.4-6l-.7-6l.1-6l1.4-6l-1-6l-1.4-6l.8-6l-.7-6l1-6l-1.9-6l.3-6l-.7-6l.9-6l1.2-6l-1.3-6l-.6-6l1.6-6l-2.4-6l.8-6l1.5-6l-2.1-6l2.3-6l-.8-6l-.7-6l1-6l.9-6l.1-6l.6-6l-1-6l.7-6l2.3-6l-1.3-6l.2-6l-1.1-6l.5-6l1.7-6l-.9-6l-.8-6l-1.1-6l4.5-6l2.6-6l-2.3-6l5-6l1.1-6l3-6l-3.1-6l-2.4-6l-3.6-6l.1-6l.3-6l-.3-6l-2.6-6l-1.5-6l-2.5-6l2.8-6l1.3-6l3.1-6l-1.3-6l.8-6l.5-6l.2-6l-1.6-6l-.8-6l-.3-6l.8-6l1.8-6l.6-6l3.6-6l1.7-6z"/>
     <clipPath id="torn"><use href="#tornEdge"/></clipPath>
     <clipPath id="lensClip"><circle r="58"/></clipPath>
     <linearGradient id="creaseV" x1="0" x2="1">
@@ -517,24 +534,31 @@
     <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc8e"/><stop offset=".45" stop-color="#c0903a"/><stop offset=".7" stop-color="#e8c56e"/><stop offset="1" stop-color="#7a5418"/></linearGradient>
     <linearGradient id="handleG" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox"><stop offset="0" stop-color="#8a4f24"/><stop offset="1" stop-color="#4a2410"/></linearGradient>
     <radialGradient id="lensGlass" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffffff" stop-opacity=".12"/><stop offset=".75" stop-color="#cfe6ee" stop-opacity=".06"/><stop offset="1" stop-color="#3a5a66" stop-opacity=".22"/></radialGradient>
-    <radialGradient id="mugG" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#d6c9ae"/></radialGradient>
-    <radialGradient id="teaG" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#b8702e"/><stop offset=".7" stop-color="#7a3c12"/><stop offset="1" stop-color="#4e2208"/></radialGradient>
-    <radialGradient id="pomG" cx="36%" cy="32%" r="75%"><stop offset="0" stop-color="#f2604c"/><stop offset=".5" stop-color="#b8202c"/><stop offset="1" stop-color="#5e0c16"/></radialGradient>
-    <radialGradient id="etrogG" cx="40%" cy="32%" r="75%"><stop offset="0" stop-color="#fff3a0"/><stop offset=".55" stop-color="#efc93a"/><stop offset="1" stop-color="#b98a16"/></radialGradient>
-    <radialGradient id="figG" cx="38%" cy="40%" r="75%"><stop offset="0" stop-color="#9a5a8a"/><stop offset=".6" stop-color="#5a2450"/><stop offset="1" stop-color="#2e0f2a"/></radialGradient>
-    <radialGradient id="figIn" cx="50%" cy="55%" r="60%"><stop offset="0" stop-color="#f7d2b0"/><stop offset=".55" stop-color="#e06a7a"/><stop offset="1" stop-color="#b8304a"/></radialGradient>
     <path id="oleaf" d="M0 0 C6 -4 18 -4 26 0 C18 4 6 4 0 0Z"/>
 
     <!-- trees and bits -->
-    <g id="tree"><ellipse cx="3" cy="12" rx="13" ry="4" fill="#3d2a14" opacity=".16"/><circle r="13" fill="#6f9a4a" stroke="#34401e" stroke-width="1.7"/><circle cx="-4" cy="-4" r="5" fill="#8fb862"/></g>
-    <g id="treeD"><ellipse cx="3" cy="13" rx="14" ry="4" fill="#3d2a14" opacity=".16"/><circle r="14" fill="#557f3c" stroke="#2c381a" stroke-width="1.7"/><circle cx="-4" cy="-5" r="5" fill="#6f9a4a"/></g>
-    <g id="citrus"><use href="#tree"/><circle cx="5" cy="-2" r="2.6" fill="#f08a24" stroke="#8a3e10" stroke-width=".8"/><circle cx="-5" cy="5" r="2.6" fill="#f08a24" stroke="#8a3e10" stroke-width=".8"/><circle cx="2" cy="7" r="2.6" fill="#f08a24" stroke="#8a3e10" stroke-width=".8"/></g>
-    <g id="palm"><ellipse cx="4" cy="17" rx="10" ry="3" fill="#3d2a14" opacity=".16"/><path d="M0 17 q2 -10 0 -21" stroke="#7a5228" stroke-width="3.4" fill="none" stroke-linecap="round"/><g fill="#5f8f3a" stroke="#2c381a" stroke-width="1.1"><path d="M0 -4 q-10 -10 -22 -2 q12 -4 22 2z"/><path d="M0 -4 q10 -10 22 -2 q-12 -4 -22 2z"/><path d="M0 -4 q-4 -14 -16 -16 q10 4 16 16z"/><path d="M0 -4 q4 -14 16 -16 q-10 4 -16 16z"/><path d="M0 -4 q-1 -12 0 -20 q2 10 0 20z"/></g></g>
-    <g id="bush"><circle r="7" fill="#5f8a44" stroke="#2c381a" stroke-width="1.3"/><circle cx="7" cy="2" r="6" fill="#6f9a4a" stroke="#2c381a" stroke-width="1.3"/></g>
+    <!-- tree canopies: three lumpy hand-drawn outlines, used turned and mirrored so no two trees match -->
+    <path id="cA" d="M-13 2q-3 -9 5 -13q5 -7 13 -2q8 -1 8 8q4 7 -3 11q-5 6 -12 2q-9 2 -11 -6z"/>
+    <path id="cB" d="M-12 -1q-1 -10 9 -11q4 -4 10 0q7 2 6 9q4 6 -3 10q-4 5 -11 1q-10 1 -11 -9z"/>
+    <path id="cC" d="M-14 0q-1 -8 6 -11q2 -6 10 -3q8 -2 9 6q6 5 0 11q-2 7 -10 5q-6 4 -11 -2q-6 -1 -4 -6z"/>
+    <g id="tree"><use href="#cA" x="3" y="6" fill="#3d2a14" opacity=".16"/><use href="#cA" fill="#6f9a4a" stroke="#3d2a14" stroke-width="1.5"/><path d="M-10 -1q1 -8 9 -9q-6 3 -7 10z" fill="#8fb862"/><path d="M2 3q3 1 5 -1M-5 6q2 1 4 0M6 -5q2 1 3 3" stroke="#4f7a36" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>
+    <g id="tree2"><use href="#cB" x="3" y="6" fill="#3d2a14" opacity=".16"/><use href="#cB" fill="#78a24e" stroke="#3d2a14" stroke-width="1.5"/><path d="M-9 -3q2 -6 8 -6q-5 3 -6 8z" fill="#9cc46a"/><path d="M3 4q2 1 4 -1M-4 3q1 1 3 1M5 -4q1 1 2 3" stroke="#557f3c" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>
+    <g id="treeD"><use href="#cC" x="3" y="6" fill="#3d2a14" opacity=".16"/><use href="#cC" fill="#557f3c" stroke="#3d2a14" stroke-width="1.5"/><path d="M-11 -1q1 -7 8 -8q-5 3 -6 9z" fill="#6f9a4a"/><path d="M3 4q3 1 5 -1M-6 5q2 1 4 0M5 -6q2 1 3 3" stroke="#3f6a2e" stroke-width="1.1" fill="none" stroke-linecap="round"/></g>
+    <g id="citrus"><use href="#tree2"/><g fill="#f08a24" stroke="#8a3e10" stroke-width=".7"><circle cx="5" cy="-3" r="2.5"/><circle cx="-5" cy="4" r="2.3"/><circle cx="2" cy="6" r="2.6"/><circle cx="-2" cy="-6" r="2"/></g></g>
+    <!-- pomegranate and fig: a few small ones in the orchard (all seven species grow there) -->
+    <g id="pomTree"><use href="#cB" x="3" y="6" fill="#3d2a14" opacity=".16" transform="scale(.85)"/><use href="#cB" fill="#6f9a4a" stroke="#3d2a14" stroke-width="1.5" transform="scale(.85)"/><g fill="#c0302a" stroke="#5e0c16" stroke-width=".7"><circle cx="-4" cy="-2" r="2.4"/><circle cx="4" cy="2" r="2.4"/><circle cx="-1" cy="5" r="2.2"/></g><path d="M-5 -4.2l.6 -1.2.6 1M3 -.2l.6 -1.2.6 1" stroke="#5e0c16" stroke-width=".7" fill="none"/></g>
+    <g id="figTree"><use href="#cC" x="3" y="6" fill="#3d2a14" opacity=".16" transform="scale(.85)"/><use href="#cC" fill="#5f8a44" stroke="#3d2a14" stroke-width="1.5" transform="scale(.85)"/><g fill="#7fa857" stroke="#3f6a2e" stroke-width=".7"><path d="M-6 -2q-3 -4 0 -6q1 -3 3 -1q3 -1 2 3q2 3 -2 4q-2 2 -3 0z"/><path d="M3 3q-2 -4 1 -5q2 -2 3 0q3 0 2 3q1 3 -2 3q-2 1 -4 -1z"/></g><g fill="#6e2f5c"><circle cx="0" cy="-4" r="1.6"/><circle cx="-2" cy="5" r="1.5"/></g></g>
+    <!-- palms: frond with a scalloped underside; three palms with their own lean and number of fronds -->
+    <path id="fr" d="M0 0q9 -9 22 -3q-4 0 -6 1.6q-2 -1 -5 .5q-2 -.6 -4 .7q-3 -.4 -7 .2z"/>
+    <g id="palm"><ellipse cx="4" cy="17" rx="10" ry="3" fill="#3d2a14" opacity=".16"/><path d="M-1.6 17q1.4 -10 -.2 -21h2.8q2 10 .6 21z" fill="#8a5e30" stroke="#3d2a14" stroke-width="1"/><g fill="#5f8f3a" stroke="#3d2a14" stroke-width="1"><use href="#fr" transform="translate(0 -4) rotate(170) scale(1 -1)"/><use href="#fr" transform="translate(0 -4) rotate(-8)"/><use href="#fr" transform="translate(0 -4) rotate(-128) scale(.85 -.85)"/><use href="#fr" transform="translate(0 -4) rotate(-55) scale(.85)"/><use href="#fr" transform="translate(0 -4) rotate(-92) scale(.8)" fill="#6f9a4a"/></g></g>
+    <g id="palm2"><ellipse cx="2" cy="17" rx="9" ry="3" fill="#3d2a14" opacity=".16"/><path d="M-1.8 17q-1 -11 -4.4 -20h2.8q3.2 9 4.2 20z" fill="#8a5e30" stroke="#3d2a14" stroke-width="1"/><g fill="#6a9842" stroke="#3d2a14" stroke-width="1" transform="translate(-4.8 -3)"><use href="#fr" transform="rotate(160) scale(1.05 -1.05)"/><use href="#fr" transform="rotate(10) scale(.95)"/><use href="#fr" transform="rotate(-140) scale(.8 -.8)"/><use href="#fr" transform="rotate(-62) scale(.9)"/></g></g>
+    <g id="palm3"><ellipse cx="5" cy="17" rx="10" ry="3" fill="#3d2a14" opacity=".16"/><path d="M-1.2 17q.6 -10 4 -22h2.8q-2.8 11 -4 22z" fill="#7a5228" stroke="#3d2a14" stroke-width="1"/><g fill="#5a8a38" stroke="#3d2a14" stroke-width="1" transform="translate(4.2 -5)"><use href="#fr" transform="rotate(185) scale(.95 -.95)"/><use href="#fr" transform="rotate(20) scale(.9)"/><use href="#fr" transform="rotate(-150) scale(.9 -.9)"/><use href="#fr" transform="rotate(-30) scale(.95)"/><use href="#fr" transform="rotate(-105) scale(.8 -.8)" fill="#6f9a4a"/><use href="#fr" transform="rotate(-75) scale(.75)" fill="#6f9a4a"/></g></g>
+    <g id="bush"><path d="M-7 4q-4 -6 1 -9q2 -5 8 -3q6 -3 9 3q5 3 0 8q-3 4 -9 2q-6 3 -9 -1z" fill="#5f8a44" stroke="#3d2a14" stroke-width="1.3"/><path d="M-3 -4q3 -3 7 -1" stroke="#7fa857" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M2 1q2 1 4 -1" stroke="#3f6a2e" stroke-width="1" fill="none" stroke-linecap="round"/></g>
     <g id="boulder"><path d="M-15 5 q-3 -12 9 -15 q13 -3 19 6 q4 8 -4 12 q-11 5 -24 -3z" fill="#b8b09e" stroke="#5a5244" stroke-width="1.5" stroke-linejoin="round"/><path d="M-7 -6 q6 -3 11 1" stroke="#e4ded0" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>
     <g id="rock"><path d="M-8 4 q-2 -8 6 -9 q8 -1 10 6 q1 5 -6 6 q-8 1 -10 -3z" fill="#b8b09e" stroke="#5a5244" stroke-width="1.3"/><path d="M-3 -3 q3 -2 6 0" stroke="#e2dccd" stroke-width="1.4" fill="none"/></g>
     <g id="reeds" stroke="#4f7a3a" stroke-width="1.8" stroke-linecap="round" fill="none"><path d="M0 0 q-2 -10 -6 -16 M3 0 q0 -12 2 -20 M6 0 q3 -8 8 -12"/><ellipse cx="5" cy="-18" rx="1.6" ry="4" fill="#7a5228" stroke="none"/></g>
-    <g id="bale"><circle r="8" fill="#e8c56a" stroke="#8a6a2a" stroke-width="1.4"/><path d="M0 0 m-4 0 a4 4 0 1 1 4 4" fill="none" stroke="#b08a3a" stroke-width="1.2"/></g>
+    <!-- a round hay bale lying on its side: the long body, the wrap lines round it, and its rolled end -->
+    <g id="bale"><ellipse cx="1" cy="6" rx="11" ry="2.4" fill="#3d2a14" opacity=".16"/><path d="M5 -5.6h-10q-4.6 .2 -4.6 5.6q0 5.4 4.6 5.6h10z" fill="#e8c56a" stroke="#3d2a14" stroke-width="1.2" stroke-linejoin="round"/><path d="M-2.4 -5.4q-1.2 5.4 0 10.8M1.6 -5.5q-1 5.5 0 11" stroke="#b08a3a" stroke-width=".9" fill="none"/><path d="M-7 -2l1.6 .4M-6.4 2.6l1.8 -.2" stroke="#c9a24a" stroke-width=".8" stroke-linecap="round"/><ellipse cx="5" rx="3.6" ry="5.6" fill="#d9b04e" stroke="#3d2a14" stroke-width="1.2"/><path d="M5 .6q-1 -1 0 -1.8q1.6 .2 1.4 2q-.4 2 -2.4 1.6q-2 -.8 -1.4 -3.2q.8 -2.4 3.2 -1.8" stroke="#a9822e" stroke-width=".8" fill="none"/></g>
 
     <!-- animals -->
     <g id="duck"><path d="M-9 0 q0 -7 9 -7 q6 0 8 4 l-1 4 q-6 5 -16 -1z" fill="#8a6a46" stroke="#3d2a14" stroke-width="1.1"/><circle cx="7" cy="-8" r="4" fill="#2f6e4a" stroke="#3d2a14" stroke-width="1.1"/><path d="M10 -8 l4 1 -4 1z" fill="#e0a530"/><path d="M-6 -2 q4 -3 9 -1" stroke="#dfe4f0" stroke-width="1.4" fill="none"/></g>
@@ -545,23 +569,41 @@
     <g id="donkeyBody" stroke="#3d2a14" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M-9 4 v8 M-4 4 v8 M4 4 v8 M9 4 v8" stroke-width="2.1"/><ellipse rx="11" ry="6.5" fill="#6b4a32"/></g>
     <g id="donkeyHead" stroke="#3d2a14" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round"><path d="M7 -3 l4 -9 q2 -3 6 -1 l2 4 -3 2 -3 -1 -3 7z" fill="#6b4a32"/><path d="M14 -12 l-2 -7 M17 -11 l1 -7" stroke-width="2.4"/><ellipse cx="19" cy="-7" rx="2" ry="1.6" fill="#e8e2d6" stroke-width=".8"/></g>
     <g id="sheep"><path d="M-5 4 v6 M5 4 v6" stroke="#3d2a14" stroke-width="2"/><g fill="#faf6ec" stroke="#6b5d48" stroke-width="1.1"><circle cx="-6" r="5"/><circle cy="-3" r="5"/><circle cx="6" r="5"/><circle cy="3" r="5"/></g><ellipse cx="11" cy="-2" rx="3.4" ry="4" fill="#3d2a14"/></g>
-    <g id="goat" stroke="#3d2a14" stroke-width="1.3" stroke-linecap="round"><path d="M-7 3 v8 M6 3 v8" stroke-width="2"/><ellipse rx="10" ry="5.5" fill="#f0ede6"/><path d="M7 -2 l4 -7 q3 -2 5 1 l-1 5 -4 1z" fill="#2e2a26"/><path d="M12 -9 q-1 -5 -5 -6 M14 -9 q1 -5 -2 -7" fill="none" stroke-width="1.6"/><path d="M16 -2 l1 4" stroke-width="1.4"/></g>
+    <g id="goat" stroke="#3d2a14" stroke-width="1.3" stroke-linecap="round"><path d="M-7 3 v8 M6 3 v8" stroke-width="2"/><ellipse rx="10" ry="5.5" fill="#f0ede6"/><path d="M12 -9 q-1 -5 -5 -6 M14 -9 q1 -5 -2 -7" fill="none" stroke="#8a7a64" stroke-width="1.6"/><path d="M7 -2 l4 -7 q3 -2 5 1 l-1 5 -4 1z" fill="#2e2a26"/><path d="M10.6 -6.4l-4.6 1.2q1.6 1.6 4 .6z" fill="#3e3832" stroke-width=".8" stroke-linejoin="round"/><path d="M14.6 -2.4q.4 2.8 -.8 4.6q-.8 -2 -.4 -4.2z" fill="#2e2a26" stroke-width=".7" stroke-linejoin="round"/><circle cx="13" cy="-6.4" r=".8" fill="#e8d8a0" stroke="none"/></g>
     <g id="dog" stroke="#3d2a14" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M-8 3 v8 M-3 3 v8 M4 3 v8 M8 3 v8" stroke-width="2.3"/><ellipse rx="12" ry="7" fill="#f7f0e2"/><path d="M-6 4 q6 2 12 0" fill="none" stroke="#e6d8bc" stroke-width="1.4"/><path d="M7 -3 q1 -10 10 -9 q5 1 5 5 l2 3 q-1 3 -4 2 l-7 1z" fill="#f7f0e2"/><path d="M12 -10 q-4 2 -2 8 q3 0 4 -7z" fill="#ead9b8" stroke-width="1"/><circle cx="23.4" cy="-1.4" r="1.5" fill="#2a2420" stroke="none"/><circle cx="17" cy="-5.6" r=".9" fill="#2a2420" stroke="none"/></g>
     <g id="peacockFan"><path d="M6 7 L-13.6 6.8 A3.4 3.4 0 0 1 -13.9 1.4 A3.4 3.4 0 0 1 -12.8 -3.9 A3.4 3.4 0 0 1 -10.3 -8.6 A3.4 3.4 0 0 1 -6.5 -12.6 A3.4 3.4 0 0 1 -1.9 -15.4 A3.4 3.4 0 0 1 3.3 -16.8 A3.4 3.4 0 0 1 8.7 -16.8 A3.4 3.4 0 0 1 13.9 -15.4 A3.4 3.4 0 0 1 18.5 -12.6 A3.4 3.4 0 0 1 22.3 -8.6 A3.4 3.4 0 0 1 24.8 -3.9 A3.4 3.4 0 0 1 25.9 1.4 A3.4 3.4 0 0 1 25.6 6.8Z" fill="#3f8a6a" stroke="#1f4a38" stroke-width="1.1" stroke-linejoin="round"/><path d="M6 6 L-6.3 5.4 A12.5 12.5 0 1 1 18.3 5.4Z" fill="#4f9c74"/><path d="M6 3 L-12.9 1.5 M6 3 L-11.8 -3.5 M6 3 L-9.4 -8.1 M6 3 L-5.9 -11.8 M6 3 L-1.5 -14.4 M6 3 L3.4 -15.8 M6 3 L8.6 -15.8 M6 3 L13.5 -14.4 M6 3 L17.9 -11.8 M6 3 L21.4 -8.1 M6 3 L23.8 -3.5 M6 3 L24.9 1.5" stroke="#2f6a52" stroke-width=".7"/><circle cx="-9.8" cy="1.9" r="2.6" fill="#d9b44a"/><circle cx="-9.8" cy="1.9" r="1.8" fill="#2fa39a"/><circle cx="-9.8" cy="1.9" r="1.0" fill="#1f3d8a"/><circle cx="-8.3" cy="-3.8" r="2.6" fill="#d9b44a"/><circle cx="-8.3" cy="-3.8" r="1.8" fill="#2fa39a"/><circle cx="-8.3" cy="-3.8" r="1.0" fill="#1f3d8a"/><circle cx="-4.8" cy="-8.6" r="2.6" fill="#d9b44a"/><circle cx="-4.8" cy="-8.6" r="1.8" fill="#2fa39a"/><circle cx="-4.8" cy="-8.6" r="1.0" fill="#1f3d8a"/><circle cx="0.2" cy="-11.7" r="2.6" fill="#d9b44a"/><circle cx="0.2" cy="-11.7" r="1.8" fill="#2fa39a"/><circle cx="0.2" cy="-11.7" r="1.0" fill="#1f3d8a"/><circle cx="6" cy="-12.8" r="2.6" fill="#d9b44a"/><circle cx="6" cy="-12.8" r="1.8" fill="#2fa39a"/><circle cx="6" cy="-12.8" r="1.0" fill="#1f3d8a"/><circle cx="11.8" cy="-11.7" r="2.6" fill="#d9b44a"/><circle cx="11.8" cy="-11.7" r="1.8" fill="#2fa39a"/><circle cx="11.8" cy="-11.7" r="1.0" fill="#1f3d8a"/><circle cx="16.8" cy="-8.6" r="2.6" fill="#d9b44a"/><circle cx="16.8" cy="-8.6" r="1.8" fill="#2fa39a"/><circle cx="16.8" cy="-8.6" r="1.0" fill="#1f3d8a"/><circle cx="20.3" cy="-3.8" r="2.6" fill="#d9b44a"/><circle cx="20.3" cy="-3.8" r="1.8" fill="#2fa39a"/><circle cx="20.3" cy="-3.8" r="1.0" fill="#1f3d8a"/><circle cx="21.8" cy="1.9" r="2.6" fill="#d9b44a"/><circle cx="21.8" cy="1.9" r="1.8" fill="#2fa39a"/><circle cx="21.8" cy="1.9" r="1.0" fill="#1f3d8a"/><circle cx="-2.6" cy="-0.1" r="2.1" fill="#d9b44a"/><circle cx="-2.6" cy="-0.1" r="1.4" fill="#2fa39a"/><circle cx="-2.6" cy="-0.1" r="0.8" fill="#1f3d8a"/><circle cx="0.7" cy="-4.5" r="2.1" fill="#d9b44a"/><circle cx="0.7" cy="-4.5" r="1.4" fill="#2fa39a"/><circle cx="0.7" cy="-4.5" r="0.8" fill="#1f3d8a"/><circle cx="6" cy="-6.2" r="2.1" fill="#d9b44a"/><circle cx="6" cy="-6.2" r="1.4" fill="#2fa39a"/><circle cx="6" cy="-6.2" r="0.8" fill="#1f3d8a"/><circle cx="11.3" cy="-4.5" r="2.1" fill="#d9b44a"/><circle cx="11.3" cy="-4.5" r="1.4" fill="#2fa39a"/><circle cx="11.3" cy="-4.5" r="0.8" fill="#1f3d8a"/><circle cx="14.6" cy="-0.1" r="2.1" fill="#d9b44a"/><circle cx="14.6" cy="-0.1" r="1.4" fill="#2fa39a"/><circle cx="14.6" cy="-0.1" r="0.8" fill="#1f3d8a"/></g>
     <g id="peacockTrain"><path d="M2 5 q-10 1 -19 7 q4 -6 3 -9 q8 -2 16 0z" fill="#3f8a6a" stroke="#1f4a38" stroke-width="1"/><g fill="#d9b44a"><circle cx="-3" cy="5" r="1.2"/><circle cx="-8" cy="5.4" r="1.2"/><circle cx="-12.5" cy="6.6" r="1.2"/></g><g fill="#1f3d8a"><circle cx="-3" cy="5" r=".6"/><circle cx="-8" cy="5.4" r=".6"/><circle cx="-12.5" cy="6.6" r=".6"/></g></g>
     <g id="peacockBody"><ellipse cx="6" cy="2" rx="4" ry="6" fill="#2a5fa0" stroke="#1f3d5c" stroke-width="1"/><circle cx="8" cy="-6" r="2.8" fill="#2a5fa0" stroke="#1f3d5c" stroke-width="1"/><path d="M8 -9 l-1 -4 M9 -9 l1 -4" stroke="#1f3d5c" stroke-width="1"/><path d="M10 -6 l3 1 -3 1z" fill="#e0a530"/><circle cx="8.6" cy="-6.6" r=".7" fill="#fff"/></g>
     <g id="guinea"><path d="M-1 4 l-1 3 M2 4 l1 3" stroke="#c97a3a" stroke-width="1"/><ellipse rx="5.4" ry="4.4" fill="#3e4352" stroke="#22252e" stroke-width="1"/><g fill="#f4f4f0"><circle cx="-3" cy="-1" r=".65"/><circle cx="-1" cy="1.5" r=".65"/><circle cx="1" cy="-2" r=".65"/><circle cx="2.5" cy="1" r=".65"/><circle cx="-3.4" cy="2" r=".65"/><circle cx="0" cy="-.2" r=".65"/><circle cx="-1.4" cy="-2.8" r=".65"/></g><path d="M4 -2 q2 -3 3 -4" stroke="#3e4352" stroke-width="1.6" fill="none"/><circle cx="7.2" cy="-6.4" r="1.9" fill="#7cc0de" stroke="#22252e" stroke-width=".7"/><path d="M6.8 -8.2 l.6 -1.8" stroke="#d9b56a" stroke-width="1.3" stroke-linecap="round"/><path d="M7.6 -4.8 q.6 1.4 -.4 1.8" stroke="#d23a2a" stroke-width="1" fill="none"/><path d="M9 -6.6 l1.5 .5 -1.5 .5z" fill="#e8c088"/></g>
     <g id="pigeon"><path d="M-3 3 q-1 2 -3 2.4 q2 1 3 0 M1 3 q-1 2 -2.6 2.6 q2 .8 3 -.2" fill="#fbfaf6" stroke="#8a8e96" stroke-width=".6"/><ellipse rx="5" ry="3.4" fill="#c9cdd4" stroke="#4a4e58" stroke-width=".9"/><path d="M-4 -1 q3 -2 6 0 q-3 1.6 -6 0z" fill="#9aa0aa"/><path d="M-5 0 l-3 -1.4 0 2.6z" fill="#9aa0aa" stroke="#4a4e58" stroke-width=".6"/><path d="M3 -2 q1.4 -1 2.6 -.6" stroke="#6f9a7e" stroke-width="1.4" fill="none"/><circle cx="5" cy="-3.4" r="2.1" fill="#c9cdd4" stroke="#4a4e58" stroke-width=".8"/><path d="M6.8 -3.4 l1.6 .5 -1.6 .5z" fill="#e8b0a0"/><circle cx="5.4" cy="-3.9" r=".5" fill="#d2552a"/></g>
-    <g id="olive"><ellipse cx="3" cy="12" rx="13" ry="4" fill="#3d2a14" opacity=".16"/><path d="M-12 2 q-3 -8 4 -11 q3 -6 10 -3 q7 -3 10 4 q5 4 0 10 q0 7 -8 6 q-4 4 -9 0 q-8 1 -7 -6z" fill="#8aa572" stroke="#3f5230" stroke-width="1.6" stroke-linejoin="round"/><path d="M-7 -1 q2 -6 8 -6 q5 1 5 5 q-3 5 -8 4 q-5 1 -5 -3z" fill="#a7bd8e"/><path d="M-6 -5 q3 -2 6 -1 M3 -6 q3 0 5 2 M-9 4 q2 -1 4 0 M4 6 q2 -1 4 0" stroke="#d3ddc2" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>
-    <g id="turkey"><path d="M-4 2 q-14 -6 -10 -18 q8 -8 18 -2 q2 12 -8 20z" fill="#8a5a36" stroke="#3d2a14" stroke-width="1.1"/><path d="M-12 -8 q8 -2 14 -10 M-10 -2 q8 -4 14 -12" stroke="#d8b07a" stroke-width="1.2" fill="none"/><ellipse cx="4" cy="3" rx="5" ry="6" fill="#5a3a22" stroke="#3d2a14" stroke-width="1"/><circle cx="7" cy="-4" r="2.4" fill="#9ab0c8" stroke="#3d2a14" stroke-width=".8"/><path d="M8 -2 q2 4 0 6" stroke="#c0302a" stroke-width="2" fill="none"/></g>
+    <!-- olive: silvery green, open and wavy, its twisted trunk showing below -->
+    <g id="olive"><path d="M-7 13q6 4 16 1q4 -2 -2 -3q-8 -1 -14 2z" fill="#3d2a14" opacity=".16"/><path d="M-2 12q-2 -5 1 -9q-3 -3 -6 -3q4 -1 7 1q2 -3 5 -3q-3 3 -2 6q2 4 0 8z" fill="#7a5a34" stroke="#3d2a14" stroke-width="1.1" stroke-linejoin="round"/><path d="M-13 1q-3 -6 2 -9q1 -5 7 -4q3 -4 9 -2q6 -1 8 4q5 2 2 7q1 4 -4 5q-3 3 -7 1q-2 2 -5 0q-4 1 -6 -1q-6 1 -6 -3z" fill="#8fa36a" stroke="#3d2a14" stroke-width="1.4" stroke-linejoin="round"/><path d="M-9 -1q1 -4 5 -4q2 -3 6 -1q-3 1 -4 4q-3 0 -7 1zM5 4q2 -2 5 -1q0 2 -2 3q-2 0 -3 -2z" fill="#6f8650"/><path d="M-7 -5l2 -1M2 -7l2.4 .2M7 -2l2 1M-10 2l2 -.6M-1 2l2.2 -.4M4 6l2 .4M-5 6l1.8 .6" stroke="#dfe6cf" stroke-width="1.2" fill="none" stroke-linecap="round"/></g>
+    <!-- turkey: its tail spread in a fan behind it, bands of brown with pale tips (built like the peacock's fan) -->
+    <g id="turkey"><path d="M-2.5 9l-1 3M1.5 9l1 3" stroke="#c97a3a" stroke-width="1.1" stroke-linecap="round"/><path d="M-12.6 3Q-14.1 -.8 -10.9 -3.3Q-10.3 -7.3 -6.3 -7.9Q-3.8 -11.1 0 -9.6Q3.8 -11.1 6.3 -7.9Q10.3 -7.3 10.9 -3.3Q14.1 -.8 12.6 3Z" fill="#dcbc88" stroke="#3d2a14" stroke-width="1.1" stroke-linejoin="round"/><path d="M-10.6 3a10.6 10.6 0 0 1 21.2 0z" fill="#8a5a36"/><path d="M-8.4 3a8.4 8.4 0 0 1 16.8 0z" fill="#c9955a"/><path d="M-6.2 3a6.2 6.2 0 0 1 12.4 0z" fill="#7a4a2a"/><path d="M-6.3 1L-9.9 -.2M-3.9 -2.3L-6.1 -5.4M0 -3.6V-7.4M3.9 -2.3L6.1 -5.4M6.3 1L9.9 -.2" stroke="#5a3a22" stroke-width=".6" opacity=".7"/><ellipse cx="0" cy="5" rx="5" ry="5.4" fill="#5a3a22" stroke="#3d2a14" stroke-width="1"/><path d="M-2.6 3.4q2.6 -1.4 5.2 0" stroke="#8a6a4a" stroke-width=".8" fill="none"/><path d="M1.4 1.2q.6 -2.6 .8 -4.6" stroke="#9ab0c8" stroke-width="1.8" fill="none" stroke-linecap="round"/><circle cx="2.4" cy="-4.4" r="2.2" fill="#9ab0c8" stroke="#3d2a14" stroke-width=".8"/><path d="M4.4 -4.6l2 .5 -2 .6z" fill="#e0a530"/><path d="M3.8 -6.2q1.8 1.2 1.2 4" stroke="#c0302a" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M2.6 -2.6q.4 2 -.6 3.4" stroke="#c0302a" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="2" cy="-5" r=".55" fill="#1d1a16"/></g>
     <g id="hen"><ellipse rx="6" ry="5" fill="#faf6ec" stroke="#3d2a14" stroke-width="1.1"/><circle cx="5" cy="-4" r="3" fill="#faf6ec" stroke="#3d2a14" stroke-width="1"/><path d="M4 -7 q1 -3 3 -1 q1 -2 2 1" fill="#d23a2a" stroke="none"/><path d="M8 -4 l3 1 -3 1z" fill="#e0a530"/><path d="M-6 -2 q-4 -4 -2 -7" stroke="#3d2a14" stroke-width="1" fill="none"/></g>
     <g id="rabbit"><ellipse rx="6" ry="4.5" fill="#f2efe8" stroke="#3d2a14" stroke-width="1.1"/><circle cx="5" cy="-3" r="3" fill="#f2efe8" stroke="#3d2a14" stroke-width="1"/><path d="M4 -5 q-2 -8 0 -9 q2 1 1 9 M6 -5 q1 -8 3 -8 q1 2 -1 8" fill="#f2efe8" stroke="#3d2a14" stroke-width=".9"/><circle cx="-6" cy="0" r="1.6" fill="#fff" stroke="#3d2a14" stroke-width=".6"/></g>
-    <g id="parrot"><ellipse rx="4" ry="6" fill="#4caf50" stroke="#1f5a22" stroke-width=".9"/><circle cy="-6" r="3" fill="#f2d03a" stroke="#1f5a22" stroke-width=".8"/><path d="M2 -6 l2 1 -2 1z" fill="#d23a2a"/><path d="M0 6 l-1 6" stroke="#2f7fd0" stroke-width="2"/></g>
-    <g id="quail"><ellipse rx="3.6" ry="2.7" fill="#a5794a" stroke="#3d2a14" stroke-width=".8"/><circle cx="3" cy="-1.8" r="1.8" fill="#8a6038" stroke="#3d2a14" stroke-width=".7"/><path d="M-2 -1 h2 M-1 1 h2.4" stroke="#f2e6c8" stroke-width=".7"/></g>
-    <g id="cage"><path d="M-14 12 v-16 q0 -11 14 -11 q14 0 14 11 v16z" fill="#fbf6ea" fill-opacity=".55" stroke="#5a4a32" stroke-width="1.5"/><path d="M-7 12 v-22 M0 12 v-25 M7 12 v-22" stroke="#5a4a32" stroke-width=".9"/><path d="M-16 12 h32" stroke="#5a4a32" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -15 v-4" stroke="#5a4a32" stroke-width="1.4"/></g>
-    <g id="car"><rect x="-15" y="-8" width="30" height="16" rx="6" fill="#c0503a" stroke="#3d2a14" stroke-width="1.4"/><rect x="-6" y="-6" width="12" height="12" rx="3" fill="#f2e6d2" opacity=".8"/></g>
-    <g id="chair"><rect x="-4" y="-4" width="8" height="8" rx="2" fill="#4fb3b8" stroke="#3d2a14" stroke-width="1"/></g>
-    <g id="wc"><rect x="-10" y="-8" width="20" height="16" rx="2" fill="#eae4d6" stroke="#3d2a14" stroke-width="1.4"/><text x="0" y="3.5" style="font:700 9px Arial,sans-serif;fill:#2f4f7a;stroke:none;direction:ltr;text-anchor:middle">WC</text></g>
+    <!-- parrot: a long tapering tail and a hooked beak -->
+    <g id="parrot"><path d="M-1.4 4.6q-.6 4.4 .2 8.6q.8 -1 1 -2.6q.6 1 .8 2.4q.6 -4.4 .4 -8.4z" fill="#2f7fd0" stroke="#1f5a22" stroke-width=".6" stroke-linejoin="round"/><path d="M0 -4.6q4.4 .6 4.2 5q-.2 4.4 -4 5.6q-4 -.8 -4.2 -5.4q.2 -4.6 4 -5.2z" fill="#4caf50" stroke="#1f5a22" stroke-width=".9"/><path d="M1.6 -1.6q1.8 2 .8 5.6" stroke="#2f8a3a" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cy="-6" r="3" fill="#f2d03a" stroke="#1f5a22" stroke-width=".8"/><path d="M2.2 -7.2q2.4 -.4 2.2 2.4q-.6 -.8 -1.6 -.6q-.6 -.6 -.6 -1.8z" fill="#4a4a4a"/><circle cx=".8" cy="-6.6" r=".6" fill="#1d1a16"/></g>
+    <!-- quail: plump, a pale eyebrow and a scaly back -->
+    <g id="quail"><ellipse rx="4.7" ry="3.5" fill="#a5794a" stroke="#3d2a14" stroke-width=".8"/><g fill="#6e4c2a"><circle cx="-2.4" cy="-1.2" r=".55"/><circle cx="-.6" cy="-1.8" r=".55"/><circle cx="1.2" cy="-1.2" r=".55"/><circle cx="-1.6" cy=".4" r=".55"/><circle cx=".4" cy=".2" r=".55"/><circle cx="-3.4" cy=".6" r=".5"/></g><path d="M-3 2.2q2.6 1 5.6 0" stroke="#e2cfa4" stroke-width=".8" fill="none" stroke-linecap="round"/><circle cx="3.9" cy="-2.3" r="2.3" fill="#7a5432" stroke="#3d2a14" stroke-width=".7"/><path d="M2.4 -3.4q1.6 -1 3.4 -.2" stroke="#f2e6c8" stroke-width=".7" fill="none" stroke-linecap="round"/><path d="M6.1 -2.6l1.2 .5 -1.2 .4z" fill="#3d2a14"/></g>
+    <g id="cage"><path d="M-14 12 v-16 q0 -11 14 -11 q14 0 14 11 v16z" fill="#fbf6ea" fill-opacity=".55" stroke="#3d2a14" stroke-width="1.5"/><path d="M-7 12 v-22 M0 12 v-25 M7 12 v-22" stroke="#5a4a32" stroke-width=".9"/><path d="M-16 12 h32" stroke="#5a4a32" stroke-width="2.4" stroke-linecap="round"/><path d="M0 -15 v-4" stroke="#5a4a32" stroke-width="1.4"/></g>
+    <!-- a car seen from above, nose to the right: wheels peeking out, windscreen, roof and rear window (body colour comes from the <use>) -->
+    <g id="car"><g fill="#2a2420"><rect x="-11" y="-9.2" width="6" height="3" rx="1"/><rect x="6" y="-9.2" width="6" height="3" rx="1"/><rect x="-11" y="6.2" width="6" height="3" rx="1"/><rect x="6" y="6.2" width="6" height="3" rx="1"/></g><path d="M-14.6 -3.6q0 -3.8 3.8 -3.9h21.4q4.4 .2 4.6 4.4v6.2q-.2 4.2 -4.6 4.4h-21.4q-3.8 -.1 -3.8 -3.9z" stroke="#3d2a14" stroke-width="1.3"/><path d="M3.6 -5.8l4.2 1.4v8.8l-4.2 1.4z" fill="#cfe1e8" stroke="#3d2a14" stroke-width=".8" stroke-linejoin="round"/><path d="M-7.6 -5.6h10.8v11.2h-10.8z" fill="#fff" opacity=".18"/><path d="M-8.4 -5l-2.6 1v8l2.6 1z" fill="#cfe1e8" stroke="#3d2a14" stroke-width=".8" stroke-linejoin="round"/></g>
+    <g id="chair"><path d="M-4 -3.6q4 -1.2 8 0v7.4q-4 .8 -8 0z" fill="#4fb3b8" stroke="#3d2a14" stroke-width="1"/><path d="M-4 -3.6q4 -1.2 8 0v2.2q-4 -.8 -8 0z" fill="#3a8f94"/></g>
+    <!-- Etrog's stacked red plastic chairs, from photo 33 -->
+    <g id="rchair"><path d="M-3.4 -3q3.4 -1 6.8 0l-.4 6q-3 .8 -6 0z" fill="#c0403a" stroke="#3d2a14" stroke-width=".9" stroke-linejoin="round"/><path d="M-3.4 -3q3.4 -1 6.8 0v1.8q-3.4 -.8 -6.8 0z" fill="#8f2a26"/></g>
+    <!-- a little wooden board on a stick, lettered by hand -->
+    <g id="wc"><path d="M0 6v9" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round"/><path d="M-11 -7.4q11 -1.8 22 0l-.8 13.2q-10.2 1.2 -20.4 0z" fill="#d9ab6a" stroke="#3d2a14" stroke-width="1.3" stroke-linejoin="round"/><path d="M-8 3.6q8 .6 16 0" stroke="#b9853f" stroke-width=".8" fill="none"/><text x="0" y="2.4" transform="rotate(-3)" style="font:700 8.5px Rubik,sans-serif;fill:#3d2a14;stroke:none;direction:ltr;text-anchor:middle">WC</text></g>
+    <!-- weeping willow: a small crown with long strands falling past it -->
+    <g id="willow"><path d="M-14 16q14 5 30 0q-6 -3 -15 -3q-9 0 -15 3z" fill="#3d2a14" opacity=".15"/><g fill="none" stroke-linecap="round"><path d="M-14 2q-2 5 -2 11M-8 3.6q-.6 5 0 11M-2 4q0 5 .6 10.4M4 4q.4 6 0 11.6M10 3.6q1 5 .6 9.6" stroke="#5a8a3c" stroke-width="1.8"/><path d="M-11.4 3q-1 6 -.6 12.4M-5 3.8q-.2 6 .4 10M1 4q.2 6 -.2 12.6M7 3.8q.8 5 .4 10.6M12.6 2.6q1.6 5 1.2 9.6" stroke="#8fbe5e" stroke-width="1.8"/></g><path d="M-15 3q-3 -9 5 -12q6 -6 13 -2q8 -1 10 7q3 4 1 7q-14 3 -29 0z" fill="#9cc46a" stroke="#3d2a14" stroke-width="1.2" stroke-linejoin="round"/><path d="M-9 -4q-2.4 3 -2 7M-1 -7q-1 4 -.6 9M7 -4q2 3 2 7" stroke="#6f9a4a" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M-9 -6q4 -4 9 -3" stroke="#c4e090" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>
+    <!-- gazelles: curved back, tucked belly with a pale underside, thin legs bent at the hock, lyre horns -->
+    <g id="gazelle" stroke-linecap="round" stroke-linejoin="round"><path d="M-7.6 2.4q-2.6 3 -1.4 5.4l1 5.6M-5 3q-2.4 3 -1.4 5l.6 5.2M5 2.8l-.6 5 1 5.4M7.8 2.2l.8 5 -.4 5.8" fill="none" stroke="#7a4a24" stroke-width="1.4"/><path d="M-11 -3Q-3 -7 7 -5Q9 -8 10.5 -13Q12 -15.5 14.5 -14L17 -11Q16.5 -10 15 -10.5L13 -10Q11.5 -6 11 -2Q10 2 6 3Q-1 4.6 -8 3Q-11.6 2 -11 -3Z" fill="#c99a5c" stroke="#3d2a14" stroke-width="1.1"/><path d="M-8 2.6Q-1 4.2 6 2.6Q0 1 -8 2.6Z" fill="#f3e6cc"/><path d="M-8.4 .6Q0 -1.2 8.4 .2" stroke="#7a4a24" stroke-width="1.2" fill="none"/><path d="M12 -14.4q-2.4 -4 .2 -8.6M13.4 -14.6q-1.2 -4 1.6 -8" stroke="#3d2a14" stroke-width="1" fill="none"/><path d="M11.4 -13.2l-3.4 -1.6 2.6 -.6z" fill="#b88a4e" stroke="#3d2a14" stroke-width=".7"/><path d="M-10.8 -2.6q-2 -1.8 -1.6 -5" stroke="#f3e6cc" stroke-width="1.6" fill="none"/><circle cx="14" cy="-12.2" r=".7" fill="#1d1a16"/></g>
+    <g id="gazelleG" stroke-linecap="round" stroke-linejoin="round"><path d="M-7.6 2.4q-2.6 3 -1.4 5.4l1 5.6M-5 3q-2.4 3 -1.4 5l.6 5.2M5 2.8l-.4 5 .8 5.4M7.6 2.2l1 5 -.2 5.8" fill="none" stroke="#7a4a24" stroke-width="1.4"/><path d="M-11 -3Q-3 -7 6 -5Q10 -4 12 0L15.4 5.4Q15.6 7.4 13.6 7.2L12 5.6Q10 3 7.6 2.6Q2 4.4 -8 3Q-11.6 2 -11 -3Z" fill="#c99a5c" stroke="#3d2a14" stroke-width="1.1"/><path d="M-8 2.6Q-1 4.2 6 2.8Q0 1 -8 2.6Z" fill="#f3e6cc"/><path d="M-8.4 .6Q0 -1.2 8 0" stroke="#7a4a24" stroke-width="1.2" fill="none"/><path d="M11.4 .4q1.4 -4.4 5.4 -6M12.6 1.4q2.6 -3.2 6.6 -3.6" stroke="#3d2a14" stroke-width="1" fill="none"/><path d="M-10.8 -2.6q-2 -1.8 -1.6 -5" stroke="#f3e6cc" stroke-width="1.6" fill="none"/><circle cx="13.4" cy="3.6" r=".7" fill="#1d1a16"/></g>
+    <!-- nursery: a seedling tray and a terracotta pot -->
+    <path id="sprout" d="M0 0q-2.6 -.2 -3.2 -2.4q2.4 -.4 3.2 2.4zM0 0q2.6 -.2 3.2 -2.4q-2.4 -.4 -3.2 2.4z"/>
+    <g id="tray"><path d="M-12 -5h24v10h-24z" fill="#6b4423" stroke="#3d2a14" stroke-width="1.1"/><g fill="#8cc45a" stroke="#3f6a2e" stroke-width=".5"><use href="#sprout" x="-7.5" y="-0.6"/><use href="#sprout" x="0" y="-0.8"/><use href="#sprout" x="7.5" y="-0.6"/><use href="#sprout" x="-3.8" y="4"/><use href="#sprout" x="3.8" y="4"/></g></g>
+    <g id="pot"><path d="M-4 0h8l-1.2 6h-5.6z" fill="#c0603a" stroke="#3d2a14" stroke-width="1" stroke-linejoin="round"/><path d="M-4.6 0q-1 -4 2 -5q1 -3 3 -1q3 -1 3.6 2q2 2 0 4z" fill="#6f9a4a" stroke="#3d2a14" stroke-width=".9" stroke-linejoin="round"/></g>
+    <path id="hedgeLine" d="M33.8 584q.2-15 .3-22.5q.2-7.5.2-15q.1-7.5.3-15q.2-7.5.6-15q.4-7.5.6-15q.2-7.5 0-15q-.2-7.5-.6-15q-.3-7.5-.5-15q-.2-7.5-.1-15q0-7.5.1-15q.1-7.5.1-15q.1-7.5.2-15q0-7.5.2-15q.1-7.5.1-15q.1-7.5 0-15q-.2-7.5-.5-15q-.3-7.5-.5-15q-.1-7.5.1-15q.2-7.5.5-15q.3-7.5.5-15q.2-7.5.3-15q.1-7.5.2-15q.1-7.5.2-15q.1-7.5.2-15q.1-7.5.3-15q.2-7.5.3-14.8q.1-7.3 3.6-10.9q3.6-3.7 11-4.4q7.5-.8 15-1.3q7.4-.6 15-.6q7.5-.1 15 0q7.5 0 15 0q7.5-.1 15-.3q7.5-.2 15-.5q7.5-.3 15-.4q7.5-.2 15 0q7.5.3 15 .8q7.5.6 15 .9q7.5.2 15 .1q7.5-.1 15-.2q7.5-.2 15-.3q7.5-.1 15-.4q7.5-.3 15-.9q7.5-.6 15-.9q7.5-.4 15 .1q7.5.4 15 1.2q7.5.8 15 1.2q7.5.5 15 .5q7.5 0 15-.1q7.5 0 15 0q7.5 0 15-.1q7.5-.1 15-.4q7.5-.2 15-.3q7.5-.2 15-.2q7.5 0 15 0q7.5 0 15 .1q7.5 0 15-.2q7.5-.2 15-.5q7.5-.4 15-.6q7.5-.1 15-.2q7.5 0 15-.1q7.5 0 15-.1q7.5 0 15 .3q7.5.3 15 .8q7.5.5 15 .8q7.5.3 15 .2q7.5-.2 15-.5q7.5-.4 15-.5q7.5-.2 15 0q7.5.1 15 .3q7.5.2 15 .3q7.5.1 15 .2q7.5.1 15 .3q7.5.1 15 .2q7.5.1 15 .1q7.5 0 15-.1q7.5-.1 15-.2q7.5 0 15 .3q7.5.3 15 .8q7.5.5 15 .7q7.5.3 15 .4q7.5.1 15 .2q7.5.1 15 .2q7.4 0 14.9.3q7.5.3 15 .8q7.5.4 15 .7q7.5.3 15 .3q7.5-.1 15-.2q7.5-.2 15-.3q7.5 0 15 .2q7.5.1 15 .4q7.5.2 15 .4q7.5.1 15 .2q7.5 0 15 0q7.5 0 15 .1q7.5.1 15 .3q7.5.2 15 .4q7.5.3 15 .5q7.5.2 15 .2q7.5.1 15 0q7.5 0 15 0q7.5.1 15 .1q7.5.1 15 .1q7.5 0 15 0l7.5.1M1204.4 596.9q-12.9 7.8-19.1 12q-6.2 4.3-12.3 8.7q-6.1 4.4-11.9 9.1q-5.9 4.7-11.6 9.7q-5.7 4.9-12.7 6.3q-7 1.3-14.5.9q-7.6-.5-15.1-.9q-7.4-.4-14.9-.8q-7.5-.5-15-1q-7.5-.5-15-1q-7.4-.5-14.9-1q-7.5-.5-15-.9q-7.5-.3-15-.6q-7.5-.3-15-.7q-7.5-.3-14.9-1.1q-7.5-.8-15-1.8q-7.4-1.1-14.9-1.9q-7.4-.8-14.9-1q-7.5-.3-15-.5q-7.5-.1-15-.4q-7.5-.3-15-.9q-7.5-.7-14.9-1.5q-7.5-.8-15-1.5q-7.5-.6-15-.9q-7.5-.2-15-.2q-7.5-.1-15-.3q-7.5-.2-15-.9q-7.4-.7-14.9-1.7q-7.4-.9-14.9-1.6q-7.5-.7-15-1.1q-7.5-.3-15-.7q-7.5-.3-14.9-.7q-7.5-.3-15-.4q-7.6 0-15.1.3q-7.5.3-15 .3q-7.5 0-15-.5q-7.5-.6-15-1.2q-7.5-.6-14.9-1.1q-7.5-.5-15-1.2q-7.5-.8-14.9-1.8q-7.5-1-14.9-1.7q-7.5-.8-15-1q-7.5-.2-15-.2q-7.5 0-15-.2q-7.5-.2-15-.8q-7.5-.7-15-1.5q-7.4-.9-14.9-1.5q-7.5-.6-15-.7q-7.5-.2-15-.1q-7.5.2-15 0q-7.5-.1-15-.3q-7.5-.3-15-.4q-7.5-.1-15-.3q-7.5-.2-15-.9q-7.5-.6-14.9-1.5q-7.5-.8-15-1.5q-7.5-.6-15-1.1q-7.4-.4-14.9-.9q-7.5-.5-15-.9q-7.5-.5-15-.6q-7.5-.2-15-.1q-7.5.1-15 0q-7.5-.2-15-.4q-7.5-.3-15-.5q-7.5-.2-15-.5q-7.5-.3-15-.8q-7.5-.4-15-1q-7.4-.6-14.9-1q-7.5-.5-15-1.1q-7.5-.7-14.9-1.6q-7.5-.9-15-1.5q-7.5-.7-15-.9q-7.4-.2-14.9-.4q-7.5-.2-15-.4q-7.5-.3-15-.3q-7.6 0-15.1.2q-7.5.2-15 .2q-7.5-.1-15-.5l-7.5-.3" />
   </defs>
 
   <g class="sheet" id="sheetArt" clip-path="url(#torn)">
@@ -570,14 +612,14 @@
   <rect width="1200" height="720" fill="url(#field)"/>
   <rect width="1200" height="720" fill="#efdfb8" opacity=".35" filter="url(#paper)"/>
 
-  <g filter="url(#rough)">
-    <!-- fields outside: tractor loops and hay -->
-    <g fill="none" stroke="#c9a85e" stroke-width="2.2" stroke-dasharray="6 6" opacity=".8">
-      <path d="M150 150 C 120 70 260 40 420 52 S 760 70 900 46 S 1120 40 1170 70"/>
-      <path d="M170 156 C 140 84 270 58 420 66 S 760 86 900 62"/>
-      <path d="M270 150 C 220 120 250 84 310 88 C 370 92 360 140 300 150"/>
+  <!-- the wobble lives in the path data now, so phones and desktops see the same hand-drawn lines and nothing re-filters the moving animals -->
+  <g>
+    <!-- fields outside: ploughed furrows in threes, and hay -->
+    <g fill="none" stroke="#d2b778" stroke-width="1.3" stroke-linecap="round" opacity=".9">
+      <path d="M330 148 C 380 118 440 108 520 112 S 640 124 700 108"/><path d="M336 156 C 386 126 444 117 522 121 S 642 132 704 116"/><path d="M342 164 C 392 134 448 126 524 130 S 644 140 708 124"/>
+      <path d="M300 92 C 340 70 400 58 452 60"/><path d="M304 101 C 344 79 402 67 454 69"/><path d="M308 110 C 348 88 404 76 456 78"/>
     </g>
-    <use href="#bale" x="470" y="124"/><use href="#bale" x="492" y="136"/><use href="#bale" x="790" y="134"/>
+    <use href="#bale" x="470" y="140"/><use href="#bale" transform="translate(492 150) scale(-1 1)"/><use href="#bale" x="790" y="134"/>
     <!-- Yavne'el, west of the compound (up-left on this turned map) -->
     <g><title>יבנאל</title>
       <g stroke="#6b4a24" stroke-width="1.4" stroke-linejoin="round">
@@ -591,31 +633,44 @@
     </g>
     <!-- Poriya ridge, north-east (top-right) -->
     <g class="spot" data-photo="7" tabindex="0" role="button" aria-label="רכס פורייה והנוף – פתיחת תמונה">
-      <path d="M800 160 L846 112 L884 132 L944 68 L1000 108 L1052 58 L1108 98 L1150 74 L1194 108 V162 Z" fill="#c4c98e" stroke="#6b5a2e" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M944 68 l-10 22 M1052 58 l-10 24 M846 112 l-6 14 M1150 74 l-8 16" stroke="#6b5a2e" stroke-width="1.8"/>
-      <path d="M860 150 q40 -20 80 -6 q50 -26 100 -4 q50 -22 100 0" fill="none" stroke="#9aa66a" stroke-width="2"/>
-      <text class="lbl" x="1000" y="140">רכס פורייה</text>
+      <!-- two soft ridges, the far one paler; downhill hatching in threes on the shaded slopes -->
+      <path d="M836 162 Q874 120 904 104 Q930 84 946 72 Q962 66 978 80 Q1006 96 1024 76 Q1044 56 1060 60 Q1078 66 1100 88 Q1124 74 1148 72 Q1170 76 1200 98 V164 Z" fill="#b9c08a" stroke="#3d2a14" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M936 80 Q950 70 962 72 Q948 82 944 100 Q938 92 936 80Z M1046 62 Q1056 58 1064 64 Q1052 72 1050 90 Q1044 76 1046 62Z" fill="#d3d6a2" opacity=".8"/>
+      <path d="M970 78l-3 9M975 82l-3 9M980 86l-3 8M1070 68l-3 9M1075 73l-3 9M1080 78l-3 8M1160 78l-2 8M1165 81l-2 8M1170 84l-2 7" stroke="#8a8f5a" stroke-width="1.2" stroke-linecap="round"/>
+      <path d="M800 164 Q830 140 862 132 Q892 124 914 116 Q936 110 956 118 Q986 130 1014 118 Q1040 104 1066 112 Q1090 120 1112 112 Q1140 102 1166 108 Q1186 114 1200 124 V166 Z" fill="#c4c98e" stroke="#3d2a14" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M802 162 Q900 150 1000 156 Q1100 160 1200 152 V166 H800Z" fill="#a9b077" opacity=".7"/>
+      <path d="M962 124l-2 7M967 127l-2 7M972 130l-2 6M1072 118l-2 7M1077 121l-2 7M1082 124l-2 6" stroke="#8a8f5a" stroke-width="1.2" stroke-linecap="round"/>
+      <text class="lbl" x="1000" y="147">רכס פורייה</text>
     </g>
-    <g id="gazelles"><title>צבאים בשדות</title>
-      <g fill="#c08a4e" stroke="#5a3b1e" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M420 668 q0 -10 12 -10 h14 l6 -10 q2 -4 6 -1 l-2 8 -4 4 v10 M424 668 v12 M446 668 v12 M430 668 v12 M440 668 v12"/>
-        <path d="M454 646 l-3 -8 M457 646 l2 -8" fill="none"/>
-        <path d="M480 676 q0 -8 10 -8 h11 l5 -8 q2 -3 5 -1 l-2 7 -3 3 v8 M483 676 v10 M500 676 v10"/>
-      </g>
-      <text class="lbl tiny-c" x="352" y="676">צבאים בשדות</text>
+    <g id="gazelles"><title>לפעמים צבאים בשדות</title>
+      <use href="#gazelle" transform="translate(468 652) scale(.7)" opacity=".85"/>
+      <use href="#gazelle" x="436" y="666"/>
+      <use href="#gazelleG" transform="translate(500 676) scale(-.92 .92)"/>
+      <text class="lbl tiny-c" x="356" y="680">לפעמים צבאים בשדות</text>
     </g>
-    <use href="#palm" x="720" y="640"/><use href="#palm" x="760" y="670"/><use href="#palm" x="880" y="690"/><use href="#bush" x="560" y="640"/><use href="#bush" x="300" y="620"/><use href="#bush" x="960" y="676"/>
-
+    <use href="#palm2" x="718" y="642"/><use href="#palm" transform="translate(888 690) scale(-.9 .9)"/><use href="#tree" transform="translate(772 676) scale(-.8 .8)"/><use href="#bush" x="560" y="640"/><use href="#bush" transform="translate(300 622) scale(-1 1)"/><use href="#bush" transform="translate(964 676) scale(.85)"/><use href="#bush" transform="translate(782 690) scale(.7)"/>
+    <g fill="none" stroke="#9aa66a" stroke-width="1.2" stroke-linecap="round"><path d="M600 664q-1 -4 -3 -6M602 664q0 -5 1 -7M640 690q-1 -3 -2 -5M642 690q.4 -4 1.6 -6M1010 640q-1 -4 -3 -5M1012 640q0 -4 1 -6M250 660q-1 -3 -3 -5M252 660q.4 -4 1.4 -6"/></g>
     <!-- the compound's garden ground with a hedge border -->
     <path d="M36 172 C 300 164 900 172 1200 178 L1200 596 C 1180 612 1160 628 1140 644 C 800 622 400 600 34 584 Z" fill="url(#grass)"/>
-    <path d="M34 584 L36 172 C 300 164 900 172 1200 178 M1200 596 C 1180 612 1160 628 1140 644 C 800 622 400 600 34 584" fill="none" stroke="#557f3c" stroke-width="11" stroke-linecap="round" stroke-dasharray="0 15"/>
+    <!-- the hedge: a wavering band of overlapping bush lobes in two greens, not a dotted line -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <use href="#hedgeLine" stroke="#3f6a2e" stroke-width="9"/>
+      <use href="#hedgeLine" stroke="#4f7a36" stroke-width="13" stroke-dasharray="0 11"/>
+      <use href="#hedgeLine" stroke="#6f9a4a" stroke-width="9" stroke-dasharray="0 14" stroke-dashoffset="5" transform="translate(-.6 -1.4)"/>
+      <use href="#hedgeLine" stroke="#8fb862" stroke-width="3.4" stroke-dasharray="0 19" stroke-dashoffset="9" transform="translate(-1.4 -2.6)"/>
+    </g>
 
     <!-- road 767 -->
     <a href="#location" class="spot" aria-label="כביש 767 לכנרת – איך מגיעים">
     <path d="M1270 562 L1040 756" stroke="#7d786e" stroke-width="40" fill="none"/>
     <path d="M1270 562 L1040 756" stroke="#f4efe2" stroke-width="2.4" fill="none" stroke-dasharray="14 12"/>
-    <text class="lbl small road-lbl" transform="translate(1148 665) rotate(-40)" y="-4">כביש 767</text>
-    <text class="lbl small road-lbl" transform="translate(1148 665) rotate(-40)" y="12">→ לכנרת</text>
+    <!-- a kraft tag tied beside the road, so the number reads clearly -->
+    <g transform="translate(1166 626) rotate(-40)">
+      <path d="M-34 -15h62l8 15 -8 15h-62q-3 0 -3 -3v-24q0 -3 3 -3z" fill="#e2c48e" stroke="#3d2a14" stroke-width="1.3" stroke-linejoin="round"/>
+      <circle cx="28" cy="0" r="2" fill="#7d786e" stroke="#3d2a14" stroke-width=".8"/>
+      <text class="road-lbl" x="-4" y="-2" style="font-family:Rubik,sans-serif;font-weight:700;font-size:12px">כביש 767</text>
+      <text class="road-lbl" x="-4" y="11">לכנרת ←</text>
+    </g>
     </a>
 
     <!-- access road + parking: both lead to the directions -->
@@ -626,8 +681,8 @@
     </a>
     <a href="#location" class="spot" aria-label="החניה – איך מגיעים">
       <path d="M598 312 q4 -22 30 -22 h62 q16 0 14 22 l-4 30 q-2 12 -18 12 h-66 q-20 0 -20 -16z" fill="url(#gravel)" stroke="#9a8660" stroke-width="1.6"/>
-      <use href="#car" x="628" y="312"/><use href="#car" x="668" y="330" transform="rotate(8 668 330)"/>
-      <g transform="translate(712 300)"><path d="M0 18 v-22" stroke="#5a3b1e" stroke-width="2"/><rect x="-9" y="-14" width="18" height="16" rx="3" fill="#2f6fae" stroke="#1f3d5c" stroke-width="1.2"/><text x="0" y="-1.5" style="font:700 13px Arial,sans-serif;fill:#fff;stroke:none;direction:ltr;text-anchor:middle">P</text></g>
+      <use href="#car" x="628" y="312" fill="#c0503a"/><use href="#car" x="668" y="330" transform="rotate(8 668 330)" fill="#6f8aa6"/>
+      <g transform="translate(712 300)"><path d="M0 18v-17" stroke="#3d2a14" stroke-width="2" stroke-linecap="round"/><path d="M-8.6 -13.6q8.6 -1.6 17.2 0l-.6 15q-8 1 -16 0z" fill="#d9ab6a" stroke="#3d2a14" stroke-width="1.3" stroke-linejoin="round"/><text x="0" y="-1.6" transform="rotate(4)" style="font:700 13px Rubik,sans-serif;fill:#2f5f8a;stroke:none;direction:ltr;text-anchor:middle">P</text></g>
       <text class="lbl small" x="650" y="376">חניה</text>
     </a>
 
@@ -641,21 +696,25 @@
     </g>
 
     <!-- orchard fill (behind everything) -->
-    <g class="spot" data-photo="27" tabindex="0" role="button" aria-label="הבוסתן ועצי הפרי – פתיחת תמונה">
-      <use href="#citrus" x="58" y="298"/><use href="#treeD" x="72" y="488"/><use href="#citrus" x="98" y="512"/>
-      <use href="#treeD" x="226" y="342"/><use href="#olive" x="318" y="342"/><use href="#citrus" x="420" y="452"/>
-      <use href="#olive" x="452" y="430"/><use href="#citrus" x="412" y="300"/><use href="#olive" x="556" y="330"/>
-      <use href="#olive" x="660" y="420"/><use href="#olive" x="700" y="470"/><use href="#citrus" x="648" y="480"/><use href="#treeD" x="728" y="410"/>
-      <use href="#palm" x="680" y="530"/><use href="#palm" x="736" y="540"/><use href="#palm" x="618" y="404"/><use href="#olive" x="1150" y="440"/><use href="#treeD" x="1168" y="490"/>
-      <use href="#palm" x="1150" y="250"/><use href="#bush" x="784" y="230"/><use href="#bush" x="850" y="400"/>
+    <!-- the orchard is spread over the whole compound: a hovered tree glows on its own (style.css .orchard), any tree opens the blossom photo -->
+    <g class="spot orchard" data-photo="27" tabindex="0" role="button" aria-label="הבוסתן ועצי הפרי – פתיחת תמונה"><title>עצי הבוסתן: לחצו לתמונה</title>
+      <use href="#citrus" transform="translate(58 298) rotate(-8)"/><use href="#treeD" transform="translate(72 488) scale(-1.05 1.05)"/><use href="#citrus" transform="translate(100 514) scale(-.9 .9)"/>
+      <use href="#treeD" transform="translate(226 342) scale(.95)"/><use href="#pomTree" x="398" y="480"/>
+      <use href="#olive" x="452" y="430"/><use href="#citrus" transform="translate(412 300) scale(-.9 .9)"/><use href="#olive" transform="translate(556 330) scale(-1 1)"/>
+      <use href="#olive" transform="translate(660 420) scale(1.1)"/><use href="#figTree" transform="translate(702 472)"/><use href="#citrus" transform="translate(648 482) scale(.85)"/><use href="#tree" transform="translate(728 410) scale(-1.08 1.08)"/>
+      <use href="#palm3" x="680" y="530"/><use href="#palm2" transform="translate(738 540) scale(-.9 .9)"/><use href="#palm" transform="translate(618 404) scale(.92)"/><use href="#olive" transform="translate(1150 440) scale(-.9 .9)"/><use href="#treeD" transform="translate(1168 490) scale(-1 1)"/>
+      <use href="#palm2" x="1150" y="250"/><use href="#bush" transform="translate(784 230) scale(-1 1)"/><use href="#bush" transform="translate(850 400) scale(-.9 .9)"/>
+      <use href="#pomTree" transform="translate(84 532) scale(-.8 .8)"/><use href="#figTree" transform="translate(688 446) scale(-.75 .75)"/>
     </g>
 
     <!-- the rock garden: the high corner behind the fish pond, rising toward the owners' house -->
     <g class="rockery"><title>המסלעה: משטח סלעי מוגבה מאחורי אגם הדגים</title>
       <!-- a raised rocky shelf; the shadow on its low side gives it height -->
       <path d="M38 334 Q70 322 102 330 Q122 340 120 368 Q122 396 106 414 Q72 422 38 416 Z" fill="#3d2a14" opacity=".16" transform="translate(4 6)"/>
-      <path d="M38 334 Q70 322 102 330 Q122 340 120 368 Q122 396 106 414 Q72 422 38 416 Z" fill="#d9ceb2" stroke="#8f8466" stroke-width="1.4"/>
-      <path d="M56 356 q10 4 20 0 M60 392 q12 -4 22 2" stroke="#bfb393" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <path d="M38 334 Q70 322 102 330 Q122 340 120 368 Q122 396 106 414 Q72 422 38 416 Z" fill="#d8c9a4" stroke="#3d2a14" stroke-width="1.4"/>
+      <path d="M56 356 q10 4 20 0 M60 392 q12 -4 22 2" stroke="#bba67a" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+      <g fill="#b3a07a"><circle cx="50" cy="346" r="1.4"/><circle cx="88" cy="352" r="1.1"/><circle cx="94" cy="380" r="1.5"/><circle cx="52" cy="398" r="1.2"/><circle cx="84" cy="402" r="1"/><circle cx="46" cy="372" r="1"/></g>
+      <path d="M80 368q-1 -3 -2.6 -4.6M81.6 368q0 -3.6 1 -5M90 394q-.6 -3 -2 -4M91.6 394q.4 -3 1.6 -4.4M48 386q-.6 -2.6 -2 -3.6M49.4 386q.2 -3 1.2 -4" stroke="#7f9a50" stroke-width="1.2" fill="none" stroke-linecap="round"/>
       <use href="#bush" x="66" y="374"/>
       <!-- big boulders ringing the shelf's edge, around the back of the pond -->
       <use href="#boulder" transform="translate(62 330) scale(1.05)"/>
@@ -669,47 +728,50 @@
     <!-- ===== water: upper pond, stream, duck lake ===== -->
     <!-- the stream comes first: both ponds are drawn over its ends, each with a mouth patch -->
     <g class="spot" data-photo="1" tabindex="0" role="button" aria-label="הנחל – פתיחת תמונה">
-      <path id="stream" d="M188 394 C 212 412 236 406 257 400 S 300 380 330 388 S 382 394 400 378 C 406 372 410 368 416 366" fill="none" stroke="#5aa3b8" stroke-width="15" stroke-linecap="round"/>
-      <path class="flow" d="M188 394 C 212 412 236 406 257 400 S 300 380 330 388 S 382 394 400 378 C 406 372 410 368 416 366" fill="none" stroke="#d6f0f4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 12"/>
-      <use href="#reeds" x="300" y="398"/><use href="#reeds" x="222" y="414"/>
+      <!-- a real stream: two wavering banks, wider in the pools and narrow under the bridges, a few ripples, stones and reeds -->
+      <path id="stream" d="M174 387.9q-2.6 6.2-.1 7.2q2.6 1.1 5 2.1q2.5 1.1 4.7 2.2q2.2 1.1 4.3 2.7q2.1 1.7 4.7 3.4q2.6 1.7 5.4 3.1q2.7 1.5 5.7 2.5q3 1 6.1 1.5q3.1.6 6.2 1q3.1.4 6.2.6q3.1.3 6.1.1q3.1-.1 6-.8q3-.7 5.8-1.7q2.8-1 5.5-2.1q2.7-1 5.4-1.9q2.6-.9 5.2-2.1q2.7-1.1 5.4-1.8q2.8-.7 5.4-1.5q2.7-.9 5.4-1.5q2.7-.6 5.5-1q2.8-.4 5.5-.7q2.6-.3 5.2-.8q2.5-.5 5-1.2q2.4-.7 4.8-1.3q2.4-.6 4.8-.9q2.5-.4 4.9-.5q2.4-.1 4.8-.1q2.4-.1 4.8-.1q2.5 0 4.9.1q2.5.1 5.1.6q2.6.5 5.4 1q2.8.4 5.7.7q2.9.3 5.8.4q2.9.2 5.7.5q2.9.3 5.9.4q2.9 0 5.8-.1q3-.2 6-.1q3 .1 6.1.2q3.1 0 6.2-.6q3.1-.5 6.1-1.4q3.1-1 5.8-2.5q2.8-1.5 5.3-3.4q2.6-1.9 5.1-3.8q2.5-1.9 4.6-3.8q2.1-1.9 4-3.5q1.9-1.6 3.9-2.9q1.9-1.2 4.2-2.2q2.3-1.1-2.3-8.9q-4.7-7.9-7.2-6.2q-2.5 1.6-5 3.6q-2.4 2-4.6 4.1q-2.2 2.1-4 4q-1.8 1.8-3.7 3.4q-1.8 1.5-3.8 2.7q-2 1.2-4.1 2.4q-2 1.1-4.1 2.3q-2.1 1.1-4.3 2.1q-2.2.9-4.6 1.8q-2.3.9-4.8 1.5q-2.5.6-5 .4q-2.6-.2-5.1-.8q-2.5-.5-5.1-.9q-2.5-.5-5-1.1q-2.6-.7-5-1.5q-2.5-.8-5.1-1.6q-2.5-.8-5.3-1.4q-2.8-.6-5.8-1q-3.1-.5-6.1-.8q-3.1-.4-6.1-.8q-3.1-.4-6.2-.8q-3.2-.3-6.3-.1q-3.1.1-6.1.8q-2.9.8-5.7 2q-2.8 1.3-5.4 2.6q-2.6 1.4-5.2 2.8q-2.5 1.4-4.9 2.8q-2.5 1.4-5 2.6q-2.4 1.2-4.9 2.3q-2.5 1-4.9 2.1q-2.5 1.2-5.2 1.6q-2.6.4-5.3.9q-2.6.5-5.3.7q-2.6.2-5.3.2q-2.6 0-5.1-.3q-2.6-.3-5-.7q-2.5-.4-4.8-.5q-2.4-.2-4.7 0q-2.4.2-4.8.4q-2.4.2-4.9-.1q-2.4-.2-4.5-1.3q-2.2-1.1-4.1-2.7q-1.9-1.6-4.1-3.3q-2.3-1.7-5.2-2.9q-2.9-1.2-5.7-1.9q-2.7-.8-5.3-1.7q-2.6-.9-5.3 5.2z" fill="#5aa3b8" stroke="#2c6575" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M187 398.2q4.4 3.3 6.8 5q2.5 1.7 5.2 3q2.6 1.4 5.5 2.4q2.9.9 5.8 1.5q3 .6 6 .9q3 .4 5.9.6q3 .3 6 .1q2.9-.1 5.8-.8q2.9-.7 5.6-1.7q2.7-1 5.4-2q2.7-1 5.3-1.9q2.7-.9 5.2-2.1q2.6-1.1 5.3-1.8q2.7-.6 5.4-1.5q2.6-.8 5.3-1.5q2.8-.6 5.5-.9q2.8-.4 5.5-.7q2.7-.4 5.3-.9q2.6-.5 5.1-1.2q2.5-.7 5-1.3q2.5-.7 5-1q2.5-.3 5-.5q2.5-.1 5-.1q2.5 0 5.1-.1q2.5 0 5.1.1q2.6.2 5.2.7q2.6.5 5.4.9q2.8.5 5.6.7q2.8.3 5.7.5q2.8.1 5.6.4q2.8.3 5.7.4q2.8 0 5.7-.1q2.8-.2 5.7-.1q2.9.2 5.9.2q3 .1 6-.4q2.9-.6 5.9-1.4q2.9-.9 5.5-2.4q2.7-1.5 5.1-3.3q2.4-1.8 4.8-3.6q2.4-1.8 4.6-3.7l2.1-1.9" fill="none" stroke="#7fc0d0" stroke-width="2" stroke-linecap="round"/>
+      <path class="flow" d="M210.2 407.7Q214 406.1 217.1 408.8M232.2 402.8Q235.3 400.1 239.1 401.7M281 394.7Q283.6 391.5 287.6 392.5M306.7 383.8Q310.2 381.5 313.7 383.6M333.5 391.2Q337.4 389.8 340.3 392.7M382.1 387.5Q384.4 384 388.5 384.6" fill="none" stroke="#e8f6f8" stroke-width="1.2" stroke-linecap="round" stroke-dasharray="6 12"/>
+      <use href="#rock" transform="translate(214 419) scale(.38)"/><use href="#rock" transform="translate(290 377) scale(.34) rotate(30)"/><use href="#rock" transform="translate(322 400) scale(.36)"/><use href="#rock" transform="translate(388 399) scale(.32) rotate(-20)"/><use href="#rock" transform="translate(240 397) scale(.3)"/>
+      <use href="#reeds" x="300" y="402"/><use href="#reeds" x="222" y="420"/><use href="#reeds" transform="translate(338 380) scale(-.8 .8)"/><use href="#reeds" transform="translate(196 388) scale(.7)"/>
       <text class="lbl water" x="326" y="420">הנחל</text>
     </g>
     <g class="spot" data-photo="13" tabindex="0" role="button" aria-label="בריכת הדגים והצבים – פתיחת תמונה">
       <path d="M120 392 q4 -26 34 -28 q32 0 36 24 q2 26 -32 30 q-40 2 -38 -26z" fill="#5aa3b8" stroke="#2c6575" stroke-width="2"/>
-      <path d="M174 388 L188 394 Q194 398 200 402" fill="none" stroke="#5aa3b8" stroke-width="15" stroke-linecap="round"/>
-      <path class="flow" d="M174 388 L188 394 Q194 398 200 402" fill="none" stroke="#d6f0f4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 12"/>
+      <path d="M174 387.9Q171.9 392.9 174.4 393.9Q177 395 179.5 396Q181.9 397.1 184.2 398.2Q186.4 399.3 188.5 401Q190.7 402.6 193.2 404.3Q195.7 406 198.3 400.6Q200.9 395.2 199 393.6Q197 392.1 194.8 390.3Q192.5 388.6 189.7 387.5Q186.9 386.3 184.1 385.6Q181.4 384.8 178.8 383.9Q176.2 383 174 387.9Z" fill="#5aa3b8"/>
       <path d="M134 384 q8 -6 16 0 M160 404 q8 -6 16 0" stroke="#c9eaf0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
       <use href="#rock" x="146" y="420"/><use href="#reeds" x="116" y="404"/><use href="#reeds" x="182" y="372"/>
       <g data-find="fish"><g class="swim mini"><use href="#fish" transform="translate(133 395) scale(.85)"/></g><g class="swim s2 mini"><use href="#fish" transform="translate(156 406) scale(-.85 .85)"/></g></g>
-      <g data-find="turtle"><ellipse cx="156" cy="392" rx="13" ry="7" fill="#9a9384" stroke="#5a5244" stroke-width="1.2"/><g transform="translate(156 386) scale(1.25)"><ellipse rx="8" ry="6" fill="#f6f3ec" stroke="#6b6458" stroke-width="1.2"/><circle cx="9" cy="0" r="2.6" fill="#f6f3ec" stroke="#6b6458" stroke-width="1"/><path d="M-3 -2.2 l3 -1.8 3 1.8 v3.4 l-3 1.8 -3 -1.8z M-3 -2.2 l-3 -2 M3 -2.2 l3 -2 M-3 1.2 l-3 2 M3 1.2 l3 2 M0 -4 v-1.6 M0 3 v1.6" fill="none" stroke="#c9c2b4" stroke-width=".9"/></g></g>
+      <g data-find="turtle"><path d="M166 395.6q-2.6 2.3-7.5 3q-5 .6-9.4-.8q-4.3-1.5-4.8-4.3q-.5-2.7 1.8-5.1q2.4-2.4 7.3-2.7q5-.3 9 1.1q4.1 1.4 5.1 3.9q1 2.6-1.5 4.9z" fill="#9a9384" stroke="#5a5244" stroke-width="1.2"/><g transform="translate(156 386) scale(1.25)"><path d="M7.6 -.1q.2 2.4-2.1 3.8q-2.4 1.4-5.3 1.4q-2.9 .1-5.4-1.2q-2.5-1.3-2.5-3.7q0-2.5 2.3-3.9q2.3-1.4 5.3-1.8q3-.3 5.3 1.3q2.2 1.7 2.4 4.1z" fill="#f6f3ec" stroke="#6b6458" stroke-width="1.2"/><circle cx="9" cy="0" r="2.6" fill="#f6f3ec" stroke="#6b6458" stroke-width="1"/><path d="M-3 -2.2 l3 -1.8 3 1.8 v3.4 l-3 1.8 -3 -1.8z M-3 -2.2 l-3 -2 M3 -2.2 l3 -2 M-3 1.2 l-3 2 M3 1.2 l3 2 M0 -4 v-1.6 M0 3 v1.6" fill="none" stroke="#c9c2b4" stroke-width=".9"/></g></g>
       <g data-find="turtle"><use href="#turtle" x="132" y="414"/></g>
       <text class="lbl small" x="92" y="442">בריכת הדגים</text>
       <text class="lbl small" x="92" y="462">והצבים</text>
     </g>
     <g class="spot" data-photo="9" tabindex="0" role="button" aria-label="גשר העץ – פתיחת תמונה">
-      <g transform="translate(257 400) rotate(-8)"><rect x="-10" y="-22" width="20" height="44" fill="url(#planks)" stroke="#5a3b1e" stroke-width="1.8"/><path d="M-11 -22 v44 M11 -22 v44" stroke="#7a4a1e" stroke-width="3"/></g>
+      <g transform="translate(257 400) rotate(-8)"><path d="M-10 -21.2q.2-.6 .8-.7q.6 0 9.2-.1q8.6-.1 9.3-.1q.8 0 .7 .8q-.1 .7-.2 11q-.1 10.3 0 20.6q.1 10.3 .2 11q.1 .8-.7 .7q-.7-.1-9.3 0q-8.6 .1-9.4 .1q-.7 0-.8-.7q0-.8 .3-11.1q.3-10.3 0-20.6q-.2-10.3-.1-10.9z" fill="url(#planks)" stroke="#3d2a14" stroke-width="1.6"/><path d="M-11 -22 v44 M11 -22 v44" stroke="#7a4a1e" stroke-width="3"/><g fill="#4a2a10"><rect x="-12.8" y="-17.8" width="3.6" height="3.6" rx=".6"/><rect x="-12.8" y="-6.8" width="3.6" height="3.6" rx=".6"/><rect x="-12.8" y="4.2" width="3.6" height="3.6" rx=".6"/><rect x="-12.8" y="14.2" width="3.6" height="3.6" rx=".6"/><rect x="9.2" y="-17.8" width="3.6" height="3.6" rx=".6"/><rect x="9.2" y="-6.8" width="3.6" height="3.6" rx=".6"/><rect x="9.2" y="4.2" width="3.6" height="3.6" rx=".6"/><rect x="9.2" y="14.2" width="3.6" height="3.6" rx=".6"/></g><g fill="#c99a5c" stroke="#3d2a14" stroke-width="1.1"><rect x="-13" y="-25" width="26" height="4.2" rx="1"/><rect x="-13" y="20.8" width="26" height="4.2" rx="1"/></g></g>
     </g>
     <g class="spot" data-photo="3" tabindex="0" role="button" aria-label="גשר העץ השני – פתיחת תמונה">
-      <g transform="translate(365 386) rotate(4)"><rect x="-10" y="-22" width="20" height="44" fill="url(#planks)" stroke="#5a3b1e" stroke-width="1.8"/><path d="M-11 -22 v44 M11 -22 v44" stroke="#9a3a22" stroke-width="3"/></g>
+      <!-- bridge 2: plain wood like bridge 1, a little redder (owner, 11.12) --><g transform="translate(365 386) rotate(4)"><path d="M-9.8 -21.2q0-.6 .6-.6q.6-.1 9.2-.3q8.6-.2 9.1 .1q.6 .3 .7 .9q0 .5 .1 10.8q0 10.3 .2 20.6q.1 10.3 0 11q-.1 .7-.8 .7q-.7 0-9.3 .1q-8.6 0-9.2-.2q-.6-.1-.7-.7q-.2-.6 .1-10.9q.2-10.3 0-20.6q-.1-10.3 0-10.9z" fill="url(#planks)" stroke="#3d2a14" stroke-width="1.6"/><path d="M-11 -22 v44 M11 -22 v44" stroke="#8e4a2c" stroke-width="3"/><g fill="#5a2a16"><rect x="-12.8" y="-17.8" width="3.6" height="3.6" rx=".6"/><rect x="-12.8" y="-6.8" width="3.6" height="3.6" rx=".6"/><rect x="-12.8" y="4.2" width="3.6" height="3.6" rx=".6"/><rect x="-12.8" y="14.2" width="3.6" height="3.6" rx=".6"/><rect x="9.2" y="-17.8" width="3.6" height="3.6" rx=".6"/><rect x="9.2" y="-6.8" width="3.6" height="3.6" rx=".6"/><rect x="9.2" y="4.2" width="3.6" height="3.6" rx=".6"/><rect x="9.2" y="14.2" width="3.6" height="3.6" rx=".6"/></g><g fill="#c99a5c" stroke="#3d2a14" stroke-width="1.1"><rect x="-13" y="-25" width="26" height="4.2" rx="1"/><rect x="-13" y="20.8" width="26" height="4.2" rx="1"/></g></g>
     </g>
     <g class="spot" data-photo="20" tabindex="0" role="button" aria-label="אגם הברווזים – פתיחת תמונה">
       <path d="M392 360 q2 -32 38 -32 q38 2 40 30 q0 32 -40 34 q-40 0 -38 -32z" fill="#5aa3b8" stroke="#2c6575" stroke-width="2"/>
       <!-- the stream's mouth, drawn over the lake's outline so the water runs straight in -->
-      <path d="M384 389 Q394 386 400 378 C 406 372 410 368 418 364" fill="none" stroke="#5aa3b8" stroke-width="15" stroke-linecap="round"/>
-      <path class="flow" d="M384 389 Q394 386 400 378 C 406 372 410 368 418 364" fill="none" stroke="#d6f0f4" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6 12"/>
+      <path d="M386 387.6q2.9 6.2 5.6 4.7q2.8-1.5 5.2-3.3q2.5-1.8 5-3.7q2.4-1.9 4.5-3.8q2.2-1.9 4.1-3.5q1.9-1.6 3.9-2.9q2-1.3 4.3-2.3q2.4-1.1-1.6-7.8q-4-6.8-6.5-5.1q-2.5 1.6-4.9 3.5q-2.4 2-4.5 4.1q-2.2 2-4 3.9q-1.9 1.9-3.7 3.5q-1.9 1.5-4 2.8q-2.1 1.2-4.2 2.4q-2.1 1.2.8 7.5z" fill="#5aa3b8"/>
       <path d="M408 352 q8 -6 16 0 M436 376 q8 -6 16 0" stroke="#c9eaf0" stroke-width="1.6" fill="none" stroke-linecap="round"/>
       <use href="#rock" x="466" y="344"/><use href="#reeds" x="460" y="384"/><use href="#reeds" x="400" y="338"/>
       <g data-find="ducks"><g class="bob"><use href="#duck" x="418" y="362"/></g><g class="bob b2"><use href="#duck" x="446" y="352"/></g></g>
-      <text class="lbl small" x="425" y="410">אגם הברווזים</text>
+      <text class="lbl small" x="434" y="411">אגם הברווזים</text>
     </g>
 
     <!-- ===== synagogue + dining room ===== -->
     <a href="#shabbat" class="spot" aria-label="בית הכנסת וחדר האוכל – לפרטים על שבת במתחם">
-      <rect x="78" y="190" width="86" height="60" rx="3" fill="#d6d0c2" stroke="#3d2a14" stroke-width="2.2"/>
-      <path d="M78 220 h86" stroke="#a9a192" stroke-width="2"/>
-      <rect x="78" y="250" width="86" height="12" fill="#efe2c4" stroke="#3d2a14" stroke-width="2"/>
+      <!-- a flat stone roof with a low parapet; the star sits clear of every line -->
+      <path d="M78.2 191.8q.3-1.3 1.6-1.5q1.2-.3 11.2 .1q10 .4 20-.2q10-.7 20-.2q10 .4 20 .3q10 0 11 .3q1 .4 1.6 1.4q.5 1 .4 14.5q-.2 13.5 0 27q.2 13.5-.3 14.5q-.6 1.1-1.7 1.4q-1 .3-11 .1q-10-.3-20 0q-10 .3-20 .4q-10 0-20 .1q-10 0-11.1-.4q-1.2-.3-1.6-1.5q-.4-1.1-.7-14.6q-.4-13.5-.1-27q.3-13.5 .7-14.7z" fill="#dcd3bf" stroke="#3d2a14" stroke-width="2.2"/>
+      <path d="M83.5 196.3q.2-.6 .8-.8q.6-.2 12.6 .3q12.1 .5 24.1 .5q12 .1 24.1-.5q12-.5 12.8-.5q.7 .1 .7 .8q0 .8 .1 12.3q.1 11.6-.2 23.2q-.2 11.5 0 12.3q.2 .8-.6 .7q-.8-.1-12.8-.2q-12.1-.2-24.1-.2q-12 0-24.1 .1q-12 0-12.6 0q-.6 0-.8-.6q-.3-.6-.4-12.1q-.2-11.6 0-23.2q.2-11.5 .4-12.1z" fill="#e6dfcd" stroke="#b9ae96" stroke-width="1.2"/>
+      <path d="M92 232q6 -2 12 1M138 228q5 2 10 0M98 210q4 -2 8 0" stroke="#cfc5ae" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+      <path d="M77.9 250.7q0-.8 .8-.7q.7 0 11.1 .2q10.4 .2 20.8-.1q10.4-.2 20.8-.5q10.4-.2 20.8 .2q10.4 .4 11 .5q.5 0 .6 .5q.1 .6 .2 5.2q0 4.6-.1 5.2q-.1 .6-.7 .7q-.6 .1-11-.1q-10.4-.3-20.8 0q-10.4 .3-20.8 .2q-10.4-.1-20.8-.2q-10.4-.1-11.1 0q-.6 .1-.5-.5q.1-.7-.1-5.3q-.2-4.6-.2-5.3z" fill="#efe2c4" stroke="#3d2a14" stroke-width="2"/>
       <path d="M88 262 v-6 q4 -5 8 0 v6 M102 262 v-6 q4 -5 8 0 v6 M138 262 v-6 q4 -5 8 0 v6 M152 262 v-6 q4 -5 8 0 v6" fill="#7fb0d6" stroke="#3d2a14" stroke-width="1"/>
-      <path d="M121 206 l7 12 h-14z M121 222 l7 -12 h-14z" fill="none" stroke="#2f5f8a" stroke-width="2"/>
+      <path d="M121 205 l7 12 h-14z M121 221 l7 -12 h-14z" fill="none" stroke="#2f5f8a" stroke-width="2" stroke-linejoin="round"/>
       <path d="M114 262 v-10 q7 -7 14 0 v10z" fill="#7a4e24" stroke="#3d2a14" stroke-width="1.2"/>
       <rect x="164" y="214" width="6" height="14" fill="#7a4e24" stroke="#3d2a14" stroke-width="1.2"/>
       <text class="lbl small" x="121" y="282">בית הכנסת</text>
@@ -729,52 +791,61 @@
 
     <!-- ===== cabin Zayit ===== -->
     <g class="spot cabin" data-cabin="zayit" tabindex="0" role="button" aria-label="בקתת זית – פרטים">
-      <rect x="198" y="212" width="30" height="40" rx="2" fill="url(#planks)" stroke="#5a3b1e" stroke-width="1.4"/><use href="#chair" x="207" y="224"/><use href="#chair" x="216" y="241"/>
-      <rect x="226" y="208" width="64" height="46" rx="3" fill="#bd6a40" stroke="#3d2a14" stroke-width="2.2"/>
-      <path d="M226 231 h64" stroke="#8a4424" stroke-width="2"/>
-      <rect x="226" y="254" width="64" height="10" fill="#e0b070" stroke="#3d2a14" stroke-width="2"/>
-      <rect x="236" y="256" width="9" height="6" fill="#2f4f7a"/><rect x="270" y="256" width="9" height="6" fill="#2f4f7a"/>
+      <!-- every cabin: its roof seen from above, its front wall below it, and a small name board hung on that wall -->
+      <path d="M198 212.7q0-.7 .7-.6q.7 0 14.3 0q13.6 0 14.3 0q.7-.1 .6 .6q-.1 .7 0 10q0 9.3 .2 18.6q.2 9.3 0 9.9q-.2 .7-.9 .8q-.6 .2-14.2 .1q-13.6-.1-14.2-.2q-.5-.2-.5-.7q0-.6 .1-9.9q.1-9.3-.2-18.6q-.3-9.3-.2-10z" fill="url(#planks)" stroke="#3d2a14" stroke-width="1.4"/><use href="#chair" x="207" y="224"/><use href="#chair" x="216" y="241"/><use href="#chair" x="207" y="236"/>
+      <path d="M226.5 210q.5-1 1.5-1.6q1-.6 10.7-.2q9.6 .4 19.3-.2q9.7-.5 19.3-.3q9.7 .1 10.8 .7q1 .5 1.6 1.5q.5 1.1 .3 11.1q-.1 10-.1 20q0 10-.2 11.2q-.2 1.3-1.5 1.4q-1.2 .1-10.9 .2q-9.6 .1-19.3 .3q-9.7 .2-19.3 .1q-9.7-.1-10.9-.5q-1.1-.4-1.6-1.5q-.5-1.2-.5-11.2q0-10 .1-20q.1-10 .7-11z" fill="#c4704a" stroke="#3d2a14" stroke-width="2.2"/>
+      <path d="M227.2 231h61.6v20.4q0 1.4 -1.4 1.4h-58.8q-1.4 0 -1.4 -1.4z" fill="#a95a36"/>
+      <path d="M230 214.5q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0M232 221.5q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0" stroke="#9a4a2a" stroke-width="1.1" fill="none"/><path d="M230 237.5q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0M232 244.5q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0q3.6 3 7.2 0" stroke="#7e3a20" stroke-width="1.1" fill="none"/>
+      <path d="M227.5 231h61" stroke="#6e3018" stroke-width="2.2"/>
+      <path d="M226 254.8q.2-.6 .8-.7q.6-.2 10.8 .2q10.2 .4 20.4-.1q10.2-.6 20.4-.3q10.2 .2 10.9 .2q.7-.1 .7 .6q0 .7 0 6.3q0 5.6 .1 6.4q.2 .9-.7 .7q-.8-.2-11 0q-10.2 .2-20.4 .1q-10.2 0-20.4-.1q-10.2 0-10.8-.1q-.7-.1-.7-.8q0-.6-.2-6.2q-.2-5.6 .1-6.2z" fill="#e0b070" stroke="#3d2a14" stroke-width="2"/>
+      <path d="M229 258.6h58M229 263.2h58" stroke="#c4914c" stroke-width="1"/>
+      <rect x="230" y="257.5" width="7" height="7" fill="#2f4f7a" stroke="#3d2a14" stroke-width=".8"/><rect x="279" y="257.5" width="7" height="7" fill="#2f4f7a" stroke="#3d2a14" stroke-width=".8"/>
       <rect x="221" y="224" width="6" height="14" fill="#7a4e24" stroke="#3d2a14" stroke-width="1.2"/>
-      <rect x="238" y="221" width="40" height="20" rx="5" class="sign"/><text class="lbl sign-t" x="261" y="237">זית</text>
+      <g transform="rotate(-2 258 260)"><path d="M240.1 252.8q.1-.6 .7-.6q.6 .1 8.9 .2q8.3 .2 16.6-.1q8.3-.3 9-.3q.8-.1 .6 .7q-.1 .7 .1 7.8q.3 7.1 0 7.7q-.3 .5-.8 .6q-.6 0-8.9-.3q-8.3-.2-16.6 .1q-8.3 .4-9 .4q-.7 0-.8-.7q-.1-.7 0-7.8q0-7.1 .2-7.7z" class="sign"/><text class="lbl sign-t" x="258" y="265.4">זית</text></g>
     </g>
 
     <!-- finches -->
-    <g data-find="parrots" data-poke="hop"><title>כלוב התוכים: בית עץ עם רשת וגג מתכת ירוק בצורת עלי דקל</title><g class="aviary" transform="translate(-7 -3)"><ellipse cx="286" cy="315" rx="21" ry="3" fill="#3d2a14" opacity=".16"/><rect x="267" y="292" width="36" height="22" fill="#f3efe2" stroke="#3d2a14" stroke-width="1.3"/><rect x="267" y="292" width="36" height="22" fill="url(#net)"/><path d="M267 292 v22 M303 292 v22 M285 292 v22" stroke="#8a5a2a" stroke-width="2.6"/><path d="M265 314 h40" stroke="#6b4423" stroke-width="2.4" stroke-linecap="round"/><path d="M262 293 L285 278 L308 293 q-3.8 3 -7.7 0 q-3.8 3 -7.7 0 q-3.8 3 -7.7 0 q-3.8 3 -7.6 0 q-3.8 3 -7.7 0 q-3.8 3 -7.6 0z" fill="#4f9a5a" stroke="#1f4a2a" stroke-width="1.2" stroke-linejoin="round"/><path d="M285 278 L269.7 293 M285 278 L277.4 293 M285 278 V293 M285 278 L292.7 293 M285 278 L300.3 293" stroke="#2f6a3a" stroke-width=".9"/><path d="M285 279 L272 291 M285 279 L296 290" stroke="#8ccf8a" stroke-width=".8" opacity=".8"/></g><g><use href="#parrot" transform="translate(270 301) scale(.75)"/></g><g><use href="#parrot" transform="translate(280 299) scale(-.75 .75)"/></g><g data-find="quail"><use href="#quail" x="289" y="306"/></g></g>
+    <g data-find="parrots" data-poke="hop"><title>כלוב התוכים: בית עץ עם רשת וגג מתכת ירוק בצורת עלי דקל</title><g class="aviary" transform="translate(-7 -3)"><ellipse cx="286" cy="315" rx="21" ry="3" fill="#3d2a14" opacity=".16"/><path d="M267 292.8q.2-.6 .8-.7q.6-.1 8.9 .2q8.3 .3 16.6-.1q8.3-.4 8.9-.2q.7 .1 .8 .8q.2 .6 0 10.2q-.2 9.6-.1 10.3q.1 .7-.6 .8q-.7 .1-9-.1q-8.3-.2-16.6 0q-8.3 .1-9 .1q-.8 0-.6-.8q.1-.7-.1-10.3q-.3-9.6 0-10.2z" fill="#f3efe2" stroke="#3d2a14" stroke-width="1.3"/><path d="M266.9 292.8q.2-.7 .9-.6q.6 0 8.9-.3q8.3-.3 16.6-.1q8.3 .2 8.9 .3q.6 .1 .8 .7q.1 .6 .1 10.2q0 9.6 0 10.4q0 .7-.7 .5q-.8-.2-9.1-.1q-8.3 .1-16.6 .2q-8.3 0-9 0q-.6-.1-.8-.7q-.1-.7-.1-10.3q0-9.6 .1-10.2z" fill="url(#net)"/><path d="M267 292 v22 M303 292 v22 M285 292 v22" stroke="#8a5a2a" stroke-width="2.6"/><path d="M265 314 h40" stroke="#6b4423" stroke-width="2.4" stroke-linecap="round"/><path d="M262 293 L285 278 L308 293 q-3.8 3 -7.7 0 q-3.8 3 -7.7 0 q-3.8 3 -7.7 0 q-3.8 3 -7.6 0 q-3.8 3 -7.7 0 q-3.8 3 -7.6 0z" fill="#4f9a5a" stroke="#1f4a2a" stroke-width="1.2" stroke-linejoin="round"/><path d="M285 278 L269.7 293 M285 278 L277.4 293 M285 278 V293 M285 278 L292.7 293 M285 278 L300.3 293" stroke="#2f6a3a" stroke-width=".9"/><path d="M285 279 L272 291 M285 279 L296 290" stroke="#8ccf8a" stroke-width=".8" opacity=".8"/></g><g><use href="#parrot" transform="translate(270 301) scale(.75)"/></g><g><use href="#parrot" transform="translate(280 299) scale(-.75 .75)"/></g><g data-find="quail"><use href="#quail" x="289" y="306"/></g></g>
 
     <!-- ===== cabin Gefen ===== -->
     <g class="spot cabin" data-cabin="gefen" tabindex="0" role="button" aria-label="סוויטת גפן – פרטים">
-      <rect x="309" y="212" width="66" height="46" rx="3" fill="#a7a49c" stroke="#3d2a14" stroke-width="2.2"/>
-      <path d="M309 235 h66" stroke="#7d7a72" stroke-width="2"/>
-      <rect x="309" y="258" width="66" height="10" fill="#e0b070" stroke="#3d2a14" stroke-width="2"/>
-      <rect x="317" y="260" width="9" height="6" fill="#2f4f7a"/><rect x="358" y="260" width="9" height="6" fill="#2f4f7a"/><rect x="336" y="259" width="12" height="9" fill="#7a4e24" stroke="#3d2a14" stroke-width="1"/>
+      <!-- a grey corrugated roof sloping one way -->
+      <path d="M309.5 214.1q.7-.9 1.6-1.5q.9-.7 10.9-1q10-.3 20 0q10 .3 20 .4q10 .2 11 .6q1 .4 1.6 1.4q.7 1 .1 11q-.6 10-.1 20q.4 10-.1 10.9q-.6 1-1.6 1.7q-.9 .7-10.9 .4q-10-.3-20-.1q-10 .2-20 .1q-10-.1-11-.6q-1-.4-1.5-1.4q-.5-1-.7-11q-.2-10-.1-20q.2-10 .8-10.9z" fill="#a7a49c" stroke="#3d2a14" stroke-width="2.2"/>
+      <path d="M310.4 213.4h63.2v6h-63.2z" fill="#bab7ae"/>
+      <path d="M314 221.5V254.5M318.6 221.5V254.5M323.2 221.5V254.5M327.8 221.5V254.5M332.4 221.5V254.5M337 221.5V254.5M341.6 221.5V254.5M346.2 221.5V254.5M350.8 221.5V254.5M355.4 221.5V254.5M360 221.5V254.5M364.6 221.5V254.5M369.2 221.5V254.5" stroke="#8a877f" stroke-width="1.1"/>
+      <path d="M309.1 258.8q0-.7 .7-.6q.6 .1 11.1-.1q10.6-.1 21.1 .1q10.5 .1 21.1-.1q10.5-.3 11.3-.3q.8 0 .5 .8q-.2 .8 0 6.4q.2 5.6 .2 6.3q0 .8-.8 .8q-.7 .1-11.2-.4q-10.6-.5-21.1 0q-10.5 .5-21.1 .4q-10.5-.1-11.3 0q-.9 .2-.8-.7q.1-.8 .1-6.4q.1-5.6 .2-6.2z" fill="#e0b070" stroke="#3d2a14" stroke-width="2"/>
+      <path d="M312 262.6h60M312 267.2h60" stroke="#c4914c" stroke-width="1"/>
+      <rect x="313" y="261.5" width="7" height="7" fill="#2f4f7a" stroke="#3d2a14" stroke-width=".8"/><rect x="363" y="260" width="8" height="12" fill="#7a4e24" stroke="#3d2a14" stroke-width="1"/>
       <!-- vine pergola yard -->
-      <rect x="318" y="267" width="48" height="26" rx="2" fill="url(#planks)" stroke="#5a3b1e" stroke-width="1.4"/>
-      <path d="M318 272 q12 8 24 0 q12 8 24 0 M318 288 q12 -8 24 0 q12 -8 24 0" stroke="#5f8a3a" stroke-width="3" fill="none"/>
-      <g fill="#6b3a7a"><circle cx="330" cy="278" r="2.4"/><circle cx="334" cy="281" r="2.4"/><circle cx="356" cy="278" r="2.4"/><circle cx="352" cy="281" r="2.4"/></g>
-      <rect x="320" y="224" width="44" height="20" rx="5" class="sign"/><text class="lbl sign-t" x="344" y="240">גפן</text>
+      <path d="M318 274.8q.2-.6 .8-.7q.6-.1 11.9-.5q11.3-.4 22.6 0q11.3 .4 12 .5q.6 0 .5 .6q0 .7 .1 11.3q.1 10.6 .1 11.3q.1 .8-.7 .9q-.7 .1-12-.5q-11.3-.5-22.6 0q-11.3 .5-12.1 .5q-.9 .1-.7-.8q.1-.8 0-11.4q-.1-10.6 .1-11.2z" fill="url(#planks)" stroke="#3d2a14" stroke-width="1.4"/>
+      <path d="M318 279 q12 8 24 0 q12 8 24 0 M318 293 q12 -8 24 0 q12 -8 24 0" stroke="#5f8a3a" stroke-width="3" fill="none"/>
+      <g fill="#6b3a7a"><circle cx="330" cy="285" r="2.4"/><circle cx="334" cy="288" r="2.4"/><circle cx="356" cy="285" r="2.4"/><circle cx="352" cy="288" r="2.4"/></g>
+      <g transform="rotate(1.5 341 264)"><path d="M323 256.7q0-.7 .7-.9q.7-.1 9 .1q8.3 .2 16.6 .2q8.3 0 8.9 0q.6 .1 .6 .7q0 .6 .1 7.7q.2 7.1 .2 7.9q0 .7-.7 .6q-.8-.1-9.1-.3q-8.3-.2-16.6-.1q-8.3 .1-8.9 .2q-.7 .1-.7-.6q0-.6-.1-7.7q0-7.1 0-7.8z" class="sign"/><text class="lbl sign-t" x="341" y="269.4">גפן</text></g>
     </g>
-    <g><title>שירותים ומקלחת</title><use href="#wc" x="398" y="226"/><path d="M412 216 v-6 h6 M418 210 v3 M416 215 v3 M420 215 v3" stroke="#2f6fae" stroke-width="1.4" fill="none"/></g>
+    <g><title>שירותים ומקלחת</title><use href="#wc" x="398" y="224"/></g>
 
     <!-- blood orange, dollhouse, hammock, nature seating -->
-    <g><title>עץ תפוז דם, נדיר</title><use href="#tree" x="276" y="370"/><circle cx="281" cy="368" r="2.8" fill="#b8261f"/><circle cx="270" cy="374" r="2.8" fill="#b8261f"/><circle cx="278" cy="378" r="2.8" fill="#b8261f"/><text class="lbl tiny-c" x="276" y="348">תפוז דם</text></g>
+    <g><title>עץ תפוז דם, נדיר</title><use href="#tree" transform="translate(276 370) scale(-1 1)"/><circle cx="281" cy="368" r="2.8" fill="#b8261f"/><circle cx="270" cy="374" r="2.8" fill="#b8261f"/><circle cx="278" cy="378" r="2.8" fill="#b8261f"/><text class="lbl tiny-c" x="234" y="368">תפוז דם</text></g>
     <g class="spot" data-photo="22" tabindex="0" role="button" aria-label="הערסל – פתיחת תמונה">
-      <use href="#treeD" x="376" y="318"/><use href="#tree" x="420" y="318"/>
-      <path d="M384 322 q14 14 28 0" fill="none" stroke="#e0533a" stroke-width="5" stroke-linecap="round"/><path d="M386 324 q12 10 24 0" fill="none" stroke="#f2d03a" stroke-width="1.6"/>
+      <g transform="translate(8 -2)"><use href="#treeD" x="376" y="318"/><use href="#tree2" transform="translate(420 318) scale(-1 1)"/>
+      <path d="M384 322 q14 14 28 0" fill="none" stroke="#e0533a" stroke-width="5" stroke-linecap="round"/><path d="M386 324 q12 10 24 0" fill="none" stroke="#f2d03a" stroke-width="1.6"/></g>
     </g>
     <g data-find="treehouse"><title>בית העץ הקטן</title>
-      <path d="M332 352 l12 -10 12 10z" fill="#e07a8a" stroke="#3d2a14" stroke-width="1.4" stroke-linejoin="round"/><rect x="335" y="352" width="18" height="12" fill="#f6e2b8" stroke="#3d2a14" stroke-width="1.4"/><rect x="341" y="356" width="6" height="8" fill="#7a4e24"/>
-      <text class="lbl tiny-c" x="324" y="322">בית העץ הקטן</text>
+      <!-- a small wooden playhouse standing on the ground (owner, 11.12) -->
+      <ellipse cx="345" cy="364.5" rx="14" ry="2.6" fill="#3d2a14" opacity=".16"/>
+      <path d="M332 352 l12 -10 12 10z" fill="#e07a8a" stroke="#3d2a14" stroke-width="1.4" stroke-linejoin="round"/><path d="M335.2 352.8q-.1-.7 .6-.8q.6-.2 8.2-.1q7.6 0 8.2 .1q.6 .2 .7 .8q.1 .6 .1 5.2q0 4.6 0 5.3q0 .7-.7 .7q-.7 0-8.3-.1q-7.6 0-8.2 0q-.6-.1-.8-.7q-.2-.6 0-5.2q.2-4.6 .2-5.2z" fill="#c99a5c" stroke="#3d2a14" stroke-width="1.4"/><path d="M336 356h16M336 360h16" stroke="#a87a42" stroke-width=".8"/><rect x="341" y="356" width="6" height="8" fill="#7a4e24"/>
+      <text class="lbl tiny-c" x="332" y="338">בית העץ הקטן</text>
     </g>
     <!-- the swing corner by the first bridge: a garden swing, a log bench with a pink cushion and a deer statue -->
     <g class="spot" data-photo="25" tabindex="0" role="button" aria-label="פינת החמד עם הנדנדה ופסל האיילה – פתיחת תמונה">
       <!-- sandy patch edged with stones -->
-      <ellipse cx="302" cy="446" rx="42" ry="17" fill="#dcc590" stroke="#b39a62" stroke-width="1" stroke-dasharray="3 3"/>
+      <path d="M271 434.8q4.5-1.9 10.3-3q5.7-1.2 12.1-1.7q6.3-.6 12.9-1q6.7-.4 12.4 1.4q5.7 1.7 11.1 3q5.3 1.3 8 4q2.7 2.6 4.6 5.1q1.9 2.4 .9 5.1q-1 2.6-3.8 4.9q-2.7 2.3-6.9 4.3q-4.2 2.1-9.9 3.4q-5.6 1.3-12 2.3q-6.4 .9-12.9 .3q-6.5-.6-12.7-1.3q-6.2-.8-11.1-2.7q-4.8-2-8-4.4q-3.2-2.4-4.6-5q-1.3-2.6-.4-5.1q.8-2.6 3.1-5.2q2.3-2.6 6.9-4.4z" fill="#dcc590" stroke="#b39a62" stroke-width="1" stroke-dasharray="3 3"/>
       <use href="#rock" transform="translate(264 448) scale(.6)"/><use href="#rock" transform="translate(268 430) scale(.5)"/><use href="#rock" transform="translate(328 460) scale(.55)"/>
       <!-- the porch swing: black A-frame, cream cushions -->
       <g transform="translate(0 5)">
       <g stroke="#232323" stroke-linecap="round" stroke-linejoin="round" fill="none">
         <path d="M266 452 L273 418 L280 452 M298 452 L305 418 L312 452" stroke-width="2"/>
-        <path d="M271 418 H307" stroke-width="2.4"/>
+        <path d="M273 418 H305" stroke-width="2.4"/>
         <path d="M278 419 v13 M300 419 v13" stroke-width="1"/>
       </g>
       <rect x="276" y="426" width="26" height="7" rx="2" fill="#f3ecd8" stroke="#232323" stroke-width="1.3"/>
@@ -790,25 +861,25 @@
     </g>
 
     <!-- lawn + fence -->
-    <g class="spot" data-photo="29" tabindex="0" role="button" aria-label="המדשאה: טרמפולינה, שולחן פיקניק ועץ ערבה – פתיחת תמונה">
-      <rect x="480" y="338" width="72" height="108" rx="16" fill="url(#lawn)" stroke="#6f9a4a" stroke-width="2"/>
+    <g class="spot" data-photo="29" tabindex="0" role="button" aria-label="המדשאה: טרמפולינה ועץ ערבה – פתיחת תמונה">
+      <path d="M480.5 350.9q.4-3.1 4.9-7.4q4.5-4.2 7.5-4.8q3.1-.6 13.1-.6q10 .1 20 0q10 0 13 .6q3.1 .7 7.6 4.8q4.6 4.2 5.1 7.4q.5 3.1 .1 15.8q-.4 12.6-.1 25.3q.2 12.7 .4 25.3q.2 12.7-.6 15.8q-.7 3-5 7.3q-4.4 4.3-7.4 5.1q-3.1 .7-13.1 .7q-10 0-20-.1q-10-.1-13.2-.5q-3.1-.3-7.6-4.8q-4.4-4.5-4.7-7.6q-.2-3.2-.6-15.9q-.3-12.6 .1-25.3q.4-12.7 .2-25.3q-.2-12.7 .3-15.8z" fill="url(#lawn)" stroke="#6f9a4a" stroke-width="2"/>
       <!-- the weeping willow at the lawn's corner -->
-      <ellipse cx="545" cy="362" rx="12" ry="4" fill="#3d2a14" opacity=".15"/>
-      <circle cx="542" cy="348" r="13" fill="#9cc46a" stroke="#4f7a3a" stroke-width="1.5"/>
-      <path d="M532 346 q-1 8 1 14 M537 344 q-1 10 1 17 M542 343 q0 10 0 18 M547 344 q1 10 -1 17 M552 346 q1 8 -1 14" stroke="#6f9a4a" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-      <!-- the picnic table with its two benches -->
-      <g fill="#8a5a2a" stroke="#3d2a14" stroke-width=".9"><rect x="496" y="418" width="26" height="9" rx="1.5"/><rect x="496" y="412" width="26" height="3.4" rx="1.2"/><rect x="496" y="430" width="26" height="3.4" rx="1.2"/></g><path d="M496.5 421 h25 M496.5 424 h25" stroke="#5a3b1e" stroke-width=".6"/>
-      <text class="lbl small" x="516" y="402">המדשאה</text>
+      <use href="#willow" transform="translate(541 346) scale(.92)"/>
+      <text class="lbl small" x="522" y="402">המדשאה</text>
     </g>
-    <path d="M579 270 V440" stroke="#8a5a2a" stroke-width="3"/>
-    <path d="M574 278 h10 M574 296 h10 M574 314 h10 M574 332 h10 M574 350 h10 M574 368 h10 M574 386 h10 M574 404 h10 M574 422 h10" stroke="#8a5a2a" stroke-width="2"/>
+    <!-- the boundary fence: posts, with two rails running between them (nothing crosses) -->
+    <path d="M577.6 279V290M580.4 279V290M577.6 297V308M580.4 297V308M577.6 315V326M580.4 315V326M577.6 333V344M580.4 333V344M577.6 351V362M580.4 351V362M577.6 369V380M580.4 369V380M577.6 387V398M580.4 387V398M577.6 405V416M580.4 405V416M577.6 423V434M580.4 423V434" stroke="#8a5a2a" stroke-width="1.3"/>
+    <g fill="#8a5a2a" stroke="#3d2a14" stroke-width="1"><rect x="576.6" y="272" width="5" height="7" rx="1.2"/><rect x="576.8" y="290" width="5" height="7" rx="1.2"/><rect x="576.9" y="308" width="5" height="7" rx="1.2"/><rect x="577" y="326" width="5" height="7" rx="1.2"/><rect x="576.8" y="344" width="5" height="7" rx="1.2"/><rect x="577" y="362" width="5" height="7" rx="1.2"/><rect x="575.9" y="380" width="5" height="7" rx="1.2"/><rect x="576.5" y="398" width="5" height="7" rx="1.2"/><rect x="577" y="416" width="5" height="7" rx="1.2"/><rect x="576.7" y="434" width="5" height="7" rx="1.2"/></g>
 
     <!-- the trampoline stands on the lawn; tapping it bounces it -->
     <g data-poke="bounce"><title>טרמפולינה</title>
-      <path d="M500 375 l-3 7 M524 375 l3 7 M512 378 v6" stroke="#3d2a14" stroke-width="2"/>
-      <ellipse cx="512" cy="366" rx="16" ry="11" fill="#2a2a2a" stroke="#3d2a14" stroke-width="1.6"/>
-      <ellipse cx="512" cy="366" rx="11" ry="7.4" fill="#3f6fb0"/>
-      <ellipse cx="512" cy="366" rx="16" ry="11" fill="none" stroke="#e0533a" stroke-width="2" stroke-dasharray="4 4"/>
+      <!-- seen from above: the black mat, its blue pad, and the safety net on its ring of posts (photo 26) -->
+      <ellipse cx="514" cy="370" rx="19" ry="13" fill="#3d2a14" opacity=".14"/>
+      <path d="M527.9 361.3q2.7 3.9 1 8.1q-1.7 4.2-7.1 6.3q-5.5 2.1-11.9 2.2q-6.5 .2-11-3.2q-4.6-3.3-5-7.9q-.4-4.5 3.6-8q4-3.6 10.2-4.2q6.3-.7 11.9 1q5.7 1.8 8.3 5.7z" fill="#dfe6d8" fill-opacity=".35" stroke="#9a9a94" stroke-width="1.1" stroke-dasharray="1.4 2.2"/>
+      <path d="M498.9 362.1q3.2-3.2 8.6-5.1q5.4-1.8 10.7 .1q5.4 1.9 7.5 5.7q2.1 3.8-.6 7.4q-2.6 3.7-8.2 4.5q-5.7 .9-11.3-.3q-5.5-1.2-7.7-5.1q-2.1-3.9 1-7.2z" fill="#3f6fb0" stroke="#3d2a14" stroke-width="1.2"/>
+      <path d="M522.7 367.9q-1.5 2.8-5.4 4.3q-3.9 1.5-8.3 .6q-4.4-.8-6.6-3.4q-2.3-2.5-1.1-5.5q1.1-2.9 5.3-4.2q4.1-1.4 8.6-.7q4.4 .7 6.7 3.4q2.3 2.7 .8 5.5z" fill="#2a2a2a"/>
+      <path d="M505 362.6q4 -2 9 -1.6" stroke="#5a5a5a" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <g fill="#2a2a2a"><circle cx="530.6" cy="366" r="1.5"/><circle cx="525.2" cy="374.9" r="1.5"/><circle cx="512" cy="378.6" r="1.5"/><circle cx="498.8" cy="374.9" r="1.5"/><circle cx="493.4" cy="366" r="1.5"/><circle cx="498.8" cy="357.1" r="1.5"/><circle cx="512" cy="353.4" r="1.5"/><circle cx="525.2" cy="357.1" r="1.5"/></g>
     </g>
 
     <g><title>מסלעה קטנה: מדרגה בין אגם הברווזים למדשאה</title>
@@ -824,60 +895,71 @@
       </g>
     </g>
 
-    <g data-poke="spin"><title>השלט הכחול על המדשאה: לחצו והחיצים יסתובבו</title>
+    <g data-poke="spin"><title>השלט הכחול על המדשאה: לחצו והחיצים יסתובבו</title><g transform="translate(41 84)"><!-- it stands on the lawn's far side, toward Tut (owner, 11.12) -->
       <ellipse cx="495" cy="354" rx="4" ry="1.4" fill="#3d2a14" opacity=".2"/>
       <rect x="493.8" y="333" width="2.6" height="21" rx="1" fill="#2f6fae" stroke="#1f3d5c" stroke-width=".7"/>
       <g class="sign-arrows" fill="#3f86c8" stroke="#1f3d5c" stroke-width=".7" stroke-linejoin="round">
         <path d="M496 334.5 h9 l3 2.6 -3 2.6 h-9z"/><path d="M494 340.5 h-9 l-3 2.6 3 2.6 h9z"/><path d="M496 346.5 h8 l3 2.4 -3 2.4 h-8z"/>
         <path d="M498 337.1 h6 M492 343.1 h-6 M498 348.9 h5" stroke="#eaf3fb" stroke-width=".8"/>
       </g>
-    </g>
+    </g></g>
 
     <!-- ===== big pool ===== -->
     <g class="spot" data-photo="16" tabindex="0" role="button" aria-label="בריכת האח הגדול – פתיחת תמונה">
       <g transform="rotate(8 480 250)">
-        <rect x="436" y="210" width="88" height="80" rx="6" fill="url(#planks)" stroke="#5a3b1e" stroke-width="2"/>
+        <path d="M436.4 214.9q.4-1 1.8-2.8q1.5-1.7 2.6-2.1q1.2-.3 13.9-.4q12.6-.2 25.3 .5q12.7 .6 25.3 .2q12.7-.4 13.8-.1q1.1 .4 3 1.9q1.9 1.4 1.9 2.7q.1 1.2 0 12.5q-.1 11.4 0 22.7q.1 11.3-.1 22.7q-.1 11.3-.1 12.5q-.1 1.2-1.9 2.6q-1.8 1.4-2.8 1.9q-1.1 .6-13.8 .2q-12.6-.3-25.3 0q-12.7 .4-25.3 .3q-12.7 0-13.8-.3q-1.2-.4-2.6-2.1q-1.5-1.7-1.8-2.7q-.2-1.1-.4-12.4q-.1-11.4-.2-22.7q0-11.3 .1-22.7q.1-11.3 .4-12.4z" fill="url(#planks)" stroke="#3d2a14" stroke-width="2"/>
         <path d="M456 226 l40 -6 l14 18 l-6 30 l-34 6 l-18 -20z" fill="#3f9bd0" stroke="#1f4a6a" stroke-width="2.2" stroke-linejoin="round"/>
         <path class="pool-shine" d="M466 238 q8 -5 16 0 M478 256 q8 -5 16 0" stroke="#d2eefa" stroke-width="1.8" fill="none" stroke-linecap="round"/><ellipse class="ripple r-pool" cx="474" cy="250" rx="5" ry="3" fill="none" stroke="#d2eefa" stroke-width="1"/><ellipse class="ripple r-pool r2" cx="492" cy="240" rx="5" ry="3" fill="none" stroke="#d2eefa" stroke-width="1"/>
-        <rect x="432" y="206" width="96" height="88" rx="9" fill="none" stroke="#6b4a24" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>
+        <path d="M432 213.2q.2-1.8 2.9-4.2q2.7-2.3 4.4-2.7q1.7-.5 11.5 .1q9.7 .5 19.4 0q9.8-.5 19.6-.2q9.7 .2 19.4-.1q9.8-.2 11.6-.1q1.8 .2 4 3q2.1 2.7 2.7 4.4q.5 1.6 .6 13.3q.1 11.6-.3 23.3q-.4 11.7 .1 23.3q.4 11.7-.1 13.4q-.5 1.7-2.9 4.3q-2.4 2.5-4.1 2.7q-1.8 .1-11.6 .6q-9.7 .5-19.4-.3q-9.8-.8-19.6-.5q-9.7 .3-19.4 .5q-9.8 .3-11.4-.4q-1.6-.8-4.4-2.9q-2.7-2.1-2.8-3.9q-.1-1.8-.2-13.5q-.1-11.6 .3-23.3q.4-11.7-.1-23.3q-.4-11.7-.2-13.5z" fill="none" stroke="#6b4a24" stroke-width="2" stroke-dasharray="1 5" stroke-linecap="round"/>
         <rect x="508" y="270" width="12" height="6" rx="2" fill="#4fb3b8" stroke="#3d2a14" stroke-width=".8"/><rect x="490" y="278" width="12" height="6" rx="2" fill="#4fb3b8" stroke="#3d2a14" stroke-width=".8"/>
       </g>
-      <use href="#palm" x="520" y="226"/>
-      <text class="lbl small" x="497" y="316" style="font-size:15.5px">בריכת האח הגדול</text>
+      <!-- the willow at the deck corner, as in photo 01 (no palm there: owner, 11.12) -->
+      <use href="#willow" transform="translate(519 218) scale(.8)"/>
+      <text class="lbl small" x="497" y="316">בריכת האח הגדול</text>
     </g>
 
     <!-- ===== cabin Tamar + yard + field kitchen ===== -->
     <use href="#citrus" x="202" y="430"/>
-    <g><title>עץ הדקל של תמר</title><use href="#palm" x="164" y="458"/></g>
     <g class="spot cabin" data-cabin="tamar" tabindex="0" role="button" aria-label="בקתת תמר – פרטים">
-      <!-- a long light cabin with pale siding, a wooden deck with steps, and its yard of artificial grass -->
-      <rect x="140" y="490" width="82" height="42" rx="3" fill="#e6dcc2" stroke="#3d2a14" stroke-width="2.2"/>
-      <path d="M140 511 h82" stroke="#bfb497" stroke-width="2"/>
-      <path d="M146 497 h70 M146 504 h70 M146 518 h70 M146 525 h70" stroke="#d2c6a6" stroke-width="1"/>
-      <rect x="140" y="532" width="82" height="10" fill="#c4874a" stroke="#3d2a14" stroke-width="2"/>
-      <path d="M150 542 v4 h12 v-4" fill="#a86a34" stroke="#3d2a14" stroke-width="1.2"/>
-      <rect x="196" y="534" width="9" height="6" fill="#2f4f7a"/><rect x="176" y="533" width="8" height="8" fill="#7a4e24" stroke="#3d2a14" stroke-width=".8"/>
+      <!-- a long cabin under a turquoise roof (the aerial photo), its yard of artificial grass, and the big date palm beside it -->
+      <path d="M140.4 491.9q.4-1.1 1.5-1.5q1.1-.4 13.8-.3q12.6 .1 25.3 .1q12.7-.1 25.3-.2q12.7-.2 13.8 .3q1.1 .5 1.6 1.6q.5 1.1 .7 10.1q.2 9-.3 18q-.4 9-.9 9.9q-.4 .9-1.3 1.5q-.9 .6-13.6 .8q-12.6 .2-25.3-.2q-12.7-.4-25.3 0q-12.7 .3-13.7-.4q-1-.6-1.6-1.6q-.6-1-.4-10q.1-9 .1-18q-.1-9 .3-10.1z" fill="#56aaa6" stroke="#3d2a14" stroke-width="2.2"/>
+      <path d="M141.2 511h79.6v18.4q0 1.4 -1.4 1.4h-76.8q-1.4 0 -1.4 -1.4z" fill="#3f8f8c"/>
+      <path d="M146 493.5V508.5M151.5 493.5V508.5M157 493.5V508.5M162.5 493.5V508.5M168 493.5V508.5M173.5 493.5V508.5M179 493.5V508.5M184.5 493.5V508.5M190 493.5V508.5M195.5 493.5V508.5M201 493.5V508.5M206.5 493.5V508.5M212 493.5V508.5" stroke="#6fbdb9" stroke-width="1"/><path d="M146 513.5V528.5M151.5 513.5V528.5M157 513.5V528.5M162.5 513.5V528.5M168 513.5V528.5M173.5 513.5V528.5M179 513.5V528.5M184.5 513.5V528.5M190 513.5V528.5M195.5 513.5V528.5M201 513.5V528.5M206.5 513.5V528.5M212 513.5V528.5" stroke="#2f7a78" stroke-width="1"/>
+      <path d="M141.5 511h79" stroke="#2a6e6c" stroke-width="2.2"/>
+      <path d="M140.2 532.9q.1-.6 .7-.6q.5-.1 10.4-.4q9.9-.4 19.8 0q9.9 .3 19.8 .2q9.9-.2 19.8-.1q9.9 0 10.4 .1q.6 .2 .8 .8q.3 .5 .2 6.1q0 5.6 0 6.3q0 .8-.8 .9q-.7 .1-10.6-.2q-9.9-.4-19.8-.3q-9.9 .1-19.8 0q-9.9-.1-19.8 .1q-9.9 .2-10.5 .1q-.7 0-.9-.7q-.1-.6 0-6.2q.1-5.6 .3-6.1z" fill="#ece2c8" stroke="#3d2a14" stroke-width="2"/>
+      <path d="M143 536.6h76M143 541.2h76" stroke="#d2c6a6" stroke-width="1"/>
+      <path d="M150 546 v4 h12 v-4" fill="#a86a34" stroke="#3d2a14" stroke-width="1.2"/>
+      <rect x="145" y="535.5" width="7" height="7" fill="#2f4f7a" stroke="#3d2a14" stroke-width=".8"/><rect x="208" y="534.5" width="8" height="11.5" fill="#7a4e24" stroke="#3d2a14" stroke-width=".9"/>
       <rect x="221" y="504" width="6" height="14" fill="#7a4e24" stroke="#3d2a14" stroke-width="1.2"/>
-      <rect x="222" y="490" width="52" height="44" rx="2" fill="#7cc24a" stroke="#4a7a2a" stroke-width="1.4"/>
+      <path d="M221.8 490.6q0-.8 .8-.6q.8 .2 13.1 .1q12.3-.1 24.6-.3q12.3-.1 13.1 0q.7 .1 .8 .8q0 .8 .2 11.1q.3 10.3-.1 20.6q-.4 10.3-.2 11.1q.2 .9-.7 .6q-.8-.3-13.1-.1q-12.3 .1-24.6 .1q-12.3 0-12.9 0q-.7-.1-.6-.8q0-.6-.4-10.9q-.5-10.3-.3-20.6q.2-10.3 .3-11.1z" fill="#7cc24a" stroke="#3d2a14" stroke-width="1.4"/>
       <path d="M223 490 h50 v43" fill="none" stroke="#b08a52" stroke-width="3" stroke-dasharray="1.5 1.5"/>
       <rect x="232" y="507" width="30" height="9" rx="1.5" fill="#7a5230" stroke="#3d2a14" stroke-width="1"/>
       <g fill="#2a2a2a" stroke="#111" stroke-width=".6"><rect x="234" y="501" width="6" height="5" rx="2"/><rect x="244" y="501" width="6" height="5" rx="2"/><rect x="254" y="501" width="6" height="5" rx="2"/><rect x="234" y="517" width="6" height="5" rx="2"/><rect x="244" y="517" width="6" height="5" rx="2"/><rect x="254" y="517" width="6" height="5" rx="2"/></g>
       <rect x="226" y="524" width="16" height="7" rx="2" fill="#f6f2e8" stroke="#8a8070" stroke-width=".8"/>
-      <rect x="158" y="501" width="46" height="20" rx="5" class="sign"/><text class="lbl sign-t" x="181" y="517">תמר</text>
+      <g transform="rotate(-1.5 181 538)"><path d="M159.1 530.6q-.2-.7 .5-.8q.8-.1 11.1-.4q10.3-.3 20.6 .3q10.3 .5 10.9 .5q.6 0 .8 .6q.2 .6 .1 7.7q-.1 7.1-.1 7.8q-.1 .6-.7 .7q-.7 .1-11 .3q-10.3 .2-20.6-.1q-10.3-.4-10.9-.4q-.6 0-.6-.6q0-.6 0-7.7q0-7.1-.1-7.9z" class="sign"/><text class="lbl sign-t" x="181" y="543.4">תמר</text></g>
+      <g><title>עץ הדקל של תמר</title><use href="#palm3" transform="translate(131 489) scale(1.25)"/></g>
     </g>
-    <use href="#citrus" x="282" y="486"/>
+    <use href="#citrus" transform="translate(262 474) scale(-1 1)"/>
     <g data-poke="puff"><title>מטבח שטח</title>
-      <rect x="286" y="498" width="22" height="38" rx="2" fill="#c99a5c" stroke="#3d2a14" stroke-width="1.6"/><path d="M286 506 h22 M286 528 h22" stroke="#7a4e24" stroke-width="1.2"/>
-      <circle cx="297" cy="517" r="5" fill="#3d2a14"/><path d="M294 494 q3 -6 0 -10 M300 494 q3 -6 0 -10" class="smoke" stroke="#a99a86" stroke-width="1.6" fill="none"/>
-      <text class="lbl tiny-c" x="292" y="556">מטבח שטח</text>
+      <!-- an outdoor counter from above: two burners, a pot on one, a chopping board; its front below -->
+      <path d="M285 500.8q.3-.5 .8-.8q.6-.3 11.2 0q10.6 .3 11.3 .1q.7-.1 .7 .6q-.1 .7 0 13.3q.2 12.6 .1 13.3q-.1 .7-.8 .8q-.7 0-11.3-.1q-10.6-.1-11.3-.1q-.6 0-.8-.6q-.1-.7-.2-13.3q0-12.6 .3-13.2z" fill="#c99a5c" stroke="#3d2a14" stroke-width="1.6"/>
+      <path d="M288 520.5h18M288 524.5h18" stroke="#a87a42" stroke-width=".9"/>
+      <circle cx="291.4" cy="508.6" r="3.4" fill="none" stroke="#3d2a14" stroke-width="1.3"/><circle cx="291.4" cy="508.6" r="1.2" fill="#3d2a14"/>
+      <circle cx="302.6" cy="508.6" r="3.4" fill="none" stroke="#3d2a14" stroke-width="1.3"/>
+      <ellipse cx="302.6" cy="508" rx="4.6" ry="3.8" fill="#8a8e96" stroke="#3d2a14" stroke-width="1.1"/><path d="M299.4 506.6q2.6 -1.6 5.6 -.4" stroke="#b9bcc2" stroke-width="1" fill="none" stroke-linecap="round"/><circle cx="302.6" cy="508" r="1" fill="#3d2a14"/>
+      <rect x="288.5" y="514" width="9" height="5" rx="1" fill="#e6c79a" stroke="#3d2a14" stroke-width=".8"/>
+      <rect x="285" y="528" width="24" height="8" fill="#a87a42" stroke="#3d2a14" stroke-width="1.4"/><path d="M297 529.6v4.8" stroke="#7a4e24" stroke-width="1"/>
+      <path d="M300 502 q3 -6 0 -10 M305.4 502.4 q3 -6 0 -10" class="smoke" stroke="#a99a86" stroke-width="1.6" fill="none"/>
+      <text class="lbl tiny-c" x="284" y="558">מטבח שטח</text>
     </g>
 
     <!-- ===== lookout (long) with parrot aviaries at both ends ===== -->
     <g><title>המצפה המוגבה</title>
-      <path d="M326 540 v12 M372 540 v12 M424 540 v12 M334 540 l-6 12 M416 540 l6 12" stroke="#5a3b1e" stroke-width="2"/>
-      <rect x="316" y="512" width="118" height="28" rx="2" fill="url(#vplanks)" stroke="#5a3b1e" stroke-width="1.8"/>
+      <path d="M330 540 v10 M360 540 v10 M396 540 v9 M426 540 v8" stroke="#3d2a14" stroke-width="2"/>
+      <path d="M316 512.8q.2-.6 .8-.8q.6-.3 12.1 .2q11.5 .6 23.1 .1q11.5-.4 23-.4q11.5-.1 23-.1q11.6 0 23.1 0q11.5 0 12.1 .2q.6 .2 .6 .8q-.1 .6 .1 13.2q.2 12.6 0 13.2q-.1 .6-.7 .7q-.6 0-12.1 .2q-11.5 .1-23.1-.3q-11.5-.3-23-.4q-11.5 0-23 .7q-11.6 .8-23.1 .3q-11.5-.5-12.3-.4q-.8 .2-.6-.6q.2-.8 0-13.4q-.2-12.6 0-13.2z" fill="url(#vplanks)" stroke="#3d2a14" stroke-width="1.8"/>
       <path d="M316 512 h118" stroke="#7a4a1e" stroke-width="3"/>
-      <path d="M366 542 l-4 18 M380 542 l4 18 M364 548 h18 M363 554 h20" stroke="#5a3b1e" stroke-width="1.4"/>
+      <!-- the ladder: its rungs stop at the rails -->
+      <path d="M370 541 l-3 19 M384 541 l3 19" stroke="#3d2a14" stroke-width="1.5" stroke-linecap="round"/><path d="M369.4 547H384.6M368.5 553H385.5" stroke="#3d2a14" stroke-width="1.3"/>
       <text class="lbl tiny-c" x="375" y="576">המצפה</text>
     </g>
     <g data-find="parrots" data-poke="hop"><title>תוכים: קוקטיילים</title><use href="#cage" x="334" y="522"/><g><g transform="translate(334 520) scale(.9)"><ellipse rx="4" ry="6" fill="#b8b4ac" stroke="#3d2a14" stroke-width=".8"/><circle cy="-6" r="3" fill="#f2d03a" stroke="#3d2a14" stroke-width=".8"/><circle cx="2" cy="-5" r="1.4" fill="#e07a3a"/><path d="M0 -9 q-2 -5 2 -7" stroke="#f2d03a" stroke-width="1.4" fill="none"/></g></g><g data-find="quail"><use href="#quail" x="326" y="530"/></g></g>
@@ -885,35 +967,46 @@
 
     <!-- ===== giant mulberry + cabin Tut ===== -->
     <g class="spot" data-photo="12" tabindex="0" role="button" aria-label="עץ התות הענק, ומתחתיו פינת ישיבה עם שולחן גדול – פתיחת תמונה">
-      <ellipse cx="474" cy="526" rx="34" ry="7" fill="#3d2a14" opacity=".16"/>
-      <circle cx="470" cy="498" r="32" fill="#4f7f3c" stroke="#2c381a" stroke-width="2"/>
-      <circle cx="458" cy="486" r="10" fill="#6f9a4a"/>
-      <g fill="#4a1a33"><ellipse cx="456" cy="502" rx="2.2" ry="3.4"/><ellipse cx="482" cy="490" rx="2.2" ry="3.4"/><ellipse cx="470" cy="512" rx="2.2" ry="3.4"/><ellipse cx="486" cy="508" rx="2.2" ry="3.4"/><ellipse cx="466" cy="478" rx="2.2" ry="3.4"/></g>
-      <rect x="452" y="494" width="36" height="12" rx="2" fill="#8a5a2a" stroke="#3d2a14" stroke-width="1" opacity=".85"/>
-      <text class="lbl tiny-c" x="462" y="575">עץ התות הענק</text>
+      <!-- the long table and its benches peek out from under the big canopy -->
+      <path d="M440 530q34 10 66 -4q-6 -10 -30 -10q-30 0 -36 14z" fill="#3d2a14" opacity=".16"/>
+      <g stroke="#3d2a14" stroke-width="1"><rect x="434" y="513" width="40" height="3.6" rx="1.2" fill="#9a6a36"/><rect x="432" y="518.4" width="44" height="11" rx="1.6" fill="#a8743e"/><rect x="434" y="531.4" width="40" height="3.6" rx="1.2" fill="#9a6a36"/></g>
+      <path d="M434 522.6h40M434 526h40" stroke="#7a4e24" stroke-width=".7"/><g fill="#3d2a14"><rect x="435.6" y="516.4" width="2.4" height="2"/><rect x="470" y="516.4" width="2.4" height="2"/><rect x="435.6" y="529.4" width="2.4" height="2"/><rect x="470" y="529.4" width="2.4" height="2"/></g>
+      <path d="M440 497q-4 -14 8 -22q4 -10 18 -9q10 -6 20 2q14 2 14 16q8 10 0 20q-2 12 -16 12q-8 8 -20 2q-6 -4 -12 -2q-14 -2 -12 -19z" fill="#4f7f3c" stroke="#3d2a14" stroke-width="1.8" stroke-linejoin="round"/>
+      <path d="M447 490q2 -12 14 -14q8 -6 16 0q-10 -2 -16 4q-10 2 -14 10z" fill="#6f9a4a"/>
+      <path d="M468 498q4 2 8 0M452 504q3 2 7 1M480 512q3 1 6 -1M462 486q3 1 6 0M488 494q2 2 5 1" stroke="#3a6a2c" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <g fill="#4a1a33"><ellipse cx="456" cy="502" rx="2" ry="3"/><ellipse cx="482" cy="490" rx="2" ry="3"/><ellipse cx="470" cy="511" rx="2" ry="3"/><ellipse cx="488" cy="506" rx="2" ry="3"/><ellipse cx="466" cy="478" rx="2" ry="3"/><ellipse cx="447" cy="492" rx="1.8" ry="2.8"/></g>
+      <text class="lbl tiny-c" x="451" y="460">עץ התות הענק</text>
     </g>
     <g class="spot cabin" data-cabin="tut" tabindex="0" role="button" aria-label="בקתת תות – פרטים">
       <!-- raised private yard behind the cabin: railing, posts and steps -->
-      <rect x="502" y="456" width="54" height="30" rx="2" fill="url(#planks)" stroke="#5a3b1e" stroke-width="1.6"/>
+      <path d="M502 456.8q.3-.5 .8-.6q.6 0 13.4 .1q12.8 .1 25.6-.1q12.8-.1 13.4-.1q.7 0 .7 .7q.1 .6 .1 14.2q-.1 13.6 0 14.3q.1 .8-.7 .7q-.7-.1-13.5 .1q-12.8 .1-25.6 .2q-12.8 0-13.5-.1q-.8-.1-.8-.9q-.1-.7-.1-14.3q-.1-13.6 .2-14.2z" fill="url(#planks)" stroke="#3d2a14" stroke-width="1.6"/>
       <path d="M502 456 h54 M502 456 v30 M556 456 v30" stroke="#7a4a1e" stroke-width="2.6"/>
-      <g fill="#5a3b1e"><rect x="500" y="454" width="5" height="5"/><rect x="553" y="454" width="5" height="5"/><rect x="500" y="482" width="5" height="5"/><rect x="553" y="482" width="5" height="5"/></g>
+      <g fill="#4a2a10"><rect x="500" y="454" width="5" height="5"/><rect x="553" y="454" width="5" height="5"/><rect x="500" y="482" width="5" height="5"/><rect x="553" y="482" width="5" height="5"/></g>
       <path d="M496 470 h6 M494 476 h8 M492 482 h10" stroke="#7a4a1e" stroke-width="2"/>
       <use href="#chair" x="514" y="468"/><use href="#chair" x="544" y="468"/>
-      <!-- the cabin, front view with its triangle roof -->
-      <rect x="507" y="512" width="44" height="28" fill="#e0b070" stroke="#3d2a14" stroke-width="2"/>
-      <path d="M507 518 h44 M507 526 h44 M507 534 h44" stroke="#c4914c" stroke-width="1"/>
-      <path d="M498 514 L529 486 L560 514 Z" fill="#5d86a8" stroke="#3d2a14" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M508 510 L529 491 L550 510" fill="none" stroke="#86a9c6" stroke-width="1.6"/>
-      <rect x="511" y="520" width="8" height="8" fill="#2f4f7a" stroke="#3d2a14" stroke-width=".8"/><rect x="539" y="520" width="8" height="8" fill="#2f4f7a" stroke="#3d2a14" stroke-width=".8"/>
-      <rect x="523" y="526" width="12" height="14" fill="#7a4e24" stroke="#3d2a14" stroke-width="1"/>
-      <rect x="511" y="495" width="36" height="17" rx="4" class="sign"/><text class="lbl sign-t small-sign" x="532" y="508">תות</text>
+      <!-- the cabin: a blue-grey gable roof seen from above, its log front wall below -->
+      <path d="M502.7 490.5q0-.8 .8-.6q.9 .2 13.2 .4q12.3 .1 24.6-.2q12.3-.4 13.1-.3q.7 .1 .7 .8q0 .8-.1 16.4q0 15.6 .1 16.4q.2 .9-.7 .8q-.8-.1-13.1 .3q-12.3 .4-24.6 0q-12.3-.3-13-.4q-.8 0-.8-.8q0-.7 0-16.3q-.1-15.6-.2-16.5z" fill="#7fa0bd" stroke="#3d2a14" stroke-width="2.2"/>
+      <path d="M504.2 507h49.6v14.6q0 1.2 -1.2 1.2h-47.2q-1.2 0 -1.2 -1.2z" fill="#5d86a8"/>
+      <path d="M508 493V504.5M513 493V504.5M518 493V504.5M523 493V504.5M528 493V504.5M533 493V504.5M538 493V504.5M543 493V504.5M548 493V504.5" stroke="#98b6cf" stroke-width="1"/><path d="M508 509.5V520.5M513 509.5V520.5M518 509.5V520.5M523 509.5V520.5M528 509.5V520.5M533 509.5V520.5M538 509.5V520.5M543 509.5V520.5M548 509.5V520.5" stroke="#4d7596" stroke-width="1"/>
+      <path d="M504.5 507h49" stroke="#3f6585" stroke-width="2"/>
+      <path d="M502.7 524.6q.1-.8 .9-.7q.8 .1 13.1-.3q12.3-.3 24.6 .2q12.3 .5 13 .4q.6-.1 .7 .5q.1 .7 .1 6.3q-.1 5.6 0 6.4q.1 .8-.7 .6q-.8-.3-13.1-.2q-12.3 .1-24.6 0q-12.3 0-13 .1q-.6 0-.7-.6q-.1-.7-.2-6.3q-.1-5.6-.1-6.4z" fill="#e0b070" stroke="#3d2a14" stroke-width="2"/>
+      <path d="M505 528.6h48M505 533.2h48" stroke="#c4914c" stroke-width="1"/>
+      <rect x="505.5" y="527.5" width="6" height="7" fill="#2f4f7a" stroke="#3d2a14" stroke-width=".8"/><rect x="546.5" y="526.5" width="6.5" height="11.5" fill="#7a4e24" stroke="#3d2a14" stroke-width=".9"/>
+      <!-- a branch of the giant mulberry reaching over the roof -->
+      <path d="M496 500q10 -6 24 -2" stroke="#6b4423" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+      <g fill="#4f7f3c" stroke="#3d2a14" stroke-width=".8"><path d="M505 497q2 -5 6 -4q-1 4 -6 4z"/><path d="M498 499.5q3 -6.5 8.6 -3.6q-3 5.4 -8.6 3.6z"/><path d="M510 498q4 4 1 7q-3 -2 -1 -7z"/><path d="M516 496q3 -4 7 -2q-2 3 -7 2z"/><path d="M500 499q1 4 -2 6q-2 -3 2 -6z"/></g>
+      <g fill="#4a1a33"><ellipse cx="513" cy="501.6" rx="1.3" ry="2"/><ellipse cx="503.6" cy="503" rx="1.3" ry="2"/></g>
+      <g transform="rotate(-2.5 529 530)"><path d="M513.2 522.8q.1-.5 .6-.7q.6-.1 15.2-.2q14.6-.2 15.2 .1q.6 .2 .7 .8q0 .6 0 7.7q0 7.1 .1 7.9q.2 .8-.6 .8q-.8 0-15.4 0q-14.6 0-15.4-.1q-.7 0-.7-.7q0-.8 .2-7.9q.1-7.1 .1-7.7z" class="sign"/><text class="lbl sign-t" x="529" y="535.4">תות</text></g>
     </g>
 
     <!-- ===== flow spa ===== -->
     <g class="spot" data-photo="8" tabindex="0" role="button" aria-label="ספא הזרמים המחומם – פתיחת תמונה">
-      <path d="M560 470 l32 -14 l32 14 v56 h-64z" fill="#f1e8d4" stroke="#3d2a14" stroke-width="2.2" stroke-linejoin="round"/>
-      <path d="M592 456 v70 M560 470 l32 14 l32 -14" stroke="#c9bca0" stroke-width="1.6" fill="none"/>
-      <rect x="566" y="488" width="52" height="28" rx="8" fill="#4fb0d8" stroke="#1f4a6a" stroke-width="2"/>
+      <!-- a closed pavilion (photos 02, 03): a black roof edge, white curtains on three sides, the warm pool inside -->
+      <path d="M560 462.8q.2-.6 .8-.7q.6-.2 10.8 0q10.2 .2 20.4 0q10.2-.2 20.4-.1q10.2 .2 11 0q.7-.1 .6 .6q-.2 .8 .1 11q.3 10.2 .3 20.4q-.1 10.2-.3 20.4q-.2 10.2-.3 10.8q0 .6-.6 .7q-.6 .1-10.8-.1q-10.2-.1-20.4-.3q-10.2-.1-20.4 .2q-10.2 .3-11 .4q-.7 0-.7-.7q0-.8 .1-11q.1-10.2-.1-20.4q-.2-10.2-.2-20.4q.1-10.2 .3-10.8z" fill="#f6f3ec" stroke="#3d2a14" stroke-width="2.2"/>
+      <path d="M561 470h62v6q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-3 3 -6 0q-1.4 1.6 -2 1z" fill="#e9e4da"/>
+      <path d="M561.2 476v49h5.6q-2.4 -3 0 -6q-2.4 -3 0 -6q-2.4 -3 0 -6q-2.4 -3 0 -6q-2.4 -3 0 -6q-2.4 -3 0 -6q-2.4 -3 0 -6q-2.4 -3 0 -7z M622.8 476v49h-5.6q2.4 -3 0 -6q2.4 -3 0 -6q2.4 -3 0 -6q2.4 -3 0 -6q2.4 -3 0 -6q2.4 -3 0 -6q2.4 -3 0 -6q2.4 -3 0 -7z" fill="#e9e4da"/>
+      <path d="M558 459q34 -3 68 0v9q-34 2 -68 0z" fill="#3a3a3a" stroke="#3d2a14" stroke-width="1.4" stroke-linejoin="round"/>
+      <path d="M566.4 494.5q.5-1.4 2.5-3.7q2-2.3 3.5-2.6q1.6-.2 10.6-.1q9 .1 18-.1q9-.2 10.6 .1q1.6 .2 3.5 2.6q1.9 2.4 2.5 3.8q.6 1.5 .5 7.5q-.1 6-.3 7.6q-.1 1.6-2.5 3.5q-2.4 1.9-3.9 2.3q-1.4 .4-10.4 .4q-9 0-18 .2q-9 .2-10.5-.2q-1.6-.4-4-2.5q-2.4-2-2.4-3.7q-.1-1.6-.2-7.6q-.1-6 .5-7.5z" fill="#4fb0d8" stroke="#1f4a6a" stroke-width="2"/>
       <!-- the spa is on: jets swirl, bubbles rise, the water sways and warm steam drifts up -->
       <g class="spa-on">
         <g class="spa-jets" fill="none" stroke="#e2f6fc" stroke-width="1.4"><circle cx="575" cy="508" r="3"/><circle cx="609" cy="496" r="3"/></g>
@@ -921,13 +1014,13 @@
         <g class="spa-bubbles" fill="#f2fbfe" stroke="#ffffff" stroke-width=".6"><circle cx="572" cy="512" r="1.6"/><circle cx="579" cy="513" r="1.2"/><circle cx="587" cy="512" r="1.8"/><circle cx="594" cy="513" r="1.3"/><circle cx="601" cy="512" r="1.7"/><circle cx="607" cy="513" r="1.2"/><circle cx="613" cy="511" r="1.5"/></g>
         <g class="spa-steam" fill="none" stroke-linecap="round"><path d="M577 488 q-5 -7 0 -14 t0 -14 t0 -12"/><path d="M592 486 q5 -7 0 -14 t0 -14 t0 -14"/><path d="M607 488 q-5 -7 0 -14 t0 -14 t0 -12"/></g>
       </g>
-      <rect x="560" y="526" width="64" height="10" fill="#e9dcc0" stroke="#3d2a14" stroke-width="2"/>
-      <path d="M566 526 v10 M574 526 v10 M582 526 v10 M590 526 v10 M598 526 v10 M606 526 v10 M614 526 v10" stroke="#b9a47e" stroke-width="1.4"/>
-      <text class="lbl small" x="596" y="560">ספא הזרמים · מחומם</text>
+      <rect x="560" y="526" width="64" height="11" fill="#f6f3ec" stroke="#3d2a14" stroke-width="2"/>
+      <path d="M568 528v7M576 528v7M584 528v7M600 528v7M608 528v7M616 528v7" stroke="#d6cfc0" stroke-width="1.6" stroke-linecap="round"/>
+      <text class="lbl small" x="604" y="560">ספא הזרמים · מחומם</text>
     </g>
 
     <g><title>מזרקת הטירה הקטנה, מול ספא הזרמים</title>
-      <ellipse cx="630" cy="453" rx="13" ry="5.2" fill="#d6ccb6" stroke="#6b6458" stroke-width="1.2"/>
+      <path d="M638 449.3q3.9 1.2 4.1 3.2q.2 2.1-3.1 3.5q-3.2 1.5-8.2 1.9q-5 .5-8.5-1.1q-3.6-1.6-4.1-3.5q-.4-1.9 2.7-3.5q3.1-1.7 8.1-1.7q5-.1 9 1.2z" fill="#d6ccb6" stroke="#6b6458" stroke-width="1.2"/>
       <ellipse cx="630" cy="453" rx="10" ry="3.4" fill="#7cc4da"/>
       <ellipse class="ripple r-pool" cx="630" cy="453.5" rx="4" ry="1.5" fill="none" stroke="#e2f6fc" stroke-width=".9"/>
       <path class="spout" d="M624.5 443 q-4 1 -5 8 M635.5 443 q4 1 5 8" stroke="#9fdcef" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-dasharray="2 2.4"/>
@@ -938,64 +1031,73 @@
 
     <!-- ===== games greenhouse + zula ===== -->
     <g class="spot" data-photo="11" tabindex="0" role="button" aria-label="חממת המשחקים, הסנוקר והפינג פונג – פתיחת תמונה">
-      <rect x="530" y="206" width="188" height="56" rx="16" fill="url(#ribs)" stroke="#5f6a66" stroke-width="2.2"/>
-      <path d="M534 214 q-6 20 0 40 M714 214 q6 20 0 40" stroke="#5f6a66" stroke-width="3" fill="none"/>
-      <rect x="560" y="224" width="30" height="20" rx="2" fill="#2f6fae" stroke="#3d2a14" stroke-width="1.4"/><path d="M575 224 v20" stroke="#f4efe2" stroke-width="1.6"/><path d="M561 234 h28" stroke="#f4efe2" stroke-width=".8"/>
-      <rect x="604" y="222" width="40" height="24" rx="3" fill="#3f8a4a" stroke="#3d2a14" stroke-width="1.6"/><circle cx="614" cy="230" r="2" fill="#f4efe2"/><circle cx="628" cy="238" r="2" fill="#d23a2a"/><circle cx="634" cy="228" r="2" fill="#f2d03a"/>
+      <path d="M530.8 219q.7-3 4.9-7.4q4.2-4.3 7.2-5q3.1-.7 14.2-.5q11.2 .1 22.3-.3q11.2-.4 22.3-.3q11.2 .2 22.3 .7q11.1 .4 22.3 .3q11.1 0 22.3-.4q11.1-.4 22.3-.3q11.1 0 14.2 .6q3.1 .5 7.5 5q4.3 4.4 4.8 7.5q.6 3.1 .6 15.1q.1 12-.5 15.1q-.6 3.1-5 7.3q-4.5 4.2-7.5 4.8q-3 .5-14.1 .8q-11.2 .3-22.3 .2q-11.2-.1-22.3 .2q-11.2 .4-22.3 0q-11.1-.5-22.3-.1q-11.1 .4-22.3 .2q-11.1-.2-22.3-.3q-11.1 0-14.1-.8q-3-.8-7.4-5.1q-4.4-4.2-4.9-7.2q-.6-3.1-.6-15.1q0-12 .7-15z" fill="url(#ribs)" stroke="#3d2a14" stroke-width="2.2"/>
+      <path d="M534 214 q-6 20 0 40 M714 214 q6 20 0 40" stroke="#3d2a14" stroke-width="3" fill="none"/>
+      <path d="M560 224.6q-.1-.7 .6-.6q.8 .1 14.4 0q13.6-.1 14.5-.2q.8-.1 .8 .7q-.1 .9-.3 9.5q-.2 8.6-.1 9.3q.2 .8-.6 .9q-.7 .1-14.3-.1q-13.6-.3-14.2-.3q-.5-.1-.5-.6q0-.6-.1-9.2q0-8.6-.2-9.4z" fill="#2f6fae" stroke="#3d2a14" stroke-width="1.4"/><path d="M575 224.8 v18.4" stroke="#f4efe2" stroke-width="2"/><g stroke="#3d2a14" stroke-width="1.2" stroke-linecap="round"><path d="M566 233 l-3 3.4M584.4 235.4 l3 -3.4"/></g><circle cx="566.6" cy="232.2" r="2.6" fill="#d23a2a" stroke="#3d2a14" stroke-width=".7"/><circle cx="583.8" cy="236.2" r="2.6" fill="#d23a2a" stroke="#3d2a14" stroke-width=".7"/><circle cx="571" cy="238" r="1.1" fill="#fff"/>
+      <path d="M604.4 223.9q.4-1.1 1.5-1.6q1.1-.5 9.6 0q8.5 .6 17 .2q8.5-.3 9.6 0q1.2 .2 1.5 1.4q.4 1.1 .3 10.1q-.1 9-.4 10.1q-.2 1.2-1.4 1.6q-1.1 .5-9.6 .5q-8.5 0-17-.1q-8.5-.2-9.7-.5q-1.2-.2-1.6-1.4q-.4-1.2-.3-10.2q.1-9 .5-10.1z" fill="#3f8a4a" stroke="#3d2a14" stroke-width="1.6"/><circle cx="614" cy="230" r="2" fill="#f4efe2"/><circle cx="628" cy="238" r="2" fill="#d23a2a"/><circle cx="634" cy="228" r="2" fill="#f2d03a"/>
       <path d="M546 216 q20 10 40 0 q20 10 40 0 q20 10 40 0 q20 10 40 0" stroke="#5a4a32" stroke-width="1" fill="none"/>
       <g class="balloons"><circle cx="556" cy="220" r="4" fill="#e0533a"/><circle cx="576" cy="222" r="4" fill="#f2d03a"/><circle cx="596" cy="218" r="4" fill="#4a90d0"/><circle cx="656" cy="220" r="4" fill="#e07a8a"/><circle cx="676" cy="222" r="4" fill="#4caf50"/><circle cx="696" cy="218" r="4" fill="#f08a24"/></g>
       <text class="lbl small" x="624" y="196">חממת המשחקים · סנוקר ופינג פונג</text>
     </g>
     <g><title>חצר הזולה של חממת המשחקים</title>
-      <rect x="722" y="218" width="48" height="44" rx="6" fill="#e9b27a" stroke="#8a4a2a" stroke-width="1.6"/>
+      <path d="M722 222.8q.1-1.3 1.9-2.8q1.8-1.5 3-1.9q1.1-.3 10.1 .2q9 .6 18 .2q9-.3 10.1 0q1 .4 2.9 1.7q1.9 1.3 2 2.6q0 1.2 0 17.2q0 16-.3 17.1q-.3 1.1-1.9 2.6q-1.6 1.6-2.7 1.9q-1.1 .3-10.1 .5q-9 .3-18-.1q-9-.3-10.2-.3q-1.1-.1-2.7-1.8q-1.6-1.6-1.8-2.8q-.3-1.1-.3-17.1q0-16 0-17.2z" fill="#e9b27a" stroke="#8a4a2a" stroke-width="1.6"/>
       <path d="M726 226 h40 M726 240 h40 M726 254 h40" stroke="#c0503a" stroke-width="3"/>
-      <circle cx="734" cy="232" r="5" fill="#4fb3b8" stroke="#3d2a14" stroke-width="1"/><circle cx="758" cy="248" r="5" fill="#f2d03a" stroke="#3d2a14" stroke-width="1"/>
+      <rect x="738" y="234" width="16" height="10" rx="2" fill="#8a5a2a" stroke="#3d2a14" stroke-width="1"/>
+      <g stroke="#3d2a14" stroke-width="1"><path d="M728 228q6 -3 11 1q1 5 -5 6q-7 0 -6 -7z" fill="#4fb3b8"/><path d="M756 249q6 -3 10 2q-1 5 -6 4q-6 -1 -4 -6z" fill="#f2d03a"/><path d="M727 248q5 -4 9 0q0 5 -5 5q-5 -1 -4 -5z" fill="#e07a8a"/><path d="M756 226q5 -3 9 1q0 4 -5 5q-5 -1 -4 -6z" fill="#c0503a"/></g>
       <path d="M720 214 q26 10 52 0" stroke="#5a4a32" stroke-width="1" fill="none"/><g fill="#f6d66a"><circle cx="730" cy="217" r="2"/><circle cx="746" cy="219" r="2"/><circle cx="762" cy="217" r="2"/></g>
       <text class="lbl tiny-c" x="746" y="280">זולה</text>
     </g>
 
     <!-- ===== horse + donkey ===== -->
     <g class="spot" data-photo="15" tabindex="0" role="button" aria-label="הסוס והחמור – פתיחת תמונה">
-      <rect x="772" y="294" width="80" height="48" rx="4" fill="#d9c08a" stroke="#7a4a1e" stroke-width="2.2" stroke-dasharray="7 4"/>
+      <path d="M772.9 296.7q.6-1.2 1.8-2q1.3-.8 13.3-.9q12-.1 24 0q12 .1 24 .2q12 .1 13.3 .8q1.2 .7 2 1.9q.9 1.3 1.1 11.3q.2 10-.2 20q-.3 10-.7 11.6q-.4 1.5-1.9 1.9q-1.6 .4-13.6 .1q-12-.4-24 .3q-12 .6-24 .4q-12-.3-13.3-1q-1.3-.7-1.9-2q-.7-1.3-.6-11.3q.1-10 .1-20q0-10 .6-11.3z" fill="#d9c08a" stroke="#7a4a1e" stroke-width="2.2" stroke-dasharray="7 4"/>
       <g><title>ערימת חציר: הסוס והחמור אוכלים ממנה מדי פעם</title><g transform="translate(816 330)"><path d="M-10 4 q0 -8 10 -9 q10 1 10 9z" fill="#e8c56a" stroke="#8a6a2a" stroke-width="1.2"/><path d="M-5 1 l2 -4 M0 -1 l1 -4 M5 1 l2 -3 M-2 3 l-3 -2 M3 3 l3 -2" stroke="#b08a3a" stroke-width=".8"/></g></g><g data-find="horse"><g transform="translate(790 322)"><use href="#horseBody"/><g transform="translate(9 -2)"><g class="graze"><use href="#horseHead" x="-9" y="2"/></g></g></g></g><g data-find="donkey"><g transform="translate(842 330) scale(-1 1)"><use href="#donkeyBody"/><g transform="translate(8 -2)"><g class="graze g2"><use href="#donkeyHead" x="-8" y="2"/></g></g></g></g>
       <text class="lbl tiny-c" x="812" y="286">סוס וחמור</text>
     </g>
 
     <!-- ===== nursery with its animals ===== -->
     <g><title>המשתלה</title>
-      <rect x="870" y="230" width="262" height="102" rx="14" fill="#f3f5ec" fill-opacity=".75" stroke="#7a8a6a" stroke-width="2" stroke-dasharray="6 4"/>
-      <g fill="#6f9a4a" stroke="#34401e" stroke-width=".9"><circle cx="1000" cy="250" r="4"/><circle cx="1014" cy="250" r="4"/><circle cx="1028" cy="250" r="4"/><circle cx="1042" cy="250" r="4"/>
-        <circle cx="1000" cy="270" r="4"/><circle cx="1014" cy="270" r="4"/><circle cx="1028" cy="270" r="4"/><circle cx="1042" cy="270" r="4"/>
-        <circle cx="886" cy="250" r="4"/><circle cx="886" cy="270" r="4"/><circle cx="886" cy="290" r="4"/><circle cx="886" cy="310" r="4"/></g>
-      <g fill="#e0533a"><circle cx="1014" cy="250" r="1.6"/><circle cx="1028" cy="270" r="1.6"/></g>
+      <path d="M870.5 241.3q.5-2.7 4.3-6.7q3.7-3.9 6.4-4.2q2.8-.2 13.4-.5q10.7-.2 21.3-.3q10.6-.1 21.3 .1q10.6 .1 21.3 .4q10.6 .3 21.2 .2q10.7-.1 21.3-.3q10.6-.3 21.3-.1q10.6 .3 21.2-.2q10.7-.4 21.3-.5q10.7 0 21.3 .4q10.6 .5 21.3 .5q10.6 0 13.2 .6q2.7 .6 6.7 4.2q4.1 3.6 4.5 6.3q.3 2.8 .7 15.1q.3 12.4 .1 24.7q-.1 12.3-.3 24.7q-.1 12.3-.7 15q-.7 2.7-4.5 6.3q-3.9 3.6-6.5 4.2q-2.6 .6-13.2 .9q-10.7 .3-21.3-.3q-10.6-.7-21.3 0q-10.6 .7-21.3 .3q-10.6-.4-21.2-.5q-10.7-.1-21.3 .4q-10.6 .5-21.3 .4q-10.6-.2-21.2-.3q-10.7-.2-21.3 0q-10.7 .2-21.3 .4q-10.6 .1-21.3-.1q-10.6-.2-13.3-.8q-2.7-.6-6.4-4.4q-3.7-3.9-4.2-6.5q-.5-2.7-.7-15q-.3-12.4-.4-24.7q-.2-12.3 .1-24.7q.2-12.3 .8-15z" fill="#f3f5ec" fill-opacity=".75" stroke="#7a8a6a" stroke-width="2" stroke-dasharray="6 4"/>
+      <!-- seedling trays and terracotta pots -->
+      <use href="#tray" x="1004" y="250"/><use href="#tray" x="1032" y="251"/><use href="#tray" x="1006" y="272"/><use href="#tray" transform="translate(1033 271) rotate(3)"/>
+      <use href="#pot" x="886" y="246"/><use href="#pot" x="890" y="266"/><use href="#pot" x="885" y="288"/><use href="#pot" transform="translate(889 308) scale(1.15)"/>
+      <g fill="#e0533a"><circle cx="887" cy="242.4" r="1.3"/><circle cx="890" cy="304.6" r="1.3"/></g>
       <g><title>הסככה של המשתלה, עם הגג האדום</title>
-        <rect x="1056" y="238" width="68" height="42" rx="2" fill="#e9dcc0" stroke="#5a3b1e" stroke-width="1.6"/>
+        <path d="M1056 238.6q-.1-.7 .6-.7q.8 0 11.7 .2q10.8 .3 21.7 .3q10.9 0 21.7-.3q10.9-.3 11.7-.3q.7 .1 .8 .8q0 .8 0 10.6q-.1 9.8-.1 19.6q0 9.8-.2 10.4q-.2 .5-.7 .7q-.6 .2-11.5 .4q-10.8 .2-21.7 .4q-10.9 .1-21.7-.1q-10.9-.3-11.5-.5q-.7-.2-.7-.9q0-.6 .3-10.4q.2-9.8-.1-19.6q-.3-9.8-.3-10.6z" fill="#e9dcc0" stroke="#3d2a14" stroke-width="1.6"/>
         <path d="M1052 240 h76 l-6 18 h-64z" fill="#c0533a" stroke="#6e2a1a" stroke-width="1.6" stroke-linejoin="round"/>
         <path d="M1062 244 v10 M1074 244 v10 M1086 244 v10 M1098 244 v10 M1110 244 v10" stroke="#9a3c28" stroke-width="1.2"/>
-        <g fill="#6f9a4a" stroke="#34401e" stroke-width=".9"><circle cx="1068" cy="270" r="4"/><circle cx="1082" cy="270" r="4"/><circle cx="1096" cy="270" r="4"/><circle cx="1110" cy="270" r="4"/></g>
+        <use href="#pot" x="1068" y="266"/><use href="#pot" x="1082" y="267"/><use href="#pot" transform="translate(1096 266) scale(.9)"/><use href="#pot" x="1110" y="267"/>
       </g>
       <text class="lbl small" x="1000" y="222">המשתלה</text>
     </g>
     <g data-find="parrots" data-poke="hop"><title>תוכים: דררות</title><use href="#cage" x="954" y="262"/><g><use href="#parrot" x="948" y="262"/></g><g><use href="#parrot" x="960" y="260"/></g><g data-find="quail"><use href="#quail" x="946" y="271"/></g></g>
-    <g data-find="fish"><title>דגים</title><ellipse cx="946" cy="304" rx="20" ry="11" fill="#5aa3b8" stroke="#2c6575" stroke-width="1.6"/><g class="swim mini"><use href="#fish" x="940" y="304"/></g><g class="swim s2 mini"><use href="#fish" x="952" y="300"/></g></g>
+    <g data-find="fish"><title>דגים</title><path d="M942.8 314.7q-6.2-.6-10.7-3.1q-4.4-2.4-5.5-6q-1-3.5 2.4-6.2q3.4-2.8 8.7-4.4q5.4-1.6 11.6-1.5q6.3 0 10.8 2.6q4.5 2.6 5.5 6.2q1 3.6-2.1 6.8q-3.1 3.1-8.8 4.7q-5.6 1.5-11.9 .9z" fill="#5aa3b8" stroke="#2c6575" stroke-width="1.6"/><g class="swim mini"><use href="#fish" x="940" y="304"/></g><g class="swim s2 mini"><use href="#fish" x="952" y="300"/></g></g>
     <g><title>ארנבים ותרנגולים</title>
-      <rect x="1036" y="290" width="56" height="34" rx="4" fill="#ecdcb4" stroke="#7a4a1e" stroke-width="1.6" stroke-dasharray="5 3"/>
+      <path d="M1036.8 292.6q.5-1.3 1.8-1.9q1.4-.6 13.4-.9q12-.4 24-.1q12 .3 13.3 1q1.4 .6 1.9 2q.6 1.3 .8 14.3q.2 13-.4 14.4q-.7 1.5-2.2 2.1q-1.4 .7-13.4 .2q-12-.4-24 .1q-12 .5-13.5-.2q-1.5-.6-2-2.1q-.5-1.5-.4-14.5q.2-13 .7-14.4z" fill="#ecdcb4" stroke="#7a4a1e" stroke-width="1.6" stroke-dasharray="5 3"/>
       <g data-find="rabbits" data-poke="hop"><title>ארנבים: לחצו והם יקפצו</title><g><use href="#rabbit" x="1050" y="312"/></g><g><use href="#rabbit" x="1066" y="304"/></g></g><g data-find="hens"><g class="peck p3"><use href="#hen" x="1080" y="314"/></g></g>
     </g>
 
     <!-- ===== granary ===== -->
-    <g><title>אסם התבואה</title>
-      <path d="M978 410 l26 -16 l26 16 v30 h-52z" fill="#b5552b" stroke="#3d2a14" stroke-width="2" stroke-linejoin="round"/>
-      <rect x="994" y="420" width="20" height="20" fill="#7a3a1e" stroke="#f4efe2" stroke-width="1.6"/>
-      <use href="#bale" x="1046" y="404"/><use href="#bale" x="1062" y="412"/><g><title>באלת קש וקלשון בפתח האסם</title><rect x="1016" y="434" width="17" height="9" rx="1.5" fill="#e8c56a" stroke="#8a6a2a" stroke-width="1.1"/><path d="M1019 437 h11 M1019 440 h11" stroke="#b08a3a" stroke-width=".7"/><path d="M1024.5 436.5 L1031 417" stroke="#8a5a2a" stroke-width="1.7" stroke-linecap="round"/><path d="M1022 435.6 h5 M1022.6 435.6 v2.4 M1024.5 435.6 v2.4 M1026.4 435.6 v2.4" stroke="#6a6a6a" stroke-width=".9" fill="none"/></g>
-      <text class="lbl tiny-c" x="1004" y="388">אסם</text>
+    <!-- the granary: a tin roof on posts, open toward the path (top) and closed by a tin wall on the side facing Etrog (owner, 11.12) -->
+    <g><title>האסם: גג פח על עמודים, פתוח לכיוון השביל</title>
+      <path d="M1014 398q2 -10 10 -10q8 -1 12 6q4 4 2 8z" fill="#e8c56a" stroke="#3d2a14" stroke-width="1.1"/><path d="M1020 394l2 -3M1026 392l1 -3M1031 395l2 -2" stroke="#b08a3a" stroke-width=".8"/>
+      <rect x="974" y="394" width="5" height="5" fill="#4a2a10"/><rect x="1031" y="394" width="5" height="5" fill="#4a2a10"/>
+      <path d="M975.9 398.8q.2-.7 .9-.9q.6-.2 9.8 0q9.2 .2 18.4 .3q9.2 .1 18.4-.1q9.2-.3 10-.4q.9 0 .7 .9q-.3 .8-.2 14.4q.1 13.6 .1 14.3q0 .7-.7 .8q-.7 .1-9.9 .4q-9.2 .3-18.4-.4q-9.2-.8-18.4-.4q-9.2 .3-9.8 .2q-.6-.1-.8-.7q-.3-.6-.3-14.2q0-13.6 .2-14.2z" fill="#aeb1ac" stroke="#3d2a14" stroke-width="2"/>
+      <path d="M980 401.5V424.5M984.4 401.5V424.5M988.8 401.5V424.5M993.2 401.5V424.5M997.6 401.5V424.5M1002 401.5V424.5M1006.4 401.5V424.5M1010.8 401.5V424.5M1015.2 401.5V424.5M1019.6 401.5V424.5M1024 401.5V424.5M1028.4 401.5V424.5" stroke="#8c8f8b" stroke-width="1.1"/>
+      <path d="M1010 404q6 -3 10 1q-1 6 -7 5q-5 -1 -3 -6zM984 416q4 -2 6 1q-1 4 -4 3q-3 0 -2 -4z" fill="#b9754a" opacity=".55"/>
+      <path d="M976 428.7q.1-.6 .7-.7q.7 0 9.9-.4q9.2-.4 18.4-.2q9.2 .1 18.4 .2q9.2 .2 10 .3q.7 0 .6 .7q-.2 .8-.2 5.9q.1 5.1 .3 5.9q.2 .9-.7 .7q-.8-.1-10-.2q-9.2 0-18.4 0q-9.2 0-18.4 .1q-9.2 .1-10 .1q-.7 0-.6-.7q.2-.8 .1-5.9q-.1-5.1-.1-5.8z" fill="#9c9f9b" stroke="#3d2a14" stroke-width="2"/>
+      <path d="M980.5 431V439M984.9 431V439M989.3 431V439M993.7 431V439M998.1 431V439M1002.5 431V439M1006.9 431V439M1011.3 431V439M1015.7 431V439M1020.1 431V439M1024.5 431V439M1028.9 431V439" stroke="#7e817d" stroke-width="1"/>
+      <use href="#bale" x="1050" y="404"/><use href="#bale" transform="translate(1062 415) scale(-1 1)"/>
+      <g><title>קלשון ליד ערימת הקש</title><path d="M1038.5 398 L1045 381" stroke="#8a5a2a" stroke-width="1.7" stroke-linecap="round"/><path d="M1036.5 402.5 v-2.4 q2 -2.4 4 0 v2.4" stroke="#6a6a6a" stroke-width="1" fill="none"/></g>
+      <path d="M966 402q-1 -3 -3 -5M968 402q0 -4 1 -6M1042 444q-1 -3 -3 -4M1044 444q.4 -3 1.6 -5" stroke="#7f9a50" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+      <text class="lbl tiny-c" x="996" y="388">אסם</text>
     </g>
 
     <!-- ===== big petting zoo ===== -->
     <g class="spot" data-photo="5" tabindex="0" role="button" aria-label="פינת החי הגדולה – פתיחת תמונה">
-      <rect x="760" y="454" width="140" height="74" rx="8" fill="url(#net)" stroke="#5a4a32" stroke-width="2.2"/>
-      <ellipse cx="878" cy="472" rx="14" ry="8" fill="#5aa3b8" stroke="#2c6575" stroke-width="1.4"/>
-      <ellipse cx="878" cy="508" rx="16" ry="10" fill="#5aa3b8" stroke="#2c6575" stroke-width="1.4"/>
+      <path d="M760.4 460.5q.5-1.4 2.5-3.8q1.9-2.4 3.5-2.6q1.6-.2 11.9-.2q10.4 0 20.7 .1q10.3 .1 20.7-.3q10.3-.5 20.6-.5q10.4 0 20.7 .2q10.3 .2 20.7 .3q10.3 .1 11.9 .4q1.6 .2 3.7 2.5q2.2 2.3 2.4 3.9q.2 1.5-.1 11.2q-.4 9.6-.1 19.3q.2 9.7 .4 19.3q.2 9.7-.4 11.1q-.5 1.5-2.4 3.9q-1.9 2.5-3.5 2.6q-1.6 .1-11.9 .1q-10.4 .1-20.7 .2q-10.3 .1-20.7 .3q-10.3 .2-20.6-.3q-10.4-.5-20.7-.5q-10.3-.1-20.7 .1q-10.3 .1-11.8-.3q-1.4-.4-3.8-2.4q-2.4-1.9-2.4-3.5q-.1-1.6-.5-11.3q-.3-9.6 0-19.3q.3-9.7 .1-19.3q-.1-9.7 .5-11.2z" fill="url(#net)" stroke="#3d2a14" stroke-width="2.2"/>
+      <path d="M879.2 464.7q5.3 .2 8.7 2.6q3.4 2.4 2.9 5.4q-.4 3-4.6 4.8q-4.1 1.8-9.5 1.9q-5.4 0-9-2.4q-3.5-2.5-2.7-5.6q.8-3 4.8-4.9q4.1-1.9 9.4-1.8z" fill="#5aa3b8" stroke="#2c6575" stroke-width="1.4"/>
+      <path d="M866 513.7q-4.1-2.9-2.9-6.7q1.1-3.9 5.9-6.3q4.8-2.5 10.9-2.1q6.2 .5 9.8 3.6q3.7 3.2 3.1 7.1q-.5 3.9-5.6 6.2q-5 2.3-11 1.6q-6.1-.6-10.2-3.4z" fill="#5aa3b8" stroke="#2c6575" stroke-width="1.4"/>
       <g data-find="turtle"><title>הצב: צולל ועולה</title><ellipse class="ripple r-dive" cx="878" cy="472" rx="5" ry="2.4" fill="none" stroke="#e2f6fc" stroke-width="1"/><g class="dive"><g transform="translate(878 472) scale(.8)"><use href="#turtle"/></g></g></g>
       <g data-find="ducks" data-poke="flap"><title>ברווז: לחצו והוא ינפנף בכנפיים</title><ellipse class="ripple r-flap" cx="878" cy="511" rx="7" ry="2.6" fill="none" stroke="#e2f6fc" stroke-width="1"/><ellipse class="ripple r-flap r2" cx="878" cy="511" rx="7" ry="2.6" fill="none" stroke="#e2f6fc" stroke-width=".9"/><use href="#duck" x="878" y="510"/><path class="wing" d="M873 506 q5 -7 11 -3 q-5 2 -11 3z" fill="#6b5034" stroke="#3d2a14" stroke-width=".9"/></g>
       <g data-find="peacock" data-poke="fan" data-poke-ms="3400"><title>הטווס: לחצו והוא יפרוש זנב</title><g transform="translate(786 494)"><g class="pc-train"><use href="#peacockTrain"/></g><g class="pc-fan"><use href="#peacockFan"/></g><use href="#peacockBody"/></g></g><g data-find="turkey"><use href="#turkey" x="818" y="500"/></g>
@@ -1005,26 +1107,31 @@
       <g data-find="guineafowl"><title>פניניות</title><g class="peck p2"><use href="#guinea" x="771" y="474"/></g><g class="peck"><use href="#guinea" x="781" y="467"/></g></g>
       <text class="lbl small" x="830" y="550">פינת החי הגדולה</text>
     </g>
-    <g><title>שולחן פיקניק מעץ ליד פינת החי</title><ellipse cx="881" cy="449" rx="17" ry="3" fill="#3d2a14" opacity=".14"/><path d="M868 428.5 v2 M892 428.5 v2 M868 442 v2 M892 442 v2" stroke="#5a3b1e" stroke-width="1.6"/><g fill="#9a6a36" stroke="#3d2a14" stroke-width=".9"><rect x="866" y="423.5" width="28" height="5" rx="1.4"/><rect x="864" y="430" width="32" height="12.5" rx="1.6"/><rect x="866" y="444" width="28" height="5" rx="1.4"/></g><path d="M864.5 434.2 h31 M864.5 438.4 h31 M866.5 426 h27 M866.5 446.5 h27" stroke="#6b4423" stroke-width=".7"/></g>
+    <g><title>שולחן פיקניק מעץ ליד פינת החי</title><ellipse cx="881" cy="449" rx="17" ry="3" fill="#3d2a14" opacity=".14"/><g fill="#9a6a36" stroke="#3d2a14" stroke-width=".9"><rect x="868" y="423" width="26" height="4" rx="1.2"/><path d="M864.1 430.4q.2-.5 .7-.8q.6-.3 16.2 0q15.6 .2 16.2 .2q.7-.1 .8 .6q.1 .6 .1 5.7q0 5.1 0 5.9q.1 .8-.7 .9q-.8 0-16.4-.3q-15.6-.3-16.2-.3q-.5 0-.8-.5q-.3-.6-.1-5.7q.1-5.1 .2-5.7z" fill="#a8743e"/><rect x="868" y="445.2" width="26" height="4" rx="1.2"/></g><g fill="#3d2a14"><rect x="866" y="427" width="2.4" height="2.6"/><rect x="893.6" y="427" width="2.4" height="2.6"/><rect x="866" y="442.6" width="2.4" height="2.6"/><rect x="893.6" y="442.6" width="2.4" height="2.6"/></g><path d="M866.6 434h29M866.6 438.2h29" stroke="#7a4e24" stroke-width=".7"/></g>
 
     <!-- ===== sheep pen ===== -->
     <g class="spot" data-photo="15" tabindex="0" role="button" aria-label="הכבשים והעז – פתיחת תמונה">
-      <rect x="906" y="454" width="52" height="66" rx="4" fill="#dccb9a" stroke="#7a4a1e" stroke-width="2.2" stroke-dasharray="6 4"/>
+      <path d="M906.6 456.6q.5-1.5 2-2.1q1.4-.7 12.4-.2q11 .5 22 .2q11-.3 12.4 .2q1.5 .4 1.9 1.9q.4 1.4 .3 11.1q-.1 9.6 .2 19.3q.4 9.7 .1 19.3q-.2 9.7-.8 10.9q-.6 1.3-1.9 2.2q-1.2 .9-12.2 .7q-11-.3-22-.3q-11 0-12.4-.5q-1.4-.5-1.9-1.9q-.6-1.4-.6-11.1q0-9.6-.3-19.3q-.4-9.7-.1-19.3q.3-9.7 .9-11.1z" fill="#dccb9a" stroke="#7a4a1e" stroke-width="2.2" stroke-dasharray="6 4"/>
       <g><title>שוקת מים</title><rect x="933" y="465" width="18" height="6.5" rx="1.6" fill="#8a7a64" stroke="#3d2a14" stroke-width="1"/><rect x="935" y="466.6" width="14" height="3.2" rx="1" fill="#7cc4da"/><ellipse class="ripple r-trough" cx="940" cy="468.2" rx="2.4" ry="1" fill="none" stroke="#e2f6fc" stroke-width=".7"/></g><g data-find="sheep"><g class="peck sip"><use href="#sheep" x="920" y="472"/></g><g class="amble"><use href="#sheep" x="944" y="487"/></g></g><g data-find="goat"><use href="#goat" transform="translate(934 505) scale(-1 1)"/></g>
       <text class="lbl tiny-c" x="932" y="446">כבשים</text>
     </g>
-    <g class="spot" data-find="dog" data-photo="10" tabindex="0" role="button" aria-label="ריקו, הכלב של המתחם – פתיחת תמונה"><title>ריקו, הכלב של המתחם</title><g transform="translate(938 538)"><path class="dog-tail" d="M-10 -1 q-10 1 -10 -9 q0 -5 4 -6 q0 6 3 8 q3 3 5 3z" fill="#f7f0e2" stroke="#3d2a14" stroke-width="1.3" stroke-linejoin="round"/><use href="#dog"/></g></g>
+    <g class="spot" data-find="dog" data-photo="10" tabindex="0" role="button" aria-label="ריקו, הכלב של המתחם – פתיחת תמונה"><title>ריקו, הכלב של המתחם</title><g transform="translate(936 540) scale(.75)"><path class="dog-tail" d="M-10 -1 q-10 1 -10 -9 q0 -5 4 -6 q0 6 3 8 q3 3 5 3z" fill="#f7f0e2" stroke="#3d2a14" stroke-width="1.3" stroke-linejoin="round"/><use href="#dog"/></g></g>
 
     <!-- ===== cabin Etrog (new) + its big yard ===== -->
     <g class="spot cabin" data-cabin="etrog" tabindex="0" role="button" aria-label="בקתת אתרוג – פרטים">
-      <path d="M1034 521 l98 -3 l-4 68 l-92 4z" fill="url(#planks)" stroke="#5a3b1e" stroke-width="1.6"/>
-      <use href="#chair" x="1092" y="546"/><use href="#chair" x="1112" y="562"/><use href="#chair" x="1092" y="572"/><rect x="1100" y="552" width="20" height="12" rx="2" fill="#8a5a2a"/>
-      <rect x="966" y="456" width="118" height="56" rx="18" fill="url(#pod)" stroke="#3d2a14" stroke-width="2.2"/>
-      <rect x="966" y="512" width="118" height="10" fill="#e0b070" stroke="#3d2a14" stroke-width="2"/>
-      <rect x="976" y="514" width="9" height="6" fill="#2f4f7a"/><rect x="1068" y="514" width="9" height="6" fill="#2f4f7a"/>
-      <rect x="1058" y="450" width="12" height="7" fill="#7a4e24" stroke="#3d2a14" stroke-width="1.1"/><rect x="1060" y="513" width="12" height="9" fill="#7a4e24" stroke="#3d2a14" stroke-width="1"/>
-      <rect x="988" y="470" width="74" height="24" rx="6" class="sign"/><text class="lbl sign-t" x="1025" y="488">אתרוג</text>
-      <g class="new-badge"><rect x="1062" y="440" width="44" height="18" rx="5" fill="#b5552b" transform="rotate(8 1084 449)"/><text class="lbl badge-t" x="1084" y="454" transform="rotate(8 1084 449)">חדשה!</text></g>
+      <!-- the big private yard: a long lawn edged with bushes, stacked red plastic chairs (photo 33), a little deck at the door -->
+      <path d="M1032 528q50 -3 98 -4l-3 64q-46 3 -92 4z" fill="url(#lawn)" stroke="#6f9a4a" stroke-width="1.6"/>
+      <use href="#bush" transform="translate(1124 536) scale(.8)"/><use href="#bush" transform="translate(1126 556) scale(-.85 .85)"/><use href="#bush" transform="translate(1122 578) scale(.8)"/><use href="#bush" transform="translate(1100 590) scale(-.8 .8)"/><use href="#bush" transform="translate(1072 592) scale(.75)"/><use href="#bush" transform="translate(1046 592) scale(-.8 .8)"/>
+      <use href="#rchair" x="1092" y="553"/><use href="#rchair" x="1093.6" y="551"/><use href="#rchair" x="1095.2" y="549"/><use href="#rchair" transform="translate(1076 568) rotate(-14)"/><use href="#rchair" transform="translate(1104 572) rotate(18)"/><use href="#rchair" transform="translate(1062 552) rotate(6)"/>
+      <rect x="1050" y="526" width="26" height="10" fill="url(#planks)" stroke="#3d2a14" stroke-width="1.2"/>
+      <!-- the cabin: an arched pod roof and its front wall -->
+      <path d="M966.9 470.6q.8-3.3 5.6-8.1q4.8-4.7 8.1-5.4q3.4-.8 13.6-.5q10.3 .2 20.6-.6q10.2-.9 20.4-.1q10.3 .7 20.6 .5q10.2-.2 13.6 .4q3.5 .6 8.4 5.5q4.9 4.8 5.6 8.2q.7 3.5 .7 13.5q-.1 10-.9 13.4q-.8 3.4-5.7 8.1q-4.8 4.7-8.1 5.7q-3.4 1-13.6 .7q-10.3-.2-20.6 .1q-10.2 .2-20.4 .5q-10.3 .2-20.6-.1q-10.2-.2-13.7-1q-3.4-.7-8.4-5.6q-5-4.8-5.5-8.3q-.5-3.5-.6-13.5q0-10 .9-13.4z" fill="url(#pod)" stroke="#3d2a14" stroke-width="2.2"/>
+      <path d="M966 512.6q-.3-.9 .6-.6q.8 .2 12.3-.3q11.5-.6 23.1 .1q11.5 .7 23 .4q11.5-.4 23-.3q11.6 0 23.1-.1q11.5-.1 12.1 .2q.6 .2 .7 .8q0 .6 0 6.2q-.1 5.6 0 6.3q.1 .7-.6 .6q-.7 0-12.2 .2q-11.5 .3-23.1-.1q-11.5-.4-23 .1q-11.5 .4-23-.1q-11.6-.5-23.1-.3q-11.5 .2-12.1 .1q-.5-.1-.8-.6q-.3-.6 0-6.2q.2-5.6 0-6.4z" fill="#e0b070" stroke="#3d2a14" stroke-width="2"/>
+      <path d="M969 516.6h112M969 521.2h112" stroke="#c4914c" stroke-width="1"/>
+      <rect x="975" y="515.5" width="8" height="7" fill="#2f4f7a" stroke="#3d2a14" stroke-width=".8"/><rect x="1071" y="515.5" width="8" height="7" fill="#2f4f7a" stroke="#3d2a14" stroke-width=".8"/><rect x="1057" y="514.5" width="9" height="11.5" fill="#7a4e24" stroke="#3d2a14" stroke-width=".9"/>
+      <rect x="1058" y="450" width="12" height="7" fill="#7a4e24" stroke="#3d2a14" stroke-width="1.1"/>
+      <g transform="rotate(-1.5 1022 518)"><path d="M994 510.8q.2-.6 .8-.8q.6-.2 13.9 0q13.3 .2 26.6 0q13.3-.2 13.8 .1q.6 .2 .7 .8q0 .5 0 7.6q-.1 7.1 .2 7.9q.2 .8-.6 .6q-.8-.3-14.1 0q-13.3 .3-26.6 0q-13.3-.3-14.1-.1q-.7 .2-.6-.5q.2-.8 0-7.9q-.1-7.1 0-7.7z" class="sign"/><text class="lbl sign-t" x="1022" y="523.4">אתרוג</text></g>
+      <g class="new-badge"><path d="M1062.7 443.3q1-1.6 2.6-2.5q1.7-.8 10.2-1.1q8.5-.4 17 0q8.5 .4 10.3 1q1.8 .7 2.5 2.5q.6 1.8 .5 5.8q-.1 4-.8 5.7q-.6 1.7-2.3 2.6q-1.7 .9-10.2 .8q-8.5-.2-17-.2q-8.5 0-10.4-.6q-1.9-.5-2.4-2.4q-.6-1.9-.8-5.9q-.1-4 .8-5.7z" fill="#9c4620" transform="rotate(8 1084 449)"/><text class="lbl badge-t" x="1084" y="454" transform="rotate(8 1084 449)">חדשה!</text></g>
       <text class="lbl tiny-c" x="1080" y="612">חצר גדולה על הנוף</text>
     </g>
   </g>
@@ -1041,22 +1148,25 @@
 
   <!-- title sign -->
   <g transform="translate(600 54)">
-    <path d="M-136 -26 q0 -8 10 -8 h252 q10 0 10 8 v40 q0 8 -10 8 h-252 q-10 0 -10 -8z" fill="#c99a5c" stroke="#5a3b1e" stroke-width="2.2"/>
+    <path d="M-136 -26 q0 -8 10 -8 h252 q10 0 10 8 v40 q0 8 -10 8 h-252 q-10 0 -10 -8z" fill="#c99a5c" stroke="#3d2a14" stroke-width="2.2"/>
     <path d="M-126 -20 h252 M-126 0 h252 M-126 16 h252" stroke="#b08048" stroke-width="1"/>
-    <path d="M-90 22 v26 M90 22 v26" stroke="#5a3b1e" stroke-width="4"/>
+    <ellipse cx="-88" cy="49" rx="9" ry="2.6" fill="#3d2a14" opacity=".22"/><ellipse cx="92" cy="49" rx="9" ry="2.6" fill="#3d2a14" opacity=".22"/>
+    <path d="M-90 22 v26 M90 22 v26" stroke="#3d2a14" stroke-width="4" stroke-linecap="round"/>
+    <path d="M-97 49q-1 -4 -3 -6M-95 49q0 -5 1 -7M-84 49q.4 -4 2 -5M84 49q-1 -4 -3 -5M97 49q0 -5 1.4 -7M99 49q1 -3 3 -4" stroke="#7f9a50" stroke-width="1.3" fill="none" stroke-linecap="round"/>
     <text class="lbl title-lbl" x="1" y="2">בוסתן הנחל</text>
   </g>
   <g class="disc-btn" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="mapDisc" aria-label="איור להמחשה בלבד. לחצו לפרטים">
-    <rect x="992" y="20" width="156" height="24" rx="12" fill="#f6ead0" stroke="#b08a52" stroke-width="1.2"/>
-    <circle cx="1132" cy="32" r="8" fill="#b08a52"/><text x="1132" y="36" style="font:700 12px Georgia,serif;fill:#fff;stroke:none;direction:ltr;text-anchor:middle">i</text>
-    <text class="lbl tiny" x="1120" y="38">איור להמחשה בלבד</text>
+    <g transform="rotate(-2.5 1070 32)">
+    <rect x="996" y="19" width="148" height="26" rx="2" fill="#f6ead0" stroke="#74491c" stroke-width="1.4" stroke-dasharray="5 2.5"/>
+    <text class="lbl tiny" x="1070" y="38" style="text-anchor:middle;fill:#6e4519">איור להמחשה בלבד</text>
+    </g>
   </g>
   <rect width="1200" height="720" fill="url(#burn)" pointer-events="none"/>
-  <!-- age: warm tint, fold creases (thirds and middle), a tea ring, a darkened torn rim -->
+  <!-- age: warm tint, fold creases in thirds only (no half fold: it would cross them), a tea ring, a darkened torn rim -->
   <g class="age" pointer-events="none">
     <rect width="1200" height="720" fill="#c49a5a" opacity=".13" style="mix-blend-mode:multiply"/>
-    <path d="M0 0h400v360H0z M800 0h400v360H800z M400 360h400v360H400z" fill="#6b4216" opacity=".055"/>
-    <path d="M400 0h400v360H400z M0 360h400v360H0z M800 360h400v360H800z" fill="#fff8e6" opacity=".06"/>
+    <path d="M0 0h400v720H0z M800 0h400v720H800z" fill="#6b4216" opacity=".055"/>
+    <path d="M400 0h400v720H400z" fill="#fff8e6" opacity=".06"/>
     <rect x="384" width="32" height="720" fill="url(#creaseV)"/>
     <rect x="784" width="32" height="720" fill="url(#creaseV)"/>
     <g filter="url(#rough)">
@@ -1078,40 +1188,47 @@
       <ellipse cx="9" cy="13" rx="44" ry="40" fill="url(#softShadow)"/>
       <path d="M-27 -12 h-11 a12 12 0 0 0 0 24 h11" fill="none" stroke="#7d6c52" stroke-width="11"/>
       <path d="M-27 -12 h-11 a12 12 0 0 0 0 24 h11" fill="none" stroke="#efe6d4" stroke-width="7"/>
-      <circle r="32" fill="url(#mugG)" stroke="#7d6c52" stroke-width="1.6"/>
+      <!-- flat, cel-shaded props in the map's own ink -->
+      <circle r="32" fill="#f3ead8" stroke="#3d2a14" stroke-width="1.6"/>
+      <path d="M22 -23a32 32 0 0 1 -44 46a29 29 0 0 0 44 -46z" fill="#d9ccb0"/>
       <circle r="29.5" fill="none" stroke="#3f6f8a" stroke-width="2.6"/>
-      <circle r="25" fill="url(#teaG)" stroke="#4a2408" stroke-width="1"/>
-      <g transform="translate(7 6) rotate(20)"><circle r="7.5" fill="#f8e88a" stroke="#d9b22a" stroke-width="1.4"/><path d="M0 -6 v12 M-5.2 -3 l10.4 6 M-5.2 3 l10.4 -6" stroke="#e8c84a" stroke-width=".9"/></g>
-      <ellipse cx="-9" cy="-10" rx="10" ry="4" fill="#fff" opacity=".28" transform="rotate(-32 -9 -10)"/>
+      <circle r="25" fill="#9a5420" stroke="#3d2a14" stroke-width="1"/>
+      <path d="M17 -18a25 25 0 0 1 -35 35a21 21 0 0 0 35 -35z" fill="#7a3c12"/>
+      <!-- a lemon slice: separate segments with a gap in the middle, no spokes -->
+      <g transform="translate(7 6) rotate(20)"><circle r="7.5" fill="#f8e88a" stroke="#c9a22a" stroke-width="1.3"/><g fill="#f2d65a"><path d="M0 -1.3q1.6 -2.6 0 -5q-1.6 2.4 0 5z"/><path d="M0 -1.3q1.6 -2.6 0 -5q-1.6 2.4 0 5z" transform="rotate(60)"/><path d="M0 -1.3q1.6 -2.6 0 -5q-1.6 2.4 0 5z" transform="rotate(120)"/><path d="M0 -1.3q1.6 -2.6 0 -5q-1.6 2.4 0 5z" transform="rotate(180)"/><path d="M0 -1.3q1.6 -2.6 0 -5q-1.6 2.4 0 5z" transform="rotate(240)"/><path d="M0 -1.3q1.6 -2.6 0 -5q-1.6 2.4 0 5z" transform="rotate(300)"/></g></g>
+      <path d="M-24 -6a25 25 0 0 1 16 -17" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2.2" stroke-linecap="round"/>
     </g>
     <!-- a pomegranate (top right) -->
     <g transform="translate(1194 8)">
       <ellipse cx="8" cy="12" rx="36" ry="32" fill="url(#softShadow)"/>
-      <circle r="26" fill="url(#pomG)" stroke="#4e0c12" stroke-width="1.4"/>
-      <path d="M-6 -2 q8 -10 18 -4" fill="none" stroke="#ff9a8a" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/>
+      <circle r="26" fill="#b8202c" stroke="#3d0a10" stroke-width="1.4"/>
+      <path d="M18 -18a26 26 0 0 1 -36 37a22 22 0 0 0 36 -37z" fill="#8a1620"/>
       <g transform="rotate(-128) translate(0 -25)"><path d="M-8 2 l-3 -10 5 4 2 -9 3 9 4 -7 1 10 z" fill="#7a2a1e" stroke="#3e0d0a" stroke-width="1.1" stroke-linejoin="round"/></g>
-      <ellipse cx="-9" cy="-10" rx="8" ry="4.5" fill="#fff" opacity=".35" transform="rotate(-35 -9 -10)"/>
+      <path d="M-18 -6a20 20 0 0 1 12 -13" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
     </g>
     <!-- an etrog with its leaf (bottom right) -->
     <g transform="translate(1188 712) rotate(-28)">
       <ellipse cx="6" cy="12" rx="40" ry="28" fill="url(#softShadow)"/>
       <path d="M26 -4 q20 -14 36 -6 q-14 14 -36 6z" fill="#5f8a3a" stroke="#2f4a1c" stroke-width="1.2"/><path d="M28 -4 q16 -6 32 -6" stroke="#2f4a1c" stroke-width=".8" fill="none"/>
-      <path d="M-33 0 C-33 -18 -14 -22 4 -21 C22 -20 32 -10 32 0 C32 12 20 21 2 21 C-16 21 -33 16 -33 0Z" fill="url(#etrogG)" stroke="#8a6512" stroke-width="1.3"/>
+      <path d="M-33 0 C-33 -18 -14 -22 4 -21 C22 -20 32 -10 32 0 C32 12 20 21 2 21 C-16 21 -33 16 -33 0Z" fill="#efc93a" stroke="#6b4a0e" stroke-width="1.3"/>
+      <path d="M30 4C28 14 18 21 2 21C-14 21 -28 17 -32 6C-22 14 -6 16 6 15C18 14 26 10 30 4Z" fill="#d1a524"/>
       <path d="M-33 0 l-6 -1 l6 -2z" fill="#9a7a2a"/>
       <g fill="#c89a1e" opacity=".5"><circle cx="-14" cy="6" r="1"/><circle cx="-2" cy="-8" r="1"/><circle cx="10" cy="9" r="1"/><circle cx="18" cy="-6" r="1"/><circle cx="-20" cy="-6" r="1"/><circle cx="4" cy="2" r=".9"/></g>
-      <ellipse cx="-6" cy="-11" rx="13" ry="4" fill="#fff" opacity=".35"/>
+      <path d="M-20 -12q10 -6 24 -5" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>
     </g>
     <!-- two figs, one cut open (bottom left) -->
     <g transform="translate(10 708)">
       <ellipse cx="10" cy="12" rx="42" ry="32" fill="url(#softShadow)"/>
       <g transform="translate(-10 4) rotate(-50)">
-        <path d="M0 -26 q4 0 4 5 q14 8 14 24 a18 18 0 0 1 -36 0 q0 -16 14 -24 q0 -5 4 -5z" fill="url(#figG)" stroke="#2a0d24" stroke-width="1.3"/>
+        <path d="M0 -26 q4 0 4 5 q14 8 14 24 a18 18 0 0 1 -36 0 q0 -16 14 -24 q0 -5 4 -5z" fill="#5a2450" stroke="#2a0d24" stroke-width="1.3"/>
+        <path d="M12 -6q8 10 4 18q-6 10 -18 9q12 -6 14 -27z" fill="#3e1438"/>
         <path d="M-1 -26 l1 -6" stroke="#5a4a24" stroke-width="2.6" stroke-linecap="round"/>
-        <ellipse cx="-7" cy="0" rx="4" ry="9" fill="#fff" opacity=".18"/>
+        <path d="M-9 -6q-3 6 -1 12" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2" stroke-linecap="round"/>
       </g>
       <g transform="translate(24 -8) rotate(25)">
         <path d="M0 -24 q4 0 4 5 q13 8 13 22 a17 17 0 0 1 -34 0 q0 -14 13 -22 q0 -5 4 -5z" fill="#6e2f5c" stroke="#2a0d24" stroke-width="1.3"/>
-        <path d="M0 -18 q9 7 10 19 a10.5 10.5 0 0 1 -20 0 q1 -12 10 -19z" fill="url(#figIn)"/>
+        <path d="M0 -18 q9 7 10 19 a10.5 10.5 0 0 1 -20 0 q1 -12 10 -19z" fill="#d85a70"/>
+        <path d="M0 -12 q5 6 5.6 13 a5.8 5.8 0 0 1 -11.2 0 q.6 -7 5.6 -13z" fill="#f2c9a4"/>
         <g fill="#f6e2b0"><circle cx="-3" cy="0" r=".9"/><circle cx="3" cy="3" r=".9"/><circle cx="0" cy="8" r=".9"/><circle cx="-5" cy="7" r=".8"/><circle cx="5" cy="-3" r=".8"/><circle cx="1" cy="-7" r=".8"/></g>
       </g>
     </g>
@@ -1165,11 +1282,23 @@
         <button type="button" class="map-disc-x" aria-label="סגירה">×</button>
         <p>המפה היא איור להמחשה בלבד. המיקומים, הגדלים, המרחקים והפרטים בה אינם מדויקים ואינם מחייבים, והמתקנים והחיות עשויים להשתנות.</p>
       </div>
+      <!-- a cabin tapped on the map: a small paper tag (script.js fills it from the cabin's card) -->
+      <div class="map-ctag" id="mapCtag" role="dialog" aria-labelledby="mapCtagName" hidden>
+        <button type="button" class="map-ctag-x" aria-label="סגירה">×</button>
+        <p class="map-ctag-name" id="mapCtagName"></p>
+        <p class="map-ctag-cap"></p>
+        <div class="map-ctag-acts">
+          <a class="btn btn-tag map-ctag-book" href="#booking">בדיקת זמינות</a>
+          <a class="map-ctag-card" href="#cabins">לפרטי הבקתה</a>
+        </div>
+      </div>
     </div>
   </div>
   <div class="wrap">
+    <p class="map-note">המפה היא איור להמחשה, לא בקנה מידה. המיקומים והפרטים בה אינם מדויקים, והמתקנים והחיות עשויים להשתנות.</p>
     <div class="find-game">
-      <p class="find-title">מי מסתתר במפה? לחצו ונמצא יחד:</p>
+      <p class="find-title">מי מסתתר במפה? לחצו, ונראה לכם איפה:</p>
+      <p class="sr-only" id="findLive" aria-live="polite"></p>
       <ul class="find-list">
         <li><button type="button" data-find-btn="turtle"><svg class="fi" viewBox="-9 -7 21.6 14" aria-hidden="true" focusable="false"><use href="#turtle"/></svg> הצבים</button></li>
         <li><button type="button" data-find-btn="peacock"><svg class="fi" viewBox="-18 -14 32 27" aria-hidden="true" focusable="false"><use href="#peacockTrain"/><use href="#peacockBody"/></svg> הטווס</button></li>
@@ -1183,29 +1312,40 @@
         <li><button type="button" data-find-btn="sheep"><svg class="fi" viewBox="-12 -9 27.4 20" aria-hidden="true" focusable="false"><use href="#sheep"/></svg> הכבשים</button></li>
         <li><button type="button" data-find-btn="goat"><svg class="fi" viewBox="-11 -17 29 29" aria-hidden="true" focusable="false"><use href="#goat"/></svg> העז</button></li>
         <li><button type="button" data-find-btn="hens"><svg class="fi" viewBox="-9.7 -10 21.7 16" aria-hidden="true" focusable="false"><use href="#hen"/></svg> התרנגולות</button></li>
-        <li><button type="button" data-find-btn="turkey"><svg class="fi" viewBox="-15.9 -21.6 26.3 31.6" aria-hidden="true" focusable="false"><use href="#turkey"/></svg> תרנגול ההודו</button></li>
+        <li><button type="button" data-find-btn="turkey"><svg class="fi" viewBox="-14.6 -12 29.2 25" aria-hidden="true" focusable="false"><use href="#turkey"/></svg> תרנגול ההודו</button></li>
         <li><button type="button" data-find-btn="pigeons"><svg class="fi" viewBox="-9 -6.5 18.4 13.5" aria-hidden="true" focusable="false"><use href="#pigeon"/></svg> היונים</button></li>
         <li><button type="button" data-find-btn="guineafowl"><svg class="fi" viewBox="-6.4 -11 17.9 19" aria-hidden="true" focusable="false"><use href="#guinea"/></svg> הפניניות</button></li>
-        <li><button type="button" data-find-btn="quail"><svg class="fi" viewBox="-4.6 -4.6 10.4 8.3" aria-hidden="true" focusable="false"><use href="#quail"/></svg> השלווים</button></li>
-        <li><button type="button" data-find-btn="treehouse"><svg class="fi" viewBox="-14 -14 31 31" aria-hidden="true" focusable="false"><use href="#tree"/></svg> בית העץ הקטן</button></li>
+        <li><button type="button" data-find-btn="quail"><svg class="fi" viewBox="-5.4 -5.4 13.6 9.8" aria-hidden="true" focusable="false"><use href="#quail"/></svg> השלווים</button></li>
+        <li><button type="button" data-find-btn="treehouse"><svg class="fi" viewBox="330 340 28 26" aria-hidden="true" focusable="false"><path d="M332 352 l12 -10 12 10z" fill="#e07a8a" stroke="#3d2a14" stroke-width="1.4" stroke-linejoin="round"/><path d="M335.5 352.5h17v11h-17z" fill="#c99a5c" stroke="#3d2a14" stroke-width="1.4" stroke-linejoin="round"/><rect x="341" y="356" width="6" height="8" fill="#7a4e24"/></svg> בית העץ הקטן</button></li>
       </ul>
     </div>
+    <!-- the key: the five cabins (each opens its tag on the map), then the places that have a photo. Names exactly as on the map -->
     <div class="map-key">
-      <p class="map-key-title" id="mapKeyTitle">מקרא: מקומות במפה</p>
-      <p class="map-key-note">לחצו על מקום כדי לראות אותו בתמונה</p>
-      <ol class="legend" aria-labelledby="mapKeyTitle">
-        <li><button type="button" data-photo="8">ספא הזרמים המחומם</button></li>
+      <h3 class="map-key-title">מקרא המפה</h3>
+      <p class="map-key-sub" id="mapKeyCabins">הבקתות</p>
+      <ul class="key-cabins" aria-labelledby="mapKeyCabins">
+        <li><button type="button" data-key-cabin="etrog" aria-label="אתרוג: הצגה במפה"><i class="roof" style="--roof:#e2b574" aria-hidden="true"></i>אתרוג</button></li>
+        <li><button type="button" data-key-cabin="tut" aria-label="תות: הצגה במפה"><i class="roof" style="--roof:#7fa0bd" aria-hidden="true"></i>תות</button></li>
+        <li><button type="button" data-key-cabin="gefen" aria-label="גפן: הצגה במפה"><i class="roof" style="--roof:#a7a49c" aria-hidden="true"></i>גפן</button></li>
+        <li><button type="button" data-key-cabin="tamar" aria-label="תמר: הצגה במפה"><i class="roof" style="--roof:#56aaa6" aria-hidden="true"></i>תמר</button></li>
+        <li><button type="button" data-key-cabin="zayit" aria-label="זית: הצגה במפה"><i class="roof" style="--roof:#c4704a" aria-hidden="true"></i>זית</button></li>
+      </ul>
+      <p class="map-key-sub" id="mapKeyPlaces">מקומות עם תמונה</p>
+      <ul class="legend" aria-labelledby="mapKeyPlaces">
+        <li><button type="button" data-photo="8"><span>ספא הזרמים <span class="k-more">· מחומם</span></span></button></li>
         <li><button type="button" data-photo="16">בריכת האח הגדול</button></li>
-        <li><button type="button" data-photo="11">חממת המשחקים</button></li>
-        <li><button type="button" data-photo="5">פינת החי</button></li>
-        <li><button type="button" data-photo="20">אגם הברווזים</button></li>
-        <li><button type="button" data-photo="9">גשר העץ והנחל</button></li>
+        <li><button type="button" data-photo="1">הנחל</button></li>
         <li><button type="button" data-photo="13">בריכת הדגים והצבים</button></li>
-        <li><button type="button" data-photo="22">הערסל</button></li>
-        <li><button type="button" data-photo="27">הבוסתן</button></li>
-      </ol>
+        <li><button type="button" data-photo="20">אגם הברווזים</button></li>
+        <li><button type="button" data-photo="5">פינת החי הגדולה</button></li>
+        <li><button type="button" data-photo="15">סוס וחמור</button></li>
+        <li><button type="button" data-photo="11"><span>חממת המשחקים <span class="k-more">· סנוקר ופינג פונג</span></span></button></li>
+        <li><button type="button" data-photo="29">המדשאה</button></li>
+        <li><button type="button" data-photo="12">עץ התות הענק</button></li>
+        <li><button type="button" data-photo="7">רכס פורייה</button></li>
+      </ul>
     </div>
-    <div class="map-cta">
+    <div class="map-cta" id="mapCta">
       <p class="map-cta-q">מצאתם את הבקתה שלכם?</p>
       <a class="btn btn-wa" href="#booking">בודקים זמינות</a>
       <a class="map-cta-wa wa-direct" href="https://wa.me/972505555925?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A1%D7%AA%D7%9F%20%D7%94%D7%A0%D7%97%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA" target="_blank" rel="noopener">או כתבו לנו בווטסאפ</a>
@@ -1222,9 +1362,9 @@
     <div class="amen amen-water amen-has-photo"><figure class="amen-photo"><button type="button" class="open" data-photo="18" aria-label="הגדלת תמונה: שקיעה מעל בריכת הנוי"><img src="assets/gallery/md/25.webp" srcset="assets/gallery/md/25.webp 640w, assets/gallery/25.webp 675w" sizes="(max-width: 700px) calc(100vw - 40px), 420px" alt="שקיעה מעל בריכת הנוי, בין הדקלים" width="640" height="853" loading="lazy" decoding="async"></button></figure><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 5 C13 15 9 20 9 25 a11 11 0 0 0 22 0 c0 -5 -4 -10 -11 -20z" fill="#5aa3b8" stroke="#2c6575" stroke-width="1.8" stroke-linejoin="round"/><path d="M14 26 q0 5 5 6" fill="none" stroke="#e4f4f7" stroke-width="2" stroke-linecap="round"/></svg>מים</h3><p>בריכה מגודרת עם דק עץ, בריכת ספא זרמים מחוממת במתחם סגור, ונחל עם גשרי עץ ובריכות נוי. הבריכה והספא כלולים בשהייה.</p></div>
     <div class="amen amen-orchard"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 36 v-12" stroke="#7a4e24" stroke-width="3.2" stroke-linecap="round"/><circle cx="20" cy="17" r="12" fill="#5f8f3a" stroke="#2c381a" stroke-width="1.8"/><circle cx="15" cy="15" r="2.4" fill="#f08a24"/><circle cx="24" cy="12" r="2.4" fill="#f08a24"/><circle cx="23" cy="21" r="2.4" fill="#f08a24"/></svg>בוסתן</h3><p>יותר מ־200 עצי פרי, ביניהם כל שבעת המינים, וצמחי תבלין ומרפא לקטיף.</p></div>
     <div class="amen amen-animals amen-has-photo"><figure class="amen-photo"><button type="button" class="open" data-photo="5" aria-label="הגדלת תמונה: טווס בפינת החי"><img src="assets/gallery/md/19.webp" srcset="assets/gallery/md/19.webp 640w, assets/gallery/19.webp 675w" sizes="(max-width: 700px) calc(100vw - 40px), 420px" alt="טווס פורש זנב בפינת החי" width="640" height="853" loading="lazy" decoding="async"></button></figure><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><ellipse cx="17" cy="27" rx="11" ry="8" fill="#f2efe8" stroke="#3d2a14" stroke-width="1.8"/><circle cx="27" cy="19" r="6" fill="#f2efe8" stroke="#3d2a14" stroke-width="1.8"/><path d="M25 14 q-3 -10 0 -11 q3 2 2 11 M29 14 q2 -10 5 -10 q1 3 -2 11" fill="#f2efe8" stroke="#3d2a14" stroke-width="1.6" stroke-linejoin="round"/><circle cx="29" cy="18.5" r="1.2" fill="#3d2a14"/><circle cx="6.5" cy="27" r="2.6" fill="#fff" stroke="#3d2a14" stroke-width="1.2"/></svg>פינת חי</h3><p>סוס וחמור, כבשים ועז, טווסים, תוכים, ארנבים ועוד הרבה חברים. לפינת החי נכנסים עם מדריך. <a class="amen-maplink" href="#map">חפשו אותם במפה</a></p></div>
-    <div class="amen amen-games"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="14" fill="#fbf3df" stroke="#3d2a14" stroke-width="1.8"/><path d="M20 6 a14 14 0 0 1 0 28 a7 14 0 0 1 0 -28z" fill="#e0533a"/><path d="M6 20 h28" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 6 a7 14 0 0 0 0 28" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="14" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>משחקים</h3><p>חממת משחקים עם סנוקר (מגיל 15), פינג פונג ופינת זולה. לקטנים: טרמפולינה עד גיל 12, ערסל ונדנדה.</p></div>
+    <div class="amen amen-games"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="14" fill="#fbf3df" stroke="#3d2a14" stroke-width="1.8"/><path d="M20 6 a14 14 0 0 1 0 28 a7 14 0 0 1 0 -28z" fill="#e0533a"/><path d="M20 6 a7 14 0 0 0 0 28" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="20" cy="20" r="14" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>משחקים</h3><p>חממת משחקים עם סנוקר (מגיל 15), פינג פונג ופינת זולה. לקטנים: טרמפולינה עד גיל 12, ערסל ונדנדה.</p></div>
     <div class="amen amen-food amen-plain"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M8 18 h24 l-2 12 q-1 4 -5 4 h-10 q-4 0 -5 -4z" fill="#5d6b74" stroke="#3d2a14" stroke-width="1.8" stroke-linejoin="round"/><path d="M6 18 h28" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M17 14 q0 -3 3 -3 q3 0 3 3" fill="none" stroke="#3d2a14" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 9 q-2 -3 0 -5 M20 8 q-2 -3 0 -5 M26 9 q-2 -3 0 -5" fill="none" stroke="#b08a52" stroke-width="1.6" stroke-linecap="round"/></svg>אוכל בחוץ</h3><p>מטבח חוץ עם כיריים גז ועמדות מנגל. לסעודה של קבוצה אפשר להזמין את חדר האוכל (לכ־40 איש), בתוספת תשלום ובתיאום.</p></div>
-    <div class="amen amen-treats amen-plain"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 34 C8 25 5 19 5 14 a7.5 7.5 0 0 1 15 -2 a7.5 7.5 0 0 1 15 2 c0 5 -3 11 -15 20z" fill="#c2405a" stroke="#6b1a2e" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 13 q1 -3 4 -3" fill="none" stroke="#f5c6cf" stroke-width="2" stroke-linecap="round"/><path d="M33 3 q.6 3.4 3.2 4 q-2.6 .6 -3.2 4 q-.6 -3.4 -3.2 -4 q2.6 -.6 3.2 -4z" fill="#e0a530"/></svg>פינוקים ואירועים</h3><p>עיסוי בתוספת תשלום. ימי הולדת, הצעות נישואין ואירועים קטנים, בתיאום מראש.</p></div>
+    <div class="amen amen-treats amen-plain"><h3><svg class="amen-ico" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M20 34 C8 25 5 19 5 14 a7.5 7.5 0 0 1 15 -2 a7.5 7.5 0 0 1 15 2 c0 5 -3 11 -15 20z" fill="#c2405a" stroke="#6b1a2e" stroke-width="1.8" stroke-linejoin="round"/><path d="M11 13 q1 -3 4 -3" fill="none" stroke="#f5c6cf" stroke-width="2" stroke-linecap="round"/><circle cx="33" cy="6" r="2" fill="#e0a530"/><circle cx="36.6" cy="11.4" r="1.3" fill="#e0a530"/></svg>פינוקים ואירועים</h3><p>עיסוי בתוספת תשלום. ימי הולדת, הצעות נישואין ואירועים קטנים, בתיאום מראש.</p></div>
   </div>
 </section>
 
@@ -1288,7 +1428,7 @@
       <figure class="g-item wide" data-set="tut"><button type="button" class="open" data-photo="26" aria-label="הגדלה: בקתת תות והמרפסת שלה"><img src="assets/gallery/thumbs/10.webp" srcset="assets/gallery/thumbs/10.webp 240w, assets/gallery/md/10.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/10.webp" alt="בקתת תות והמרפסת שלה" width="240" height="176" loading="lazy" decoding="async"></button><figcaption>בקתת תות והמרפסת שלה</figcaption></figure>
       <figure class="g-item wide"><button type="button" class="open" data-photo="27" aria-label="הגדלה: פריחה בבוסתן"><img src="assets/gallery/thumbs/23.webp" srcset="assets/gallery/thumbs/23.webp 240w, assets/gallery/md/23.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/23.webp" alt="פריחה בבוסתן" width="240" height="135" loading="lazy" decoding="async"></button><figcaption>פריחה בבוסתן</figcaption></figure>
       <figure class="g-item wide" data-set="etrog"><button type="button" class="open" data-photo="28" aria-label="הגדלה: בקתת אתרוג: שתי מיטות יחיד עם נשלפות, בסלון"><img src="assets/gallery/thumbs/30.webp" srcset="assets/gallery/thumbs/30.webp 240w, assets/gallery/md/30.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/30.webp" alt="בקתת אתרוג: שתי מיטות יחיד עם נשלפות, בסלון" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>בקתת אתרוג: שתי מיטות יחיד עם נשלפות, בסלון</figcaption></figure>
-      <figure class="g-item wide"><button type="button" class="open" data-photo="29" aria-label="הגדלה: הצצה לקצה המדשאה: טרמפולינה, שולחן פיקניק ועץ ערבה"><img src="assets/gallery/thumbs/26.webp" srcset="assets/gallery/thumbs/26.webp 240w, assets/gallery/md/26.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/26.webp" alt="הצצה לקצה המדשאה: טרמפולינה, שולחן פיקניק ועץ ערבה" width="240" height="136" loading="lazy" decoding="async"></button><figcaption>הצצה לקצה המדשאה: טרמפולינה, שולחן פיקניק ועץ ערבה</figcaption></figure>
+      <figure class="g-item wide"><button type="button" class="open" data-photo="29" aria-label="הגדלה: הצצה לקצה המדשאה: טרמפולינה ועץ ערבה"><img src="assets/gallery/thumbs/26.webp" srcset="assets/gallery/thumbs/26.webp 240w, assets/gallery/md/26.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/26.webp" alt="הצצה לקצה המדשאה: טרמפולינה ועץ ערבה" width="240" height="136" loading="lazy" decoding="async"></button><figcaption>הצצה לקצה המדשאה: טרמפולינה ועץ ערבה</figcaption></figure>
       <figure class="g-item wide" data-set="etrog"><button type="button" class="open" data-photo="30" aria-label="הגדלה: בקתת אתרוג: פינת האוכל, עם חלון אל הדשא"><img src="assets/gallery/thumbs/31.webp" srcset="assets/gallery/thumbs/31.webp 240w, assets/gallery/md/31.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/31.webp" alt="בקתת אתרוג: פינת האוכל, עם חלון אל הדשא" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>בקתת אתרוג: פינת האוכל, עם חלון אל הדשא</figcaption></figure>
       <figure class="g-item tall"><button type="button" class="open" data-photo="31" aria-label="הגדלה: בריכת הנוי מוארת בלילה"><img src="assets/gallery/thumbs/09.webp" srcset="assets/gallery/thumbs/09.webp 240w, assets/gallery/md/09.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/09.webp" alt="בריכת הנוי מוארת בלילה" width="240" height="320" loading="lazy" decoding="async"></button><figcaption>בריכת הנוי מוארת בלילה</figcaption></figure>
       <figure class="g-item wide" data-set="etrog"><button type="button" class="open" data-photo="32" aria-label="הגדלה: החצר הפרטית הגדולה של בקתת אתרוג"><img src="assets/gallery/thumbs/33.webp" srcset="assets/gallery/thumbs/33.webp 240w, assets/gallery/md/33.webp 640w" sizes="(max-width: 700px) 50vw, 480px" data-full="assets/gallery/33.webp" alt="החצר הפרטית הגדולה של בקתת אתרוג" width="240" height="180" loading="lazy" decoding="async"></button><figcaption>החצר הפרטית הגדולה של בקתת אתרוג</figcaption></figure>
@@ -1430,6 +1570,6 @@
   <p class="lb-count" aria-live="polite"></p>
 </div>
 
-<script src="script.js?v=54754e5e" defer></script>
+<script src="script.js?v=7c56ee20" defer></script>
 </body>
 </html>

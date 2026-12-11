@@ -66,6 +66,7 @@ section.wrap{padding:var(--s8) 20px}
 .center{text-align:center}
 .skip{position:absolute;right:-999px;top:8px;background:#fff;padding:8px 12px;z-index:100}
 .skip:focus{right:8px}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 :focus-visible{outline:3px solid var(--rust);outline-offset:3px}
 .open{all:unset;display:block;cursor:zoom-in;width:100%}
 .open:focus-visible{outline:3px solid var(--rust);outline-offset:-3px}
@@ -304,10 +305,10 @@ section.wrap{padding:var(--s8) 20px}
 /* ---------- the map: header on kraft, the map on the dark table, the key and the game below it ---------- */
 .map-section{padding-bottom:0}
 .map-section .lead{margin-bottom:var(--s3)}
-/* "drag the map": a paper slip above the map, phones only */
+/* "drag the map": a paper slip above the map, wherever the map pans sideways (under ~980px) */
 .map-hint{display:none;margin:0 0 14px;padding:.3em .8em;background:var(--card);border-radius:var(--r-print);box-shadow:var(--sh-paper);font-size:var(--fs-s);font-weight:600;color:var(--ink-soft);rotate:-1deg;width:fit-content}
 /* a dark wooden table the old map lies on */
-.map-table{position:relative;margin-top:10px;padding:30px 0 56px;border-top:7px solid var(--wood-lip);border-bottom:7px solid var(--wood-lip);
+.map-table{position:relative;margin-top:10px;padding:30px 0 40px;border-top:7px solid var(--wood-lip);border-bottom:7px solid var(--wood-lip);
   box-shadow:inset 0 12px 16px -10px rgba(0,0,0,.7);background:var(--table)}
 .map-scroller{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:8px 0 16px;scrollbar-width:thin}
 .map-frame{max-width:1260px;min-width:960px;margin:0 auto;padding:0 20px;position:relative}
@@ -316,6 +317,10 @@ section.wrap{padding:var(--s8) 20px}
 .map-disc-x{position:absolute;top:4px;left:8px;background:none;border:0;font-size:1.4rem;line-height:1;color:var(--ink-soft);cursor:pointer}
 .tmap .disc-btn{cursor:pointer;outline:none}
 .tmap .disc-btn:hover rect,.tmap .disc-btn:focus-visible rect{stroke:var(--rust);stroke-width:2}
+/* keyboard focus on the sheet: the same dashed ink frame as the places. The glass gets a dashed ring instead
+   (an outline would frame its hidden full-size copy of the map) */
+.tmap .disc-btn:focus-visible{outline:2.5px dashed var(--rust-2);outline-offset:3px}
+.tmap .lens:focus-visible .lens-body>circle:last-of-type{stroke:var(--rust-2);stroke-width:3.5;stroke-dasharray:7 4}
 .tmap .small-sign{font-size:14px}
 .tmap .swim{animation:swim 4s ease-in-out infinite}
 .tmap .swim.s2{animation-name:swim2;animation-duration:5s;animation-delay:-2s}
@@ -338,15 +343,26 @@ section.wrap{padding:var(--s8) 20px}
 .tmap .lbl.tiny-c{font-size:15px;fill:#4a3520}
 .tmap .lbl.tiny{font-size:14px;text-anchor:start;fill:#6b4a24}
 .tmap .lbl.water{fill:#2c6575;font-size:19px}
-.tmap .title-lbl{font-size:29px;fill:#fff7e6;stroke:#5a3b1e;stroke-width:5px}
-.tmap .road-lbl{font-size:14px;fill:#f4efe2;stroke:#5c574e}
-.tmap .sign{fill:#fbf3df;stroke:#6b4a24;stroke-width:1.4}
-.tmap .sign-t{font-size:16px;stroke-width:0}
+.tmap .title-lbl{font-family:var(--f-sign);font-size:30px;fill:#fff7e6;stroke:#3d2a14;stroke-width:5px}
+.tmap .road-lbl{font-size:14px;fill:#3d2a14;stroke-width:0}
+.tmap .sign{fill:#f3e6c8;stroke:#3d2a14;stroke-width:1.3}
+/* cabin name boards: Rubik Dirt, the site's sign font */
+.tmap .sign-t{font-family:var(--f-sign);font-size:15px;fill:#3d2a14;stroke-width:0}
 .tmap .badge-t{font-size:13.5px;fill:#fff;stroke-width:0}
-.tmap .compass-n{font-size:20px;fill:#b5552b}
+.tmap .compass-n{font-size:20px;fill:#94401c}
 .tmap .spot{cursor:pointer;outline:none}
 .tmap .spot:hover,.tmap .spot:focus-visible{filter:drop-shadow(0 0 6px rgba(181,85,43,.9))}
+/* keyboard focus on the paper: a dashed rust frame round the place, and a dark ink halo under the rust glow
+   (the halo is for browsers that draw no outline on SVG; filters stay on phones too) */
+.tmap .spot:focus-visible{outline:2.5px dashed var(--rust-2);outline-offset:3px;filter:drop-shadow(0 0 1.2px #2b1a08) drop-shadow(0 0 1.2px #2b1a08) drop-shadow(0 0 6px rgba(181,85,43,.95))}
 .tmap .spot:focus-visible text{fill:var(--rust-2)}
+/* the orchard is spread over the whole map: only the tree under the pointer glows, not all of them (keyboard focus still shows them all) */
+.tmap .orchard:hover:not(:focus-visible){filter:none}
+.tmap .orchard>use:hover{filter:drop-shadow(0 0 5px rgba(181,85,43,.9))}
+/* an animal inside a photo spot (pen, pond, lake) plays when tapped, so hovering it lights the animal, not the pen */
+.tmap .spot:hover:has([data-find]:hover,[data-poke]:hover){filter:none}
+.tmap [data-find]{cursor:pointer}
+.tmap [data-find]:not(.spot):not(.found):hover,.tmap [data-poke]:not(.found):hover{filter:drop-shadow(0 0 2px #fffbe8) drop-shadow(0 0 4px rgba(181,85,43,.8))}
 .tmap .flow{animation:flow 2.6s linear infinite}
 @keyframes flow{to{stroke-dashoffset:-36}}
 .tmap .bob{animation:bob 3s ease-in-out infinite}
@@ -377,7 +393,7 @@ section.wrap{padding:var(--s8) 20px}
 .tmap [data-poke]{cursor:pointer}
 .tmap [data-poke="bounce"].poke{animation:tramp .9s ease-out 2;transform-box:fill-box;transform-origin:50% 90%}
 @keyframes tramp{0%,100%{transform:none}20%{transform:scale(1.12,.84)}45%{transform:translateY(-5px) scale(.95,1.08)}70%{transform:scale(1.04,.96)}}
-.tmap [data-poke="hop"].poke > :not([href="#cage"]):not(.aviary):not(title){animation:hop .35s ease-in-out 4;transform-box:fill-box;transform-origin:center}
+.tmap [data-poke="hop"].poke > :not([href="#cage"]):not(.aviary):not(title):not(.hit){animation:hop .35s ease-in-out 4;transform-box:fill-box;transform-origin:center}
 @keyframes hop{50%{transform:translateY(-4px) rotate(-8deg)}}
 /* Rico's fluffy tail wags by itself (a tap opens his photo); a happy fast wag when you point at him */
 .tmap .dog-tail{transform-box:fill-box;transform-origin:100% 85%;animation:tailIdle 3.2s ease-in-out infinite}
@@ -435,7 +451,7 @@ section.wrap{padding:var(--s8) 20px}
 .tmap:not(.lens-live) .lens{display:none} /* no script: no copy inside the glass, so no glass */
 .tmap.lens-live .lens{pointer-events:visiblePainted;cursor:grab;outline:none;touch-action:none;-webkit-user-select:none;user-select:none}
 .tmap.lens-live .lens-hint{display:inline}
-.tmap.lens-used .lens-hint{display:none}
+.tmap.lens-used .lens-hint,.map-section.pans .tmap .lens-hint{display:none}
 .tmap .hint-t{font-size:15px;fill:#5a3b1e;stroke-width:0}
 .tmap .lens-body,.tmap .lens-shadow{transition:transform .2s}
 .tmap .lens:hover .lens-body,.tmap .lens:focus-visible .lens-body{transform:rotate(-4deg)}
@@ -465,8 +481,28 @@ section.wrap{padding:var(--s8) 20px}
 .tmap [data-find="treehouse"].poke .react{animation:creak .3s ease-in-out 4}
 @keyframes creak{30%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}
 .tmap [data-find="dog"].poke .dog-tail{animation:wag .2s ease-in-out 9}
+/* a cabin tapped on the map: a small paper tag pinned over it (script.js places it inside the part of the map on screen) */
+.map-ctag{position:absolute;z-index:3;width:min(272px,calc(100vw - 32px));background:var(--card) var(--noise);color:var(--ink);border:1.5px solid #b08a52;border-radius:var(--r-print);box-shadow:var(--sh-drop);padding:14px 16px 14px 40px;rotate:-.8deg;text-align:start}
+.map-ctag::before{content:"";position:absolute;top:-7px;right:22px;width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e46a4a,#9c2f1a 70%);box-shadow:0 2px 2px rgba(0,0,0,.4)}
+.map-ctag::after{content:"";position:absolute;bottom:-8px;left:var(--tip,50%);width:14px;height:14px;margin-left:-7px;background:var(--card);border:solid #b08a52;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.map-ctag.below::after{bottom:auto;top:-8px;border-width:1.5px 0 0 1.5px}
+.map-ctag.below::before{display:none}
+.map-ctag-x{position:absolute;top:4px;left:6px;width:32px;height:32px;padding:0;background:none;border:0;border-radius:50%;font-size:1.4rem;line-height:1;color:var(--ink-soft);cursor:pointer}
+.map-ctag-x:hover{background:rgba(138,90,42,.12)}
+.map-ctag-name{margin:0;font-family:var(--f-sign);font-size:1.6rem;line-height:1.1;color:var(--berry)}
+.map-ctag-cap{margin:.15em 0 .7em;font-family:var(--f-head);font-weight:600;font-size:var(--fs-s);color:var(--ink-soft)}
+.map-ctag-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px}
+.map-ctag-book{min-height:44px;padding:.35em 1em .4em;font-size:1rem}
+.map-ctag-book::after{content:"←";font-weight:700}
+.map-ctag-card{display:inline-flex;align-items:center;min-height:44px;font-weight:700;font-size:var(--fs-s);color:var(--teal)}
+/* focus on the dark table: gold, as in the lightbox (rust on the dark wood is under 3:1); rust again on the paper cards */
+.map-table :focus-visible{outline-color:var(--gold)}
+.map-table .map-key :focus-visible,.map-ctag :focus-visible,.map-disc :focus-visible{outline-color:var(--rust)}
+/* skip link: hidden until a keyboard reaches it, then a paper slip at the top of the table */
+.map-skip{position:absolute;z-index:4;top:8px;right:20px;padding:8px 14px;background:var(--card);color:var(--wood-2);font-weight:700;text-decoration:none;border-radius:var(--r-print);box-shadow:var(--sh-drop)}
+.map-skip:not(:focus){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* under the map: the find game and the pinned key side by side, then the CTA */
-.map-table>.wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px 40px;align-items:start;margin-top:6px}
+.map-table>.wrap{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:20px 40px;align-items:start;margin-top:6px}
 .find-game{margin:0}
 .find-title{font-family:var(--f-script);font-weight:400;font-size:1.5rem;line-height:1.3;color:var(--gold);margin:0 0 10px}
 .find-list{list-style:none;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:12px 8px}
@@ -479,15 +515,32 @@ section.wrap{padding:var(--s8) 20px}
 /* the key: a paper card pinned to the table */
 .map-key{position:relative;margin:4px 0 0;background:var(--card) var(--noise);color:var(--ink);padding:18px 20px 12px;border-radius:var(--r-print);rotate:.8deg;box-shadow:var(--sh-drop)}
 .map-key::before{content:"";position:absolute;top:-7px;left:50%;width:16px;height:16px;margin-left:-8px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e46a4a,#9c2f1a 70%);box-shadow:0 2px 2px rgba(0,0,0,.45)}
-.map-key-title{font-family:var(--f-map);font-size:1.6rem;line-height:1.1;margin:0;color:var(--wood-2)}
-.map-key-note{margin:0 0 6px;font-size:var(--fs-s);color:var(--ink-soft)}
-.legend{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 14px;counter-reset:key}
-.legend li{counter-increment:key}
-.legend button{display:flex;align-items:center;gap:.5em;width:100%;min-height:44px;padding:0;font:inherit;font-weight:600;font-size:var(--fs-s);line-height:1.25;text-align:start;color:var(--wood-2);background:none;border:0;cursor:pointer}
-.legend button::before{content:counter(key);flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--wood);color:var(--cream);font-family:var(--f-head);font-size:.8125rem;font-weight:700}
+.map-key-title{font-family:var(--f-map);font-weight:400;font-size:1.75rem;line-height:1.1;margin:0 0 4px;color:var(--wood-2)}
+.map-key-sub{margin:10px 0 2px;font-family:var(--f-head);font-weight:700;font-size:var(--fs-xs);letter-spacing:.02em;color:var(--ink-soft)}
+/* the five cabins: a little roof swatch in the cabin's roof colour on the map */
+.key-cabins{list-style:none;padding:0;margin:0 0 4px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.key-cabins button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:100%;min-height:52px;padding:4px 2px;font:inherit;font-family:var(--f-head);font-weight:600;font-size:var(--fs-s);color:var(--wood-2);background:rgba(236,211,162,.45);border:1.5px solid #c9a46a;border-radius:6px;cursor:pointer}
+.key-cabins button:hover{background:var(--wood-light);border-color:var(--wood)}
+.key-cabins .roof{flex:none;width:16px;height:12px;background:var(--roof);border:1.5px solid #3d2a14;border-radius:3px 3px 2px 2px}
+.legend{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.legend button{display:flex;align-items:center;gap:.5em;width:100%;min-height:44px;padding:0;font:inherit;font-family:var(--f-head);font-weight:600;font-size:var(--fs-s);line-height:1.25;text-align:start;color:var(--wood-2);background:none;border:0;cursor:pointer}
+.legend button::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--rust);box-shadow:0 1px 0 #6b2a12}
+.legend .k-more{font-weight:400;color:var(--ink-soft)}
 .legend button:hover{color:var(--rust-2);text-decoration:underline;text-underline-offset:3px}
+/* under the map where it pans: the disclaimer in one quiet line (the stamp on the sheet may be off screen) */
+.map-note{display:none;grid-column:1/-1;margin:0;font-size:var(--fs-xs);line-height:1.5;color:var(--cream-2);text-shadow:0 1px 2px rgba(0,0,0,.6)}
+/* jump chips over the map (only where it pans; script.js shows them) */
+.map-table>.map-jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px 5px;margin:0 auto 8px}
+.map-table>.map-jump[hidden]{display:none}
+.map-jump-t{margin:0;margin-inline-end:2px;font-family:var(--f-head);font-weight:600;font-size:.875rem;color:var(--gold);text-shadow:0 1px 2px rgba(0,0,0,.65)}
+.map-jump-list{list-style:none;padding:0;margin:0;display:contents}
+.map-jump-list button{min-height:40px;padding:.1em .6em .15em;font:inherit;font-family:var(--f-head);font-weight:600;font-size:.875rem;color:var(--cream);background:rgba(251,241,216,.1);border:1.5px solid rgba(243,201,138,.55);border-radius:20px;cursor:pointer}
+.map-jump-list .mj-area{border-style:dashed}
+.map-jump-list button:hover,.map-jump-list button.on{background:var(--wood-light);color:var(--wood-2);border-color:var(--wood-light)}
+/* a cabin or a place the chips (or the key) pointed at: a short glow, no movement */
+.tmap .ping{filter:drop-shadow(0 0 3px #fffbe8) drop-shadow(0 0 8px rgba(181,85,43,.95))}
 /* found your cabin? */
-.map-cta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px;margin:18px 0 0;padding-top:22px;border-top:1.5px dashed rgba(251,241,216,.28)}
+.map-cta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 22px;margin:8px 0 0;padding-top:18px;border-top:1.5px dashed rgba(251,241,216,.28)}
 .map-cta .map-cta-q{color:var(--cream)}
 .map-cta-wa{display:inline-flex;align-items:center;min-height:44px;color:var(--gold);font-size:1.2rem;font-weight:700;text-shadow:0 1px 2px rgba(0,0,0,.65)}
 
@@ -679,6 +732,11 @@ section.wrap{padding:var(--s8) 20px}
   .nav{gap:0 14px}
   .nav a{font-size:.95rem}
 }
+/* the map pans sideways below ~980px (its sheet is at least 960px wide): say so, and keep the disclaimer in sight */
+@media (max-width:979px){
+  .map-hint{display:block}
+  .map-note{display:block}
+}
 @media (max-width:900px){
   .nav{display:none}
   .topbar .btn-small{margin-inline-start:auto}
@@ -699,6 +757,8 @@ section.wrap{padding:var(--s8) 20px}
   .book-photo{grid-row:1/6;width:260px;margin:0}
   .map-table>.wrap{grid-template-columns:minmax(0,1fr)}
   .map-key{max-width:560px}
+  /* the sticky contact bar already has WhatsApp: no second one right above it */
+  .map-cta-wa{display:none}
   .shabbat-list{grid-template-columns:1fr;max-width:600px}
   /* the sticky contact bar */
   .sticky-bar{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:8px;position:fixed;bottom:0;left:0;right:0;z-index:60;padding:8px 10px calc(8px + env(safe-area-inset-bottom));
@@ -785,16 +845,20 @@ section.wrap{padding:var(--s8) 20px}
   .review-photo{display:none}
   .reviews-cta{flex-direction:column;gap:0}
   /* map */
-  .map-hint{display:block}
   .map-table{padding:20px 0 40px}
+  /* the map is shown at about 0.73 scale here: bigger small labels so they stay readable */
+  .tmap .lbl.tiny-c{font-size:18px}
+  .tmap .lbl.small{font-size:19px}
+  .tmap .sign-t{font-size:16px}
   .find-title{font-size:1.3rem}
-  .find-list,.legend{display:flex;flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:-18px;padding:4px 18px 10px}
-  .find-list::-webkit-scrollbar,.legend::-webkit-scrollbar{display:none}
-  .find-list li,.legend li{flex:none}
+  /* only the map scrolls sideways: the find buttons wrap, the key is a two-column list */
+  .find-list{gap:8px 5px}
+  .find-list button{min-height:42px;gap:.3em;padding:.15em .5em .2em;font-size:.875rem}
+  .find-list .fi{height:20px;max-width:32px}
+  .key-cabins{gap:5px}
   .find-list button,.find-list li:nth-child(even) button{rotate:none}
   .map-key{rotate:none;padding:16px 16px 8px}
-  .legend{margin-inline:-16px;padding-inline:16px;gap:0 18px}
-  .legend button{white-space:nowrap}
+  .legend{gap:0 12px}
   .map-cta{margin-top:6px;gap:8px 16px}
   /* amenities */
   .amenities{padding-block:var(--s7) 56px}

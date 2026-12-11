@@ -377,10 +377,22 @@ document.addEventListener('DOMContentLoaded', () => {
   // as its group's first child so it never changes the drawing; it stays outside the .react wrapper so it never moves
   if (sheet) {
     const MIN = 36;
+    // a box around shape b, in el's own units (a child's transform attribute is applied; CSS animation is not)
+    const boxOf = n => {
+      const b = n.getBBox(), t = n.transform && n.transform.baseVal.consolidate();
+      if (!t) return b;
+      const m = t.matrix, xs = [], ys = [];
+      [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].forEach(([x, y]) => { xs.push(m.a * x + m.c * y + m.e); ys.push(m.b * x + m.d * y + m.f); });
+      return { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
+    };
     sheet.querySelectorAll('[data-find], [data-poke]').forEach(el => {
-      const b = el.getBBox();
+      // data-hit="each": a small hit area per animal (the ducks spread over their lake, whose photo must stay reachable)
+      const each = el.dataset.hit === 'each';
+      const parts = each ? [...(el.querySelector('.react') || el).children].filter(n => n.nodeName !== 'title') : [el];
+      parts.forEach(part => {
+      const b = part === el ? el.getBBox() : boxOf(part), min = each ? 20 : MIN;
       if (!b.width && !b.height) return;
-      const w = Math.max(b.width + 8, MIN), h = Math.max(b.height + 8, MIN);
+      const w = Math.max(b.width + (each ? 4 : 8), min), h = Math.max(b.height + (each ? 4 : 8), min);
       const hit = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
       hit.setAttribute('class', 'hit');
       hit.setAttribute('x', (b.x + b.width / 2 - w / 2).toFixed(1));
@@ -392,6 +404,7 @@ document.addEventListener('DOMContentLoaded', () => {
       hit.setAttribute('pointer-events', 'all');
       const first = [...el.children].find(n => n.nodeName !== 'title');
       el.insertBefore(hit, first || null);
+      });
     });
   }
   if (lens) {

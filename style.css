@@ -448,6 +448,23 @@ section.wrap{padding:var(--s8) 20px}
 .tmap [data-find]{transform-box:fill-box;transform-origin:center}
 .tmap .found{animation:found .8s ease-in-out 3;filter:drop-shadow(0 0 4px #fff) drop-shadow(0 0 7px rgba(181,85,43,.95))}
 @keyframes found{50%{transform:scale(1.25)}}
+/* each animal answers its button: a hop by default, and something of its own kind */
+.tmap .react{transform-box:fill-box;transform-origin:50% 100%}
+.tmap [data-find].poke .react{animation:jump .4s ease-in-out 3}
+@keyframes jump{40%{transform:translateY(-5px) scale(.96,1.05)}75%{transform:scale(1.06,.94)}}
+.tmap [data-find="horse"].poke .react,.tmap [data-find="donkey"].poke .react{animation:buck .5s ease-in-out 3}
+@keyframes buck{30%{transform:translateY(-3px) rotate(-9deg)}65%{transform:rotate(3deg)}}
+.tmap [data-find="sheep"].poke .react,.tmap [data-find="goat"].poke .react{animation:boing .45s cubic-bezier(.3,0,.4,1) 3}
+@keyframes boing{45%{transform:translateY(-8px)}80%{transform:scale(1.08,.9)}}
+.tmap [data-find="hens"].poke .react,.tmap [data-find="quail"].poke .react,.tmap [data-find="guineafowl"].poke .react,.tmap [data-find="pigeons"].poke .react,.tmap [data-find="turkey"].poke .react{animation:flutter .18s ease-in-out 9}
+@keyframes flutter{30%{transform:translateY(-2px) rotate(-7deg)}70%{transform:translateY(-1px) rotate(6deg)}}
+.tmap [data-find="fish"].poke .react{transform-origin:50% 50%;animation:leap .55s ease-in-out 2}
+@keyframes leap{45%{transform:translateY(-7px) rotate(-18deg)}}
+.tmap [data-find="turtle"].poke .react{transform-origin:50% 50%;animation:tuck .7s ease-in-out 2}
+@keyframes tuck{40%,60%{transform:scale(.75)}}
+.tmap [data-find="treehouse"].poke .react{animation:creak .3s ease-in-out 4}
+@keyframes creak{30%{transform:rotate(-3deg)}70%{transform:rotate(3deg)}}
+.tmap [data-find="dog"].poke .dog-tail{animation:wag .2s ease-in-out 9}
 /* under the map: the find game and the pinned key side by side, then the CTA */
 .map-table>.wrap{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px 40px;align-items:start;margin-top:6px}
 .find-game{margin:0}
@@ -550,8 +567,9 @@ section.wrap{padding:var(--s8) 20px}
 .faq details::before{content:"";position:absolute;inset:-1px;border:2px solid var(--wood-2);border-radius:var(--r-card);filter:url(#ruff);opacity:.55;pointer-events:none}
 .faq summary{position:relative;display:flex;align-items:center;min-height:54px;cursor:pointer;padding:10px 0;padding-inline-start:42px;font-family:var(--f-head);font-weight:600;font-size:1.15rem;line-height:1.35;color:var(--green);list-style:none}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::before{content:"+";position:absolute;right:0;top:50%;width:26px;height:26px;margin-top:-13px;display:grid;place-items:center;border-radius:6px;font-family:var(--f-head);font-weight:700;font-size:1.25rem;line-height:1;color:var(--cream);background:repeating-linear-gradient(176deg,#835427 0 5px,#6b4220 5px 6px,#8f5c2b 6px 11px);box-shadow:0 2px 0 var(--wood-2);rotate:-4deg}
-.faq details[open] summary::before{content:"−"}
+.faq summary::before{content:"";position:absolute;right:0;top:50%;width:26px;height:26px;margin-top:-13px;display:grid;place-items:center;border-radius:6px;font-family:var(--f-head);font-weight:700;font-size:1.25rem;line-height:1;color:var(--cream);background:repeating-linear-gradient(176deg,#835427 0 5px,#6b4220 5px 6px,#8f5c2b 6px 11px);box-shadow:0 2px 0 var(--wood-2);rotate:-4deg}
+.faq summary::after{content:"";position:absolute;right:9px;top:50%;width:7px;height:7px;margin-top:-6px;border:solid var(--cream);border-width:0 2.5px 2.5px 0;border-radius:1px;rotate:45deg;transition:rotate .2s,margin .2s}
+.faq details[open] summary::after{rotate:-135deg;margin-top:-2px}
 .faq details p{margin:0 0 16px;max-width:66ch}
 
 /* ---------- booking: back at the dark wooden table, the form as a sheet of paper on it ---------- */

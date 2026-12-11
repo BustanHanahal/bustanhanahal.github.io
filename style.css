@@ -200,7 +200,7 @@ section.wrap{padding:var(--s8) 20px}
 .intro-print{position:relative;margin:0;margin-inline-start:auto;max-width:440px;background:var(--card);padding:9px;box-shadow:var(--sh-paper);rotate:-1.5deg}
 .intro-print::before{content:"";position:absolute;z-index:1;top:-12px;left:50%;width:96px;height:26px;margin-left:-48px;background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.15);rotate:3deg}
 .intro-print img{width:100%;aspect-ratio:4/4.6;object-fit:cover;object-position:50% 60%}
-.facts{position:relative;z-index:2;margin:-104px 0 0;margin-inline-start:-28px;margin-inline-end:16%;color:var(--cream);border-radius:var(--r-sign);padding:22px 28px 16px;rotate:1deg;text-shadow:0 1px 0 rgba(0,0,0,.3);
+.facts{position:relative;z-index:2;margin:-44px 0 0;margin-inline-start:-28px;margin-inline-end:16%;color:var(--cream);border-radius:var(--r-sign);padding:22px 28px 16px;rotate:1deg;text-shadow:0 1px 0 rgba(0,0,0,.3);
   box-shadow:0 5px 0 var(--wood-2),0 12px 18px -8px rgba(43,24,8,.55);
   background:radial-gradient(circle at 14px 14px,var(--nail) 0 3px,#4a3018 3.5px,transparent 4.5px),radial-gradient(circle at calc(100% - 14px) 14px,var(--nail) 0 3px,#4a3018 3.5px,transparent 4.5px),radial-gradient(circle at 14px calc(100% - 14px),var(--nail) 0 3px,#4a3018 3.5px,transparent 4.5px),radial-gradient(circle at calc(100% - 14px) calc(100% - 14px),var(--nail) 0 3px,#4a3018 3.5px,transparent 4.5px),var(--plank-dark)}
 .facts div{display:flex;gap:12px;padding:7px 0;border-bottom:1px solid rgba(251,241,216,.22)}
@@ -732,7 +732,7 @@ section.wrap{padding:var(--s8) 20px}
   .intro-side{padding:0 6px}
   .intro-print{max-width:none;margin-inline:0 18px}
   .intro-print img{aspect-ratio:3/2}
-  .facts{margin:-56px 0 0;margin-inline:22px -4px;padding:16px 20px 12px;font-size:1rem}
+  .facts{margin:-20px 0 0;margin-inline:22px -4px;padding:16px 20px 12px;font-size:1rem}
   .facts dt{min-width:64px}
   /* cabins: one swipe row instead of five stacked cards */
   .cabins{padding-block:var(--s7) 56px}

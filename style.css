@@ -472,8 +472,16 @@ section.wrap{padding:var(--s8) 20px}
 @keyframes buck{30%{transform:translateY(-3px) rotate(-9deg)}65%{transform:rotate(3deg)}}
 .tmap [data-find="sheep"].poke .react,.tmap [data-find="goat"].poke .react{animation:boing .45s cubic-bezier(.3,0,.4,1) 3}
 @keyframes boing{45%{transform:translateY(-8px)}80%{transform:scale(1.08,.9)}}
-.tmap [data-find="hens"].poke .react,.tmap [data-find="quail"].poke .react,.tmap [data-find="guineafowl"].poke .react,.tmap [data-find="pigeons"].poke .react,.tmap [data-find="turkey"].poke .react{animation:flutter .18s ease-in-out 9}
-@keyframes flutter{30%{transform:translateY(-2px) rotate(-7deg)}70%{transform:translateY(-1px) rotate(6deg)}}
+/* the birds answer calmly, each in its own way: no shaking */
+.tmap [data-find="hens"].poke .react,.tmap [data-find="guineafowl"].poke .react{transform-origin:35% 100%;animation:pecknow .45s ease-in-out 3}
+@keyframes pecknow{50%{transform:rotate(16deg)}}
+.tmap [data-find="pigeons"].poke .react{transform-origin:50% 100%;animation:coo .6s ease-in-out 3}
+@keyframes coo{50%{transform:translateX(-1.5px) rotate(-7deg) scale(1.04)}}
+.tmap [data-find="quail"].poke .react{animation:scurry 1.4s ease-in-out 1}
+@keyframes scurry{35%,60%{transform:translateX(-5px)}}
+.tmap [data-find="turkey"].poke .react{transform-origin:50% 90%;animation:strut 1.6s ease-in-out 1}
+@keyframes strut{25%,75%{transform:scale(1.2,1.15)}}
+.tmap [data-find="dog"].poke .react{animation:boing .5s ease-in-out 2}
 .tmap [data-find="fish"].poke .react{transform-origin:50% 50%;animation:leap .55s ease-in-out 2}
 @keyframes leap{45%{transform:translateY(-7px) rotate(-18deg)}}
 .tmap [data-find="turtle"].poke .react{transform-origin:50% 50%;animation:tuck .7s ease-in-out 2}

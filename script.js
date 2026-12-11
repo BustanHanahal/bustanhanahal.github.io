@@ -331,7 +331,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }));
 
   // a tap on an animal (or the trampoline, the sign, the kitchen) always plays its trick.
-  // Rico the dog is the one exception: he opens his photo (the owner's wish), and his tail wags on its own.
+  // Rico included: his tail wags on its own, and a tap makes him wag fast and jump (his photo is in the gallery).
   // An animal inside a photo spot plays instead of opening the photo; the pen, pond or lake around it still opens it.
   // Each animal has a big invisible hit area (added below), and in a crowded pen those overlap the neighbours' drawings.
   // So a click is first matched to the animal actually drawn under the finger; only on bare ground does the nearest hit area win.
@@ -353,12 +353,6 @@ document.addEventListener('DOMContentLoaded', () => {
   art?.addEventListener('click', e => {
     const a = animalAt(e);
     if (!a) return; // not an animal: the place under it (pen, pond, cabin...) answers as usual
-    if (a.dataset.find === 'dog') { // Rico opens his photo
-      if (a.contains(e.target)) return;
-      e.stopPropagation();
-      open(parseInt(a.dataset.photo, 10) - 1);
-      return;
-    }
     e.stopPropagation(); // the pen around it does not open its photo
     poke(a);
   }, true);

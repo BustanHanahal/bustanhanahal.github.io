@@ -953,6 +953,12 @@ section.wrap{padding:var(--s8) 20px}
 .cmp-wa::before{content:"";flex:none;width:1.1em;height:1.1em;background:currentColor;-webkit-mask:var(--wa-glyph) no-repeat center/contain;mask:var(--wa-glyph) no-repeat center/contain}
 .cmp-wa:hover{background:var(--wa-2);transform:translateY(-1px)}
 
+/* prices (owner, 14.12.2026): a "from" price by the hero rating and above the cabins */
+.hero-price{margin:0;font-family:var(--f-head);font-weight:600;font-size:1.05rem;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.7),0 0 14px rgba(0,0,0,.45)}
+.hero-price strong{font-size:1.25em;color:var(--gold)}
+.price-note{display:inline-block;max-width:62ch;margin:0 0 var(--s4);padding:.45em 1em .5em;background:var(--card);border:1.5px dashed #8a6a3a;border-radius:var(--r-sign);font-size:1.0625rem;line-height:1.5;color:var(--wood-2);box-shadow:var(--sh-paper);rotate:-.4deg}
+.price-note strong{font-family:var(--f-head);color:var(--rust-2)}
+
 @media (max-width:900px){
   .menu-btn{display:inline-flex;align-items:center;gap:.5em;min-height:44px;margin-inline-start:auto;padding:.3em .85em;border:1.5px solid var(--wood);border-radius:var(--r-sign);background:var(--wood-light) var(--raw-wood);color:var(--wood-2);font-family:var(--f-head);font-weight:700;font-size:1rem;cursor:pointer;box-shadow:0 2px 0 var(--wood-2)}
   .topbar .btn-small{margin-inline-start:0}

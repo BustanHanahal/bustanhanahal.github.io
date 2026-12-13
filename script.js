@@ -740,6 +740,21 @@ document.addEventListener('DOMContentLoaded', () => {
     // display:none (wider screens) never intersects, so the bar is not held back there
     if (heroWa) new IntersectionObserver(([en]) => { heroBtn = en.isIntersecting; sync(); }).observe(heroWa);
   }
+  /* phone and tablet menu: the button opens the nav under the top bar; a link, Escape or a tap outside closes it */
+  const menuBtn = document.querySelector('.menu-btn');
+  const topbar = document.querySelector('.topbar');
+  if (menuBtn && topbar) {
+    const setMenu = open => {
+      topbar.classList.toggle('menu-open', open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+    };
+    menuBtn.addEventListener('click', () => setMenu(menuBtn.getAttribute('aria-expanded') !== 'true'));
+    topbar.querySelectorAll('.nav a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && topbar.classList.contains('menu-open')) { setMenu(false); menuBtn.focus(); }
+    });
+    document.addEventListener('click', e => { if (topbar.classList.contains('menu-open') && !topbar.contains(e.target)) setMenu(false); });
+  }
   // direct WhatsApp links: same tab on phones (in-app browsers block new windows)
   if (touch) document.querySelectorAll('a.wa-direct[target]').forEach(a => a.removeAttribute('target'));
 });

@@ -35,7 +35,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Amatic+SC:wght@700&family=Rubik+Dirt&display=swap&text=%D7%90%D7%91%D7%92%D7%93%D7%94%D7%95%D7%96%D7%97%D7%98%D7%99%D7%9A%D7%9B%D7%9C%D7%9D%D7%9E%D7%9F%D7%A0%D7%A1%D7%A2%D7%A3%D7%A4%D7%A5%D7%A6%D7%A7%D7%A8%D7%A9%D7%AA%20%3F%21.%2C%3A%22%27%D6%BE-%E2%80%93" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Gveret+Levin&display=swap&text=%D7%90%D7%91%D7%92%D7%93%D7%94%D7%95%D7%96%D7%97%D7%98%D7%99%D7%9A%D7%9B%D7%9C%D7%9D%D7%9E%D7%9F%D7%A0%D7%A1%D7%A2%D7%A3%D7%A4%D7%A5%D7%A6%D7%A7%D7%A8%D7%A9%D7%AA%20%3F%21.%2C%3A%22%27%D6%BE-%E2%80%93%28%29%C2%B70123456789%E2%86%92%E2%86%90" rel="stylesheet">
 <link rel="preload" as="image" imagesrcset="assets/gallery/hero/01-800.webp 800w, assets/gallery/hero/01-1200.webp 1200w, assets/gallery/01.webp 1600w" imagesizes="100vw" fetchpriority="high">
-<link rel="stylesheet" href="style.css?v=738f86bf">
+<link rel="stylesheet" href="style.css?v=ff55d681">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -230,7 +230,8 @@
     <img src="assets/brand/logo-96.webp" srcset="assets/brand/logo-96.webp 96w, assets/brand/logo-192.webp 192w" sizes="44px" alt="" width="44" height="44">
     <span>בוסתן הנחל</span>
   </a>
-  <nav class="nav" aria-label="ניווט ראשי">
+  <button type="button" class="menu-btn" aria-expanded="false" aria-controls="mainNav"><span class="mb-ico" aria-hidden="true"></span>תפריט</button>
+  <nav class="nav" id="mainNav" aria-label="ניווט ראשי">
     <a href="#cabins">הבקתות</a>
     <a href="#reviews">ביקורות</a>
     <a href="#map">המפה</a>
@@ -294,6 +295,16 @@
   <div class="hero-grass" aria-hidden="true"></div>
 </section>
 
+<!-- ========== GLIMPSE: the pool leads, and right under it three small prints of what else is here ========== -->
+<div class="glimpse" role="group" aria-label="עוד מהבוסתן">
+  <p class="glimpse-t" aria-hidden="true">וגם בבוסתן:</p>
+  <ul class="glimpse-list">
+    <li><button type="button" class="open glimpse-print" data-photo="9" aria-label="הגדלת תמונה: גשר העץ מעל הנחל"><img src="assets/gallery/peek/04.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><span>נחל וגשרי עץ</span></button></li>
+    <li><button type="button" class="open glimpse-print" data-photo="15" aria-label="הגדלת תמונה: סוס וכבשה בפינת החי"><img src="assets/gallery/peek/20.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><span>פינת חי</span></button></li>
+    <li><button type="button" class="open glimpse-print" data-photo="26" aria-label="הגדלת תמונה: בקתת תות והמרפסת שלה"><img src="assets/gallery/peek/10.webp" alt="" width="400" height="400" loading="lazy" decoding="async"><span>בקתות עץ</span></button></li>
+  </ul>
+</div>
+
 <!-- ========== INTRO ========== -->
 <section class="intro wrap">
   <div class="intro-text">
@@ -302,7 +313,7 @@
     <p>בוסתן הנחל הוא מתחם אירוח כפרי בקצה המושבה יבנאל, שנבנה בהשראת כפרי הנופש של תאילנד. בחצר של כ־4 דונם מחכים יותר מ־200 עצי פרי (כולל כל שבעת המינים), נחל שחוצים בגשרי עץ, ברווזים ודגי נוי, פינת חי ונוף פתוח לרכס פורייה.</p>
     <p class="lanes-title">למי זה מתאים?</p>
     <ul class="lanes">
-      <li><a href="#cabin-gefen"><strong>זוג?</strong> סוויטת גפן, עם ג'קוזי ענק</a></li>
+      <li><a href="#cabin-gefen"><strong>זוג?</strong> גפן עם ג'קוזי ענק, וספא מחומם עד 23:00</a></li>
       <li><a href="#cabin-tamar"><strong>משפחה?</strong> תמר או זית, עד 7, עם ג'קוזי</a></li>
       <li><a href="#cabin-etrog"><strong>קבוצה?</strong> אתרוג לעשרה, או כל המתחם לעד 30</a></li>
       <li><a href="#shabbat"><strong>שומרים שבת?</strong> בית כנסת ומניין בכל שבת</a></li>
@@ -384,6 +395,21 @@
         <a class="btn btn-tag cabin-cta" href="#booking" data-unit="בקתת זית (עד 7)">לבדוק זמינות בזית</a>
       </div>
     </article>
+  </div>
+  <!-- quick comparison: all five at a glance (the cards above swipe one at a time on a phone), each row with its own WhatsApp -->
+  <div class="compare">
+    <h3 class="compare-title">השוואה מהירה</h3>
+    <table class="compare-table">
+      <thead><tr><th scope="col">בקתה</th><th scope="col">כמה</th><th scope="col">מה מיוחד בה</th><th scope="col"><span class="sr-only">בדיקת זמינות</span></th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><a href="#cabin-tut">תות</a></th><td>זוג</td><td>בקתה זוגית ליד עץ תות גדול</td><td><a class="cmp-wa wa-direct" href="https://wa.me/972505555925?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A1%D7%AA%D7%9F%20%D7%94%D7%A0%D7%97%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA%20%D7%91%D7%91%D7%A7%D7%AA%D7%AA%20%D7%AA%D7%95%D7%AA" target="_blank" rel="noopener" aria-label="בדיקת זמינות בתות בווטסאפ">וטסאפ</a></td></tr>
+        <tr><th scope="row"><a href="#cabin-gefen">גפן</a></th><td>עד 4</td><td>ג'קוזי ענק, הסוויטה של חתנים וכלות</td><td><a class="cmp-wa wa-direct" href="https://wa.me/972505555925?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A1%D7%AA%D7%9F%20%D7%94%D7%A0%D7%97%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA%20%D7%91%D7%A1%D7%95%D7%95%D7%99%D7%98%D7%AA%20%D7%92%D7%A4%D7%9F" target="_blank" rel="noopener" aria-label="בדיקת זמינות בגפן בווטסאפ">וטסאפ</a></td></tr>
+        <tr><th scope="row"><a href="#cabin-tamar">תמר</a></th><td>עד 7</td><td>חדר הורים נפרד וג'קוזי</td><td><a class="cmp-wa wa-direct" href="https://wa.me/972505555925?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A1%D7%AA%D7%9F%20%D7%94%D7%A0%D7%97%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA%20%D7%91%D7%91%D7%A7%D7%AA%D7%AA%20%D7%AA%D7%9E%D7%A8" target="_blank" rel="noopener" aria-label="בדיקת זמינות בתמר בווטסאפ">וטסאפ</a></td></tr>
+        <tr><th scope="row"><a href="#cabin-zayit">זית</a></th><td>עד 7</td><td>חלל אחד פתוח וג'קוזי פינתי</td><td><a class="cmp-wa wa-direct" href="https://wa.me/972505555925?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A1%D7%AA%D7%9F%20%D7%94%D7%A0%D7%97%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA%20%D7%91%D7%91%D7%A7%D7%AA%D7%AA%20%D7%96%D7%99%D7%AA" target="_blank" rel="noopener" aria-label="בדיקת זמינות בזית בווטסאפ">וטסאפ</a></td></tr>
+        <tr><th scope="row"><a href="#cabin-etrog">אתרוג</a></th><td>עד 10</td><td>חדר הורים, סלון ומטבחון, חצר גדולה</td><td><a class="cmp-wa wa-direct" href="https://wa.me/972505555925?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A1%D7%AA%D7%9F%20%D7%94%D7%A0%D7%97%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA%20%D7%91%D7%91%D7%A7%D7%AA%D7%AA%20%D7%90%D7%AA%D7%A8%D7%95%D7%92" target="_blank" rel="noopener" aria-label="בדיקת זמינות באתרוג בווטסאפ">וטסאפ</a></td></tr>
+        <tr class="cmp-all"><th scope="row">כל המתחם</th><td>עד 30</td><td>כל חמש הבקתות, לקבוצה אחת</td><td><a class="cmp-wa wa-direct" href="https://wa.me/972505555925?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%94%D7%92%D7%A2%D7%AA%D7%99%20%D7%9E%D7%94%D7%90%D7%AA%D7%A8%20%D7%A9%D7%9C%20%D7%91%D7%95%D7%A1%D7%AA%D7%9F%20%D7%94%D7%A0%D7%97%D7%9C%20%D7%95%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%91%D7%93%D7%95%D7%A7%20%D7%96%D7%9E%D7%99%D7%A0%D7%95%D7%AA%20%D7%9C%D7%9B%D7%9C%20%D7%94%D7%9E%D7%AA%D7%97%D7%9D" target="_blank" rel="noopener" aria-label="בדיקת זמינות לכל המתחם בווטסאפ">וטסאפ</a></td></tr>
+      </tbody>
+    </table>
   </div>
   <div class="in-every">
     <h3 class="in-every-title">בכל בקתה</h3>
@@ -1586,6 +1612,6 @@
   <p class="lb-count" aria-live="polite"></p>
 </div>
 
-<script src="script.js?v=af6dc9c6" defer></script>
+<script src="script.js?v=f36834c2" defer></script>
 </body>
 </html>

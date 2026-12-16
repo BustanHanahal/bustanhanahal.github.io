@@ -1003,7 +1003,10 @@ section.pg-cta.wrap{padding-top:var(--s5);padding-bottom:var(--s8)}
 .pg-cta .cta-row{justify-content:center}
 .pg-cta .title.twig::after{margin-inline:auto}
 .pg-cta .lead{margin-inline:auto}
-.lanes-more{margin:.7em 0 0;font-weight:600;line-height:1.6}
+/* links to the families and Shabbat pages: two small wooden tags under the signpost */
+.lanes-more{display:flex;flex-wrap:wrap;gap:10px 12px;margin:22px 0 0;padding-inline-start:26px}
+.lanes-more .btn{min-height:44px;padding:.45em 1em;font-size:.95rem;rotate:-1deg}
+.lanes-more .btn + .btn{rotate:1deg}
 @media (max-width:800px){
   .pg-sec{grid-template-columns:minmax(0,1fr)}
   .pg-sec.pg-flip .pg-photo{order:0}

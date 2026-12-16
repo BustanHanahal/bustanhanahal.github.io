@@ -983,6 +983,32 @@ section.wrap{padding:var(--s8) 20px}
   .cmp-wa{font-size:0;gap:0;padding:0;width:44px;justify-content:center}
   .cmp-wa::before{width:22px;height:22px}
 }
+/* inner pages (families, shabbat; 16.12.2026): a text column beside one photo per section */
+section.pg-hero.wrap{padding-top:var(--s7);padding-bottom:var(--s4)}
+.pg-sec{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s6);align-items:center}
+section.pg-sec.wrap{padding-top:var(--s5);padding-bottom:var(--s5)}
+.pg-sec.pg-flip .pg-photo{order:-1}
+.pg-sec.pg-plain{grid-template-columns:minmax(0,1fr)}
+.pg-text h2{margin-bottom:.4em}
+.pg-text ul{padding-inline-start:1.2em;margin:0}
+.pg-text li{margin:.35em 0}
+.pg-photo{margin:0;background:var(--card);padding:10px 10px 8px;border-radius:var(--r-print);box-shadow:var(--sh-paper);rotate:-1deg}
+.pg-sec.pg-flip .pg-photo{rotate:1deg}
+.pg-photo .open{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in}
+.pg-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.pg-photo figcaption{padding-top:6px;text-align:center;font-family:var(--f-script);font-size:1.35rem;line-height:1.2;color:var(--green)}
+.pg-more{margin:var(--s4) 0 0;font-weight:600}
+.pg-cta{text-align:center}
+section.pg-cta.wrap{padding-top:var(--s5);padding-bottom:var(--s8)}
+.pg-cta .cta-row{justify-content:center}
+.pg-cta .title.twig::after{margin-inline:auto}
+.pg-cta .lead{margin-inline:auto}
+.lanes-more{margin:.7em 0 0;font-weight:600;line-height:1.6}
+@media (max-width:800px){
+  .pg-sec{grid-template-columns:minmax(0,1fr)}
+  .pg-sec.pg-flip .pg-photo{order:0}
+}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}

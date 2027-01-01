@@ -263,9 +263,10 @@ section.wrap{padding:var(--s8) 20px}
 .spotlight .title{color:#fff}
 .spotlight .eyebrow{color:var(--gold)}
 .spot-media{position:relative}
-/* photo 02, cropped in to the water and the jets */
+/* photo 02: the right side of the wide crop (water, steps, the sea backdrop) */
 .spot-print{position:relative;aspect-ratio:3/2;border:9px solid var(--card);border-radius:var(--r-print);overflow:hidden;box-shadow:var(--sh-drop);rotate:-1.5deg;background:var(--card)}
-.spot-print img{width:100%;height:100%;object-fit:cover;transform:scale(2.05);transform-origin:0 100%}
+.spot-print img{width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.spot-note{margin:10px 4px 0;font-size:.8rem;opacity:.75}
 .spot-media::before{content:"";position:absolute;z-index:1;top:-12px;right:24%;width:110px;height:28px;background:var(--tape);box-shadow:0 1px 2px rgba(0,0,0,.18);rotate:-4deg}
 .spot-text p{max-width:46ch}
 .ticks{padding:0;list-style:none;margin:16px 0 24px}
